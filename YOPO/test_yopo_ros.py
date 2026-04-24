@@ -34,6 +34,7 @@ class YopoNet:
         cfg["train"] = False
         self.height = cfg['image_height']
         self.width = cfg['image_width']
+        self.fixed_height = cfg['fixed_height']
         self.min_dis, self.max_dis = 0.04, 20.0
         self.goal = np.array(self.config['goal'])
         self.plan_from_reference = self.config['plan_from_reference']
@@ -100,7 +101,7 @@ class YopoNet:
         rospy.spin()
 
     def callback_set_goal(self, data):
-        self.goal = np.asarray([data.pose.position.x, data.pose.position.y, 2])
+        self.goal = np.asarray([data.pose.position.x, data.pose.position.y, self.fixed_height])
         self.arrive = False
         print(f"New Goal: ({data.pose.position.x:.1f}, {data.pose.position.y:.1f})")
 
@@ -187,11 +188,12 @@ class YopoNet:
         # Vectorization: transform the prediction(P V A in body frame) to the world frame with the attitude (without the position)
         endstate_c = endstate.reshape(-1, 3, 3).transpose(0, 2, 1)  # [N, 9] -> [N, 3, 3] -> [px vx ax, py vy ay, pz vz az]
         endstate_w = np.matmul(self.Rotation_wc, endstate_c)
+        start_pos = self.desire_pos if self.plan_from_reference else np.array((self.odom.pose.pose.position.x, self.odom.pose.pose.position.y, self.odom.pose.pose.position.z))
+        start_vel = self.desire_vel if self.plan_from_reference else np.array((self.odom.twist.twist.linear.x, self.odom.twist.twist.linear.y, self.odom.twist.twist.linear.z))
+        endstate_w[:, 2, 0] = self.fixed_height - start_pos[2]
 
         action_id = np.argmin(score) if self.visualize else 0
         with self.lock:  # Python3.8: threads are scheduled using time slices, add the lock to ensure safety
-            start_pos = self.desire_pos if self.plan_from_reference else np.array((self.odom.pose.pose.position.x, self.odom.pose.pose.position.y, self.odom.pose.pose.position.z))
-            start_vel = self.desire_vel if self.plan_from_reference else np.array((self.odom.twist.twist.linear.x, self.odom.twist.twist.linear.y, self.odom.twist.twist.linear.z))
             self.optimal_poly_x = Poly5Solver(start_pos[0], start_vel[0], self.desire_acc[0], endstate_w[action_id, 0, 0] + start_pos[0],
                                               endstate_w[action_id, 0, 1], endstate_w[action_id, 0, 2], self.traj_time)
             self.optimal_poly_y = Poly5Solver(start_pos[1], start_vel[1], self.desire_acc[1], endstate_w[action_id, 1, 0] + start_pos[1],
@@ -276,6 +278,7 @@ class YopoNet:
         if self.visualize and self.lattice_traj_pub.get_num_connections() > 0:
             lattice_endstate = self.lattice_primitive.lattice_pos_node.cpu().numpy()
             lattice_endstate = np.dot(lattice_endstate, self.Rotation_wc.T)
+            lattice_endstate[:, 2] = self.fixed_height - start_pos[2]
             zero_state = np.zeros_like(lattice_endstate)
             lattice_poly_x = Polys5Solver(start_pos[0], start_vel[0], self.desire_acc[0],
                                           lattice_endstate[:, 0] + start_pos[0], zero_state[:, 0], zero_state[:, 0], self.traj_time)
@@ -296,6 +299,8 @@ class YopoNet:
             self.lattice_traj_pub.publish(point_cloud_msg)
         # all predicted trajectories
         if self.visualize and self.all_trajs_pub.get_num_connections() > 0:
+            pred_endstate = pred_endstate.copy()
+            pred_endstate[:, 2, 0] = self.fixed_height - start_pos[2]
             all_poly_x = Polys5Solver(start_pos[0], start_vel[0], self.desire_acc[0],
                                       pred_endstate[:, 0, 0] + start_pos[0], pred_endstate[:, 0, 1], pred_endstate[:, 0, 2], self.traj_time)
             all_poly_y = Polys5Solver(start_pos[1], start_vel[1], self.desire_acc[1],
@@ -374,7 +379,7 @@ if __name__ == "__main__":
     print("load weight from:", weight)
 
     settings = {'use_tensorrt': args.use_tensorrt,
-                'goal': [50, 0, 2],      # 目标点位置
+                'goal': [50, 0, cfg["fixed_height"]],      # 目标点位置
                 'pitch_angle_deg': -0,   # 相机俯仰角(仰为负)
                 'odom_topic': '/sim/odom',                   # 里程计话题
                 'depth_topic': '/depth_image',               # 深度图话题

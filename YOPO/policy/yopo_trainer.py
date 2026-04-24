@@ -141,9 +141,11 @@ class YopoTrainer:
 
     def forward_and_compute_loss(self, depth, pos, rot, obs_b, map_id):
         depth, pos, rot, obs_b, map_id = [x.to(self.device) for x in [depth, pos, rot, obs_b, map_id]]
+        fixed_height = cfg["fixed_height"]
 
         # 1. pre-process
         goal_w, start_vel_w, start_acc_w = state_body2world(pos, rot, obs_b[:, 6:9], obs_b[:, 0:3], obs_b[:, 3:6])
+        goal_w[:, 2] = fixed_height
         start_state_w = torch.stack([pos, start_vel_w, start_acc_w], dim=1)
 
         # 2. forward propagation
@@ -165,6 +167,7 @@ class YopoTrainer:
             endstate_flat[:, 3:6],
             endstate_flat[:, 6:9]
         )
+        end_pos_w[:, 2] = fixed_height
         # [B*V*H, 3, 3]: [px, py, pz; vx, vy, vz; ax, ay, az]
         end_state_w = torch.stack([end_pos_w, end_vel_w, end_acc_w], dim=1)
 

@@ -26,6 +26,7 @@ class YOPODataset(Dataset):
         self.a_mean = np.array([cfg["ax_mean_unit"], cfg["ay_mean_unit"], cfg["az_mean_unit"]])
         self.a_std = np.array([cfg["ax_std_unit"], cfg["ay_std_unit"], cfg["az_std_unit"]])
         self.goal_length = cfg['goal_length']
+        self.fixed_height = cfg["fixed_height"]
         self.goal_pitch_std = cfg["goal_pitch_std"]
         self.goal_yaw_std = cfg["goal_yaw_std"]
         if mode == 'train': self.print_data()
@@ -98,7 +99,7 @@ class YOPODataset(Dataset):
         vel_b, acc_b = R_Bw.apply(vel_w), R_Bw.apply(acc_w)
 
         # 3. generate random goal in front of the quadrotor
-        goal_w = self._get_random_goal()
+        goal_w = self._get_random_goal(self.positions[item, 2])
         goal_b = R_Bw.apply(goal_w)
 
         random_obs = np.hstack((vel_b, acc_b, goal_b)).astype(np.float32)
@@ -123,7 +124,7 @@ class YOPODataset(Dataset):
                 break
         return vel, acc
 
-    def _get_random_goal(self):
+    def _get_random_goal(self, current_height):
         goal_pitch_angle = np.random.normal(0.0, self.goal_pitch_std)
         goal_yaw_angle = np.random.normal(0.0, self.goal_yaw_std)
         goal_pitch_angle, goal_yaw_angle = np.radians(goal_pitch_angle), np.radians(goal_yaw_angle)
@@ -131,9 +132,12 @@ class YOPODataset(Dataset):
                                np.sin(goal_yaw_angle) * np.cos(goal_pitch_angle), np.sin(goal_pitch_angle)])
         # 10% probability to generate a nearby goal (× goal_length is actual length)
         random_near = np.random.rand()
+        goal_scale = random_near * 10 if random_near < 0.1 else 1.0
         if random_near < 0.1:
-            goal_w_dir = random_near * 10 * goal_w_dir
-        return self.goal_length * goal_w_dir
+            goal_w_dir = goal_scale * goal_w_dir
+        horizontal_goal = self.goal_length * goal_w_dir
+        horizontal_goal[2] = self.fixed_height - current_height
+        return horizontal_goal
 
     def print_data(self):
         import scipy.stats as stats
@@ -164,7 +168,7 @@ class YOPODataset(Dataset):
         import matplotlib.pyplot as plt
         # ===== 采样 =====
         N = 10000
-        goals = np.array([self._get_random_goal() for _ in range(N)])
+        goals = np.array([self._get_random_goal(self.fixed_height) for _ in range(N)])
         states = np.array([self._get_random_state() for _ in range(N)])
         vels = np.stack([s[0] for s in states])
         accs = np.stack([s[1] for s in states])

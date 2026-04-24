@@ -1,10 +1,12 @@
 #include <Eigen/Geometry>
+#include <iomanip>
 #include <nav_msgs/Odometry.h>
 #include <quadrotor_msgs/SO3Command.h>
 #include <quadrotor_simulator/Quadrotor.h>
 #include <ros/ros.h>
 #include <ros/package.h>
 #include <sensor_msgs/Imu.h>
+#include <sstream>
 #include <geometry_msgs/TransformStamped.h>
 #include <tf2_ros/transform_broadcaster.h>
 #include <uav_utils/geometry_utils.h>
@@ -43,6 +45,8 @@ void odomToTF(const nav_msgs::Odometry& odom_msg,
               geometry_msgs::TransformStamped& transformStamped);
 void odomToMesh(const nav_msgs::Odometry& odom_msg, 
                 visualization_msgs::Marker& meshROS);
+void odomToHeightText(const nav_msgs::Odometry& odom_msg,
+                      visualization_msgs::Marker& textROS);
 
 static Control
 getControl(const QuadrotorSimulator::Quadrotor& quad, const Command& cmd)
@@ -263,6 +267,7 @@ main(int argc, char** argv)
   geometry_msgs::TransformStamped transformStamped;
 
   visualization_msgs::Marker meshROS;
+  visualization_msgs::Marker heightTextROS;
   /*
   command.force[0] = 0;
   command.force[1] = 0;
@@ -315,6 +320,8 @@ main(int argc, char** argv)
       if (mesh_pub.getNumSubscribers() > 0) {
         odomToMesh(odom_msg, meshROS);
         mesh_pub.publish(meshROS);
+        odomToHeightText(odom_msg, heightTextROS);
+        mesh_pub.publish(heightTextROS);
       }
     }
 
@@ -407,4 +414,36 @@ odomToMesh(const nav_msgs::Odometry& odom_msg, visualization_msgs::Marker& meshR
   meshROS.color.g = 1.0;
   meshROS.color.b = 1.0;
   meshROS.color.a = 1.0;
+}
+
+void
+odomToHeightText(const nav_msgs::Odometry& odom_msg,
+                 visualization_msgs::Marker& textROS) {
+  std::ostringstream text_stream;
+  text_stream << std::fixed << std::setprecision(2)
+              << "height=" << odom_msg.pose.pose.position.z;
+
+  textROS.header = odom_msg.header;
+  textROS.header.frame_id = "world";
+
+  textROS.ns = "height_text";
+  textROS.id = 1;
+  textROS.type = visualization_msgs::Marker::TEXT_VIEW_FACING;
+  textROS.action = visualization_msgs::Marker::ADD;
+
+  textROS.pose = odom_msg.pose.pose;
+  textROS.pose.position.z += 3.0;
+  textROS.pose.orientation.x = 0.0;
+  textROS.pose.orientation.y = 0.0;
+  textROS.pose.orientation.z = 0.0;
+  textROS.pose.orientation.w = 1.0;
+
+  textROS.scale.x = 0.0;
+  textROS.scale.y = 0.0;
+  textROS.scale.z = 4.0;
+  textROS.color.r = 0.0;
+  textROS.color.g = 0.0;
+  textROS.color.b = 0.0;
+  textROS.color.a = 1.0;
+  textROS.text = text_stream.str();
 }

@@ -184,6 +184,7 @@ Visualization Manager:
       Marker Topic: /quadrotor_simulator_so3/uav
       Name: Drone
       Namespaces:
+        height_text: true
         mesh: true
       Queue Size: 100
       Value: true
