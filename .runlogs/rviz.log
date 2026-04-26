@@ -1,0 +1,19 @@
+[0m[INFO] [1777170028.265416603]: rviz version 1.14.26[0m
+[0m[INFO] [1777170028.265439137]: compiled against Qt version 5.12.8[0m
+[0m[INFO] [1777170028.265442785]: compiled against OGRE version 1.9.0 (Ghadamon)[0m
+[0m[INFO] [1777170028.267474742]: Forcing OpenGl version 0.[0m
+[0m[INFO] [1777170028.643801028]: Stereo is NOT SUPPORTED[0m
+[0m[INFO] [1777170028.643860156]: OpenGL device: NVIDIA GeForce RTX 5080 Laptop GPU/PCIe/SSE2[0m
+[0m[INFO] [1777170028.643875253]: OpenGl version: 4.6 (GLSL 4.6).[0m
+[0m[INFO] [1777170039.700213930]: Setting goal: Frame:world, Position(-39.611, 21.007, 0.000), Orientation(0.000, 0.000, 0.999, 0.041) = Angle: 3.060
+[0m
+[0m[INFO] [1777170069.252151068]: Setting goal: Frame:world, Position(59.384, -73.399, 0.000), Orientation(0.000, 0.000, -0.421, 0.907) = Angle: -0.869
+[0m
+[0m[INFO] [1777170103.073227802]: Setting goal: Frame:world, Position(68.103, 107.061, 0.000), Orientation(0.000, 0.000, 0.625, 0.781) = Angle: 1.351
+[0m
+[0m[INFO] [1777170147.184974344]: Setting goal: Frame:world, Position(-49.200, 63.047, 0.000), Orientation(0.000, 0.000, -0.993, 0.117) = Angle: -2.908
+[0m
+[0m[INFO] [1777170186.354108587]: Setting goal: Frame:world, Position(43.647, -49.166, 0.000), Orientation(0.000, 0.000, -0.336, 0.942) = Angle: -0.685
+[0m
+[0m[INFO] [1777170231.079252639]: Setting goal: Frame:world, Position(66.049, 98.088, 0.000), Orientation(0.000, 0.000, 0.559, 0.829) = Angle: 1.186
+[0m

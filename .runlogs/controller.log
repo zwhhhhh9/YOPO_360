@@ -1,0 +1,9 @@
+kx: (5.700000, 5.700000, 6.200000), kv: (3.400000, 3.400000, 4.000000) 
+[0m[INFO] [1777169960.499840186]: Odom Recived! Ready to TakeOff...[0m
+takeoff process start
+[0m[INFO] [1777169960.501556112]: Takeoff called successfully[0m
+[0m[INFO] [1777169960.501616359]: UAV will be armed![0m
+takeoff altitude: 2 m
+takeoff velocity: 0.8 m/s
+[33m[WARN] [1777169999.544824361]: Simulator loop overrun: loop_time = 2.13 ms > expected 1.00 ms![0m
+[33m[WARN] [1777170028.902170703]: Simulator loop overrun: loop_time = 9.43 ms > expected 1.00 ms![0m

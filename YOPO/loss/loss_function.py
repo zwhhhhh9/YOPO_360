@@ -5,6 +5,7 @@ from config.config import cfg
 from loss.safety_loss import SafetyLoss
 from loss.smoothness_loss import SmoothnessLoss
 from loss.guidance_loss import GuidanceLoss
+from loss.height_loss import HeightLoss
 
 
 class YOPOLoss(nn.Module):
@@ -26,10 +27,12 @@ class YOPOLoss(nn.Module):
         self.smoothness_loss = SmoothnessLoss(self._RJ, self._RA)
         self.safety_loss = SafetyLoss(self._L)
         self.goal_loss = GuidanceLoss()
+        self.height_loss = HeightLoss(self._L)
         print("------ Actual Loss ------")
         print(f"| {'smooth':<12} = {self.smoothness_weight:6.4f} |")
         print(f"| {'safety':<12} = {self.safety_weight:6.4f} |")
         print(f"| {'goal':<12} = {self.goal_weight:6.4f} |")
+        print(f"| {'height':<12} = {self.height_weight:6.4f} |")
         print("-------------------------")
 
     def qp_generation(self):
@@ -87,6 +90,7 @@ class YOPOLoss(nn.Module):
         self.accele_weight = cfg["wa"] / vel_scale ** 3
         self.safety_weight = cfg["wc"]
         self.goal_weight = cfg["wg"]
+        self.height_weight = cfg["wh"]
 
     def forward(self, state, prediction, goal, map_id):
         """
@@ -107,5 +111,10 @@ class YOPOLoss(nn.Module):
         smoothness_cost, acceleration_cost = self.smoothness_loss(Df, Dp)
         safety_cost = self.safety_loss(Df, Dp, map_id)
         goal_cost = self.goal_loss(Df, Dp, goal)
+        height_cost = self.height_loss(Df, Dp)
 
-        return self.smoothness_weight * smoothness_cost, self.safety_weight * safety_cost, self.goal_weight * goal_cost, self.accele_weight * acceleration_cost
+        return (self.smoothness_weight * smoothness_cost,
+                self.safety_weight * safety_cost,
+                self.goal_weight * goal_cost,
+                self.accele_weight * acceleration_cost,
+                self.height_weight * height_cost)
