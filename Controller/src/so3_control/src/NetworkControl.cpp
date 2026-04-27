@@ -348,7 +348,6 @@ void NetworkControl::takeoff_land_thread(quadrotor_msgs::SetTakeoffLand::Request
     mutex_.lock();
     float takeoff_altitude = req.takeoff_altitude;
     des_pos_ = cur_pos_;
-    des_pos_(2) -= 0.2;
     des_vel_ = Eigen::Vector3d(0, 0, 0);
     des_yaw_ = cur_yaw_;
     mutex_.unlock();
@@ -365,7 +364,8 @@ void NetworkControl::takeoff_land_thread(quadrotor_msgs::SetTakeoffLand::Request
         sleep(1);
 
         double takeoff_vel = 0.8;
-        double takeoff_ddz = takeoff_vel * control_dt_;
+        double takeoff_direction = (takeoff_altitude >= des_pos_(2)) ? 1.0 : -1.0;
+        double takeoff_ddz = takeoff_direction * takeoff_vel * control_dt_;
         ros::Rate takeoff_loop(1 / control_dt_);
         std::cout << "takeoff altitude: " << takeoff_altitude << " m" << std::endl;
         std::cout << "takeoff velocity: " << takeoff_vel << " m/s" << std::endl;
@@ -376,8 +376,12 @@ void NetworkControl::takeoff_land_thread(quadrotor_msgs::SetTakeoffLand::Request
             des_pos_(2) += takeoff_ddz;
             mutex_.unlock();
 
-            if (des_pos_(2) > takeoff_altitude)
+            if ((takeoff_direction > 0.0 && des_pos_(2) > takeoff_altitude) ||
+                (takeoff_direction < 0.0 && des_pos_(2) < takeoff_altitude))
             {
+                mutex_.lock();
+                des_pos_(2) = takeoff_altitude;
+                mutex_.unlock();
                 ROS_INFO("TakeOff Done! Ready to Flight...");
                 ctrl_valid_ = true;
                 break;

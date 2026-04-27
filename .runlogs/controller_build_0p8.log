@@ -1,0 +1,77 @@
+[  0%] Built target geometry_msgs_generate_messages_py
+[  0%] Built target geometry_msgs_generate_messages_cpp
+[  0%] Built target std_msgs_generate_messages_py
+[  0%] Built target std_msgs_generate_messages_cpp
+[  0%] Built target geometry_msgs_generate_messages_eus
+[  0%] Built target std_msgs_generate_messages_eus
+[  0%] Built target geometry_msgs_generate_messages_lisp
+[  0%] Built target std_msgs_generate_messages_lisp
+[  0%] Built target geometry_msgs_generate_messages_nodejs
+[  0%] Built target nav_msgs_generate_messages_py
+[  0%] Built target std_msgs_generate_messages_nodejs
+[  0%] Built target nav_msgs_generate_messages_cpp
+[  0%] Built target nav_msgs_generate_messages_eus
+[  0%] Built target nav_msgs_generate_messages_lisp
+[  0%] Built target nav_msgs_generate_messages_nodejs
+[  1%] Built target SO3Control
+[  2%] Built target quadrotor_dynamics
+[  2%] Built target _quadrotor_msgs_generate_messages_check_deps_OutputData
+[  2%] Built target _quadrotor_msgs_generate_messages_check_deps_StatusData
+[  2%] Built target _quadrotor_msgs_generate_messages_check_deps_PositionCommand
+[  2%] Built target _quadrotor_msgs_generate_messages_check_deps_Serial
+[  2%] Built target _quadrotor_msgs_generate_messages_check_deps_PolynomialTrajectory
+[  2%] Built target _quadrotor_msgs_generate_messages_check_deps_TRPYCommand
+[  2%] Built target _quadrotor_msgs_generate_messages_check_deps_PPROutputData
+[  2%] Built target _quadrotor_msgs_generate_messages_check_deps_SetTakeoffLand
+[  2%] Built target _mavros_msgs_generate_messages_check_deps_State
+[  2%] Built target _mavros_msgs_generate_messages_check_deps_AttitudeTarget
+[  2%] Built target _mavros_msgs_generate_messages_check_deps_CommandBool
+[  2%] Built target _mavros_msgs_generate_messages_check_deps_SetMode
+[  2%] Built target _quadrotor_msgs_generate_messages_check_deps_Corrections
+[  2%] Built target _quadrotor_msgs_generate_messages_check_deps_AuxCommand
+[  2%] Built target _quadrotor_msgs_generate_messages_check_deps_Odometry
+[  2%] Built target _quadrotor_msgs_generate_messages_check_deps_LQRTrajectory
+[  2%] Built target _quadrotor_msgs_generate_messages_check_deps_Gains
+[  2%] Built target _quadrotor_msgs_generate_messages_check_deps_SO3Command
+[ 17%] Built target mavros_msgs_generate_messages_lisp
+[ 17%] Built target mavros_msgs_generate_messages_cpp
+[ 18%] Built target mavros_msgs_generate_messages_eus
+[ 18%] Built target mavros_msgs_generate_messages_py
+[ 21%] Built target mavros_msgs_generate_messages_nodejs
+[ 41%] Built target quadrotor_msgs_generate_messages_eus
+[ 74%] Built target quadrotor_msgs_generate_messages_nodejs
+[ 85%] Built target quadrotor_msgs_generate_messages_py
+[ 86%] Built target quadrotor_msgs_generate_messages_lisp
+[ 87%] Built target quadrotor_msgs_generate_messages_cpp
+[ 87%] Built target mavros_msgs_generate_messages
+[ 87%] Built target quadrotor_msgs_generate_messages
+[ 91%] Built target decode_msgs
+[ 91%] Built target encode_msgs
+[ 93%] Built target control_example
+[ 94%] Built target quadrotor_simulator_so3
+[ 96%] Built target so3_control_nodelet
+[ 97%] Building CXX object so3_control/CMakeFiles/network_control_node.dir/src/NetworkControl.cpp.o
+[ 98%] Building CXX object so3_control/CMakeFiles/network_control_node.dir/src/network_control_node.cpp.o
+In file included from /workspace/YOPO/Controller/src/so3_control/include/so3_control/NetworkControl.h:14,
+                 from /workspace/YOPO/Controller/src/so3_control/src/NetworkControl.cpp:1:
+/workspace/YOPO/Controller/src/so3_control/include/so3_control/mavros_interface.h:48:5: warning: ‘typedef’ was ignored in this declaration
+   48 |     typedef struct mavros_state_t
+      |     ^~~~~~~
+In file included from /workspace/YOPO/Controller/src/so3_control/include/so3_control/NetworkControl.h:14,
+                 from /workspace/YOPO/Controller/src/so3_control/src/network_control_node.cpp:1:
+/workspace/YOPO/Controller/src/so3_control/include/so3_control/mavros_interface.h:48:5: warning: ‘typedef’ was ignored in this declaration
+   48 |     typedef struct mavros_state_t
+      |     ^~~~~~~
+[100%] Linking CXX executable /workspace/YOPO/Controller/devel/lib/so3_control/network_control_node
+[100%] Built target network_control_node
+Base path: /workspace/YOPO/Controller
+Source space: /workspace/YOPO/Controller/src
+Build space: /workspace/YOPO/Controller/build
+Devel space: /workspace/YOPO/Controller/devel
+Install space: /workspace/YOPO/Controller/install
+####
+#### Running command: "make cmake_check_build_system" in "/workspace/YOPO/Controller/build"
+####
+####
+#### Running command: "make -j24 -l24" in "/workspace/YOPO/Controller/build"
+####

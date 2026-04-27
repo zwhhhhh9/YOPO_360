@@ -143,7 +143,7 @@ private:
         ros::ServiceClient client = nh_.serviceClient<quadrotor_msgs::SetTakeoffLand>("takeoff_land");
         quadrotor_msgs::SetTakeoffLand srv;
         srv.request.takeoff = true;
-        srv.request.takeoff_altitude = 2.0;
+        srv.request.takeoff_altitude = 0.8;
     
         if (client.call(srv)) {
             ROS_INFO("Takeoff called successfully");

@@ -1,0 +1,13 @@
+[0m[INFO] [1777175062.900751558]: rviz version 1.14.26[0m
+[0m[INFO] [1777175062.900780237]: compiled against Qt version 5.12.8[0m
+[0m[INFO] [1777175062.900784453]: compiled against OGRE version 1.9.0 (Ghadamon)[0m
+Error in XmlRpcClient::writeRequest: write error (Connection refused).
+Error in XmlRpcDispatch::work: couldn't find source iterator
+[0m[INFO] [1777175063.886839018]: Forcing OpenGl version 0.[0m
+[0m[INFO] [1777175064.203136881]: Stereo is NOT SUPPORTED[0m
+[0m[INFO] [1777175064.203176076]: OpenGL device: NVIDIA GeForce RTX 5080 Laptop GPU/PCIe/SSE2[0m
+[0m[INFO] [1777175064.203185147]: OpenGl version: 4.6 (GLSL 4.6).[0m
+[0m[INFO] [1777175151.706228985]: Setting goal: Frame:world, Position(-31.677, 37.704, 0.000), Orientation(0.000, 0.000, 0.988, 0.158) = Angle: 2.825
+[0m
+[0m[INFO] [1777176055.578654523]: Setting goal: Frame:world, Position(43.650, 49.998, 0.000), Orientation(0.000, 0.000, -0.016, 1.000) = Angle: -0.032
+[0m

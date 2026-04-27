@@ -1,0 +1,52 @@
+[33m[WARN] [1777175064.547712769]: Simulator loop overrun: loop_time = 9.35 ms > expected 1.00 ms![0m
+kx: (5.700000, 5.700000, 6.200000), kv: (3.400000, 3.400000, 4.000000) 
+[0m[INFO] [1777175065.560804198]: Odom Recived! Ready to TakeOff...[0m
+[0m[INFO] [1777175065.563123436]: Takeoff called successfully[0m
+takeoff process start
+[0m[INFO] [1777175065.563179211]: UAV will be armed![0m
+takeoff altitude: 0.6 m
+takeoff velocity: 0.8 m/s
+... logging to /tmp/.ros/log/36f0a064-4122-11f1-8b87-ac45ef38224b/roslaunch-action-Legion-Y9000P-IAX10H-3929.log
+Checking log directory for disk usage. This may take a while.
+Press Ctrl-C to interrupt
+Done checking log file disk usage. Usage is <1GB.
+]2;/workspace/YOPO/Controller/src/so3_quadrotor_simulator/launch/simulator_attitude_control.launch
+[1mstarted roslaunch server http://action-Legion-Y9000P-IAX10H:34459/[0m
+
+SUMMARY
+========
+
+PARAMETERS
+ * /network_controller_node/hover_thrust: 0.375
+ * /network_controller_node/is_simulation: True
+ * /network_controller_node/logger_file_name: /workspace/YOPO/C...
+ * /network_controller_node/record_log: False
+ * /network_controller_node/use_disturbance_observer: True
+ * /quadrotor_simulator_so3/rate/odom: 100.0
+ * /quadrotor_simulator_so3/simulator/init_state_x: 0.0
+ * /quadrotor_simulator_so3/simulator/init_state_y: 0.0
+ * /quadrotor_simulator_so3/simulator/init_state_z: 0.6
+ * /rosdistro: noetic
+ * /rosversion: 1.17.4
+
+NODES
+  /
+    network_controller_node (so3_control/network_control_node)
+    quadrotor_simulator_so3 (so3_quadrotor_simulator/quadrotor_simulator_so3)
+
+auto-starting new master
+[1mprocess[master]: started with pid [3990][0m
+[1mROS_MASTER_URI=http://localhost:11311[0m
+]2;/workspace/YOPO/Controller/src/so3_quadrotor_simulator/launch/simulator_attitude_control.launch http://localhost:11311
+[1msetting /run_id to 36f0a064-4122-11f1-8b87-ac45ef38224b[0m
+[1mprocess[rosout-1]: started with pid [4002][0m
+started core service [/rosout]
+[1mprocess[quadrotor_simulator_so3-2]: started with pid [4009][0m
+[1mprocess[network_controller_node-3]: started with pid [4010][0m
+[network_controller_node-3] killing on exit
+[quadrotor_simulator_so3-2] killing on exit
+[rosout-1] killing on exit
+[master] killing on exit
+shutting down processing monitor...
+... shutting down processing monitor complete
+[1mdone[0m

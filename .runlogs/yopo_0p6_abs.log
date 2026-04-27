@@ -1,0 +1,14 @@
+tensorrt not found.
+load weight from: /workspace/YOPO/YOPO/saved/YOPO_4/epoch50.pth
+---------- Param --------
+| max speed    =    6.0 |
+| max accel    =    6.0 |
+| traj time    =    1.7 |
+| max radio    =   10.0 |
+-------------------------
+YOPO Net Node Ready!
+Arrive!
+New Goal: (-31.7, 37.7)
+Arrive!
+New Goal: (43.7, 50.0)
+Arrive!

@@ -1,0 +1,1716 @@
+record tensorboard log to  /workspace/YOPO/YOPO/saved/YOPO_4
+Loading network...
+---------- Param --------
+| max speed    =    6.0 |
+| max accel    =    6.0 |
+| traj time    =    1.7 |
+| max radio    =   10.0 |
+-------------------------
+Training from scratch
+Building ESDF map...
+    pointcloud-0.ply: x=(-32.83, 32.12), y=(-32.88, 32.23), z=(-0.05, 14.31)
+    pointcloud-1.ply: x=(-32.08, 33.25), y=(-32.54, 33.82), z=(-0.05, 14.42)
+    pointcloud-2.ply: x=(-32.14, 33.30), y=(-31.73, 32.54), z=(-0.05, 14.43)
+    pointcloud-3.ply: x=(-32.38, 31.52), y=(-32.46, 32.24), z=(-0.05, 14.42)
+    pointcloud-4.ply: x=(-31.93, 33.33), y=(-32.73, 32.03), z=(-0.05, 14.34)
+    pointcloud-5.ply: x=(-32.57, 32.13), y=(-32.59, 32.87), z=(-0.05, 14.33)
+    pointcloud-6.ply: x=(-31.67, 31.13), y=(-32.32, 32.38), z=(-0.05, 14.32)
+    pointcloud-7.ply: x=(-32.99, 33.55), y=(-33.17, 32.20), z=(-0.05, 14.36)
+    pointcloud-8.ply: x=(-32.46, 34.01), y=(-33.19, 32.20), z=(-0.05, 14.34)
+    pointcloud-9.ply: x=(-33.51, 32.41), y=(-32.64, 33.33), z=(-0.04, 14.40)
+Map built!
+------ Actual Loss ------
+| smooth       = 0.0013 |
+| safety       = 1.0000 |
+| goal         = 0.1500 |
+| height       = 5.0000 |
+-------------------------
+Network Loaded! Loading Dataset...
+----------------- Sampling State --------------------
+| X-Y-Z | Vel 95% Range(m/s)  | Acc 95% Range(m/s2) |
+|-------|---------------------|---------------------|
+|   0   |    0.0   ~   6.0    |   -6.0   ~   6.0    |
+|   1   |   -5.4   ~   5.4    |   -6.0   ~   6.0    |
+|   2   |   -3.6   ~   3.6    |   -3.6   ~   3.6    |
+-----------------------------------------------------
+| Goal Pitch 90% (deg)        |   -0.0   ~   0.0    |
+| Goal Yaw   90% (deg)        |   -40.0  ~  40.0    |
+-----------------------------------------------------
+Datafolders:
+     /workspace/YOPO/YOPO/policy/../../dataset/0
+     /workspace/YOPO/YOPO/policy/../../dataset/1
+     /workspace/YOPO/YOPO/policy/../../dataset/2
+     /workspace/YOPO/YOPO/policy/../../dataset/3
+     /workspace/YOPO/YOPO/policy/../../dataset/4
+     /workspace/YOPO/YOPO/policy/../../dataset/5
+     /workspace/YOPO/YOPO/policy/../../dataset/6
+     /workspace/YOPO/YOPO/policy/../../dataset/7
+     /workspace/YOPO/YOPO/policy/../../dataset/8
+     /workspace/YOPO/YOPO/policy/../../dataset/9
+Loading train dataset
+=============== Train Data Summary ===============
+Images       | Count: 90000 |  Shape: 160,96
+Positions    | Count: 90000 |  Shape: 3
+Quaternions  | Count: 90000 |  Shape: 4
+==================================================
+Loading valid dataset
+=============== Valid Data Summary ===============
+Images       | Count: 10000 |  Shape: 160,96
+Positions    | Count: 10000 |  Shape: 3
+Quaternions  | Count: 10000 |  Shape: 4
+==================================================
+Dataset Loaded!
+[02:37:54] Epoch: 0, Traj Loss: 4.56, Score Loss: 1.01 Batch yopo_trainer.py:109
+           FPS: 67                                                              
+[02:37:59] Epoch: 0, Traj Loss: 4.24, Score Loss: 0.601      yopo_trainer.py:109
+           Batch FPS: 78.9                                                      
+[02:38:03] Epoch: 0, Traj Loss: 4.13, Score Loss: 0.55 Batch yopo_trainer.py:109
+           FPS: 84.4                                                            
+[02:38:07] Epoch: 0, Traj Loss: 4.04, Score Loss: 0.532      yopo_trainer.py:109
+           Batch FPS: 87.6                                                      
+[02:38:11] Epoch: 0, Traj Loss: 3.95, Score Loss: 0.473      yopo_trainer.py:109
+           Batch FPS: 87.7                                                      
+[02:38:15] Epoch: 0, Traj Loss: 3.97, Score Loss: 0.476      yopo_trainer.py:109
+           Batch FPS: 88.5                                                      
+[02:38:19] Epoch: 0, Traj Loss: 3.94, Score Loss: 0.46 Batch yopo_trainer.py:109
+           FPS: 86.8                                                            
+[02:38:23] Epoch: 0, Traj Loss: 3.93, Score Loss: 0.434      yopo_trainer.py:109
+           Batch FPS: 87.2                                                      
+[02:38:27] Epoch: 0, Traj Loss: 3.94, Score Loss: 0.411      yopo_trainer.py:109
+           Batch FPS: 80.4                                                      
+[02:38:32] Epoch: 0, Traj Loss: 3.92, Score Loss: 0.37 Batch yopo_trainer.py:109
+           FPS: 75.6                                                            
+[02:38:37] Epoch: 0, Traj Loss: 3.91, Score Loss: 0.314      yopo_trainer.py:109
+           Batch FPS: 76.5                                                      
+[02:38:41] Epoch: 0, Traj Loss: 3.91, Score Loss: 0.264      yopo_trainer.py:109
+           Batch FPS: 76                                                        
+[02:38:46] Epoch: 0, Traj Loss: 3.93, Score Loss: 0.219      yopo_trainer.py:109
+           Batch FPS: 76.9                                                      
+[02:38:50] Epoch: 0, Traj Loss: 3.93, Score Loss: 0.202      yopo_trainer.py:109
+           Batch FPS: 77                                                        
+[02:38:55] Epoch: 0, Traj Loss: 3.91, Score Loss: 0.174      yopo_trainer.py:109
+           Batch FPS: 83.3                                                      
+[02:38:59] Epoch: 0, Traj Loss: 3.88, Score Loss: 0.157      yopo_trainer.py:109
+           Batch FPS: 82.1                                                      
+[02:39:02] Eval: 0, Traj Loss: 3.87, Score Loss: 0.172       yopo_trainer.py:139
+[02:39:06] Epoch: 1, Traj Loss: 3.86, Score Loss: 0.143      yopo_trainer.py:109
+           Batch FPS: 82.8                                                      
+[02:39:10] Epoch: 1, Traj Loss: 3.86, Score Loss: 0.135      yopo_trainer.py:109
+           Batch FPS: 80.9                                                      
+[02:39:14] Epoch: 1, Traj Loss: 3.89, Score Loss: 0.127      yopo_trainer.py:109
+           Batch FPS: 80.3                                                      
+[02:39:19] Epoch: 1, Traj Loss: 3.86, Score Loss: 0.115      yopo_trainer.py:109
+           Batch FPS: 79.6                                                      
+[02:39:24] Epoch: 1, Traj Loss: 3.88, Score Loss: 0.116      yopo_trainer.py:109
+           Batch FPS: 75.7                                                      
+[02:39:28] Epoch: 1, Traj Loss: 3.89, Score Loss: 0.109      yopo_trainer.py:109
+           Batch FPS: 75.9                                                      
+[02:39:33] Epoch: 1, Traj Loss: 3.83, Score Loss: 0.101      yopo_trainer.py:109
+           Batch FPS: 75.5                                                      
+[02:39:37] Epoch: 1, Traj Loss: 3.85, Score Loss: 0.0994     yopo_trainer.py:109
+           Batch FPS: 75.7                                                      
+[02:39:42] Epoch: 1, Traj Loss: 3.88, Score Loss: 0.0943     yopo_trainer.py:109
+           Batch FPS: 76.7                                                      
+[02:39:46] Epoch: 1, Traj Loss: 3.87, Score Loss: 0.0955     yopo_trainer.py:109
+           Batch FPS: 80.2                                                      
+[02:39:51] Epoch: 1, Traj Loss: 3.85, Score Loss: 0.0901     yopo_trainer.py:109
+           Batch FPS: 80.4                                                      
+[02:39:55] Epoch: 1, Traj Loss: 3.85, Score Loss: 0.0892     yopo_trainer.py:109
+           Batch FPS: 84.9                                                      
+[02:39:59] Epoch: 1, Traj Loss: 3.85, Score Loss: 0.0856     yopo_trainer.py:109
+           Batch FPS: 85.5                                                      
+[02:40:03] Epoch: 1, Traj Loss: 3.82, Score Loss: 0.0828     yopo_trainer.py:109
+           Batch FPS: 80.3                                                      
+[02:40:08] Epoch: 1, Traj Loss: 3.84, Score Loss: 0.0817     yopo_trainer.py:109
+           Batch FPS: 77.2                                                      
+[02:40:13] Epoch: 1, Traj Loss: 3.86, Score Loss: 0.0809     yopo_trainer.py:109
+           Batch FPS: 75.5                                                      
+[02:40:15] Eval: 1, Traj Loss: 3.85, Score Loss: 0.0754      yopo_trainer.py:139
+[02:40:20] Epoch: 2, Traj Loss: 3.83, Score Loss: 0.0807     yopo_trainer.py:109
+           Batch FPS: 77.3                                                      
+[02:40:24] Epoch: 2, Traj Loss: 3.85, Score Loss: 0.0787     yopo_trainer.py:109
+           Batch FPS: 79.7                                                      
+[02:40:29] Epoch: 2, Traj Loss: 3.83, Score Loss: 0.0751     yopo_trainer.py:109
+           Batch FPS: 79.4                                                      
+[02:40:33] Epoch: 2, Traj Loss: 3.83, Score Loss: 0.0784     yopo_trainer.py:109
+           Batch FPS: 80.4                                                      
+[02:40:37] Epoch: 2, Traj Loss: 3.84, Score Loss: 0.0743     yopo_trainer.py:109
+           Batch FPS: 80                                                        
+[02:40:42] Epoch: 2, Traj Loss: 3.85, Score Loss: 0.0781     yopo_trainer.py:109
+           Batch FPS: 77.4                                                      
+[02:40:47] Epoch: 2, Traj Loss: 3.87, Score Loss: 0.0759     yopo_trainer.py:109
+           Batch FPS: 75                                                        
+[02:40:51] Epoch: 2, Traj Loss: 3.83, Score Loss: 0.0717     yopo_trainer.py:109
+           Batch FPS: 75.1                                                      
+[02:40:56] Epoch: 2, Traj Loss: 3.81, Score Loss: 0.0711     yopo_trainer.py:109
+           Batch FPS: 75.2                                                      
+[02:41:01] Epoch: 2, Traj Loss: 3.83, Score Loss: 0.0706     yopo_trainer.py:109
+           Batch FPS: 75.4                                                      
+[02:41:05] Epoch: 2, Traj Loss: 3.78, Score Loss: 0.0671     yopo_trainer.py:109
+           Batch FPS: 83.2                                                      
+[02:41:09] Epoch: 2, Traj Loss: 3.86, Score Loss: 0.0692     yopo_trainer.py:109
+           Batch FPS: 79.7                                                      
+[02:41:14] Epoch: 2, Traj Loss: 3.83, Score Loss: 0.0721     yopo_trainer.py:109
+           Batch FPS: 76.5                                                      
+[02:41:19] Epoch: 2, Traj Loss: 3.8, Score Loss: 0.0682      yopo_trainer.py:109
+           Batch FPS: 74.3                                                      
+[02:41:23] Epoch: 2, Traj Loss: 3.81, Score Loss: 0.067      yopo_trainer.py:109
+           Batch FPS: 73.8                                                      
+[02:41:28] Epoch: 2, Traj Loss: 3.82, Score Loss: 0.0669     yopo_trainer.py:109
+           Batch FPS: 74.8                                                      
+[02:41:31] Eval: 2, Traj Loss: 3.82, Score Loss: 0.0626      yopo_trainer.py:139
+[02:41:35] Epoch: 3, Traj Loss: 3.82, Score Loss: 0.068      yopo_trainer.py:109
+           Batch FPS: 80.7                                                      
+[02:41:39] Epoch: 3, Traj Loss: 3.83, Score Loss: 0.0676     yopo_trainer.py:109
+           Batch FPS: 83                                                        
+[02:41:43] Epoch: 3, Traj Loss: 3.8, Score Loss: 0.0674      yopo_trainer.py:109
+           Batch FPS: 84.8                                                      
+[02:41:47] Epoch: 3, Traj Loss: 3.82, Score Loss: 0.0644     yopo_trainer.py:109
+           Batch FPS: 88.3                                                      
+[02:41:52] Epoch: 3, Traj Loss: 3.83, Score Loss: 0.0656     yopo_trainer.py:109
+           Batch FPS: 82.3                                                      
+[02:41:56] Epoch: 3, Traj Loss: 3.81, Score Loss: 0.0647     yopo_trainer.py:109
+           Batch FPS: 83.1                                                      
+[02:42:00] Epoch: 3, Traj Loss: 3.8, Score Loss: 0.0642      yopo_trainer.py:109
+           Batch FPS: 82.7                                                      
+[02:42:04] Epoch: 3, Traj Loss: 3.81, Score Loss: 0.0638     yopo_trainer.py:109
+           Batch FPS: 82.6                                                      
+[02:42:09] Epoch: 3, Traj Loss: 3.79, Score Loss: 0.0628     yopo_trainer.py:109
+           Batch FPS: 83.1                                                      
+[02:42:13] Epoch: 3, Traj Loss: 3.79, Score Loss: 0.0615     yopo_trainer.py:109
+           Batch FPS: 83.7                                                      
+[02:42:17] Epoch: 3, Traj Loss: 3.8, Score Loss: 0.062 Batch yopo_trainer.py:109
+           FPS: 82.8                                                            
+[02:42:21] Epoch: 3, Traj Loss: 3.77, Score Loss: 0.0632     yopo_trainer.py:109
+           Batch FPS: 83.2                                                      
+[02:42:25] Epoch: 3, Traj Loss: 3.83, Score Loss: 0.0645     yopo_trainer.py:109
+           Batch FPS: 82.5                                                      
+[02:42:30] Epoch: 3, Traj Loss: 3.82, Score Loss: 0.0619     yopo_trainer.py:109
+           Batch FPS: 80.1                                                      
+[02:42:34] Epoch: 3, Traj Loss: 3.81, Score Loss: 0.0606     yopo_trainer.py:109
+           Batch FPS: 77.4                                                      
+[02:42:39] Epoch: 3, Traj Loss: 3.78, Score Loss: 0.0602     yopo_trainer.py:109
+           Batch FPS: 78.2                                                      
+[02:42:41] Eval: 3, Traj Loss: 3.77, Score Loss: 0.057       yopo_trainer.py:139
+[02:42:46] Epoch: 4, Traj Loss: 3.77, Score Loss: 0.056      yopo_trainer.py:109
+           Batch FPS: 80.3                                                      
+[02:42:50] Epoch: 4, Traj Loss: 3.82, Score Loss: 0.0612     yopo_trainer.py:109
+           Batch FPS: 77                                                        
+[02:42:55] Epoch: 4, Traj Loss: 3.82, Score Loss: 0.0594     yopo_trainer.py:109
+           Batch FPS: 77.2                                                      
+[02:42:59] Epoch: 4, Traj Loss: 3.77, Score Loss: 0.0584     yopo_trainer.py:109
+           Batch FPS: 77.5                                                      
+[02:43:04] Epoch: 4, Traj Loss: 3.8, Score Loss: 0.0588      yopo_trainer.py:109
+           Batch FPS: 77.7                                                      
+[02:43:09] Epoch: 4, Traj Loss: 3.8, Score Loss: 0.0564      yopo_trainer.py:109
+           Batch FPS: 77.6                                                      
+[02:43:13] Epoch: 4, Traj Loss: 3.78, Score Loss: 0.0584     yopo_trainer.py:109
+           Batch FPS: 81.2                                                      
+[02:43:17] Epoch: 4, Traj Loss: 3.77, Score Loss: 0.0599     yopo_trainer.py:109
+           Batch FPS: 83.3                                                      
+[02:43:21] Epoch: 4, Traj Loss: 3.8, Score Loss: 0.0558      yopo_trainer.py:109
+           Batch FPS: 82.6                                                      
+[02:43:26] Epoch: 4, Traj Loss: 3.81, Score Loss: 0.0571     yopo_trainer.py:109
+           Batch FPS: 82.8                                                      
+[02:43:30] Epoch: 4, Traj Loss: 3.8, Score Loss: 0.0563      yopo_trainer.py:109
+           Batch FPS: 79.2                                                      
+[02:43:35] Epoch: 4, Traj Loss: 3.79, Score Loss: 0.0576     yopo_trainer.py:109
+           Batch FPS: 76.4                                                      
+[02:43:39] Epoch: 4, Traj Loss: 3.78, Score Loss: 0.0549     yopo_trainer.py:109
+           Batch FPS: 77.9                                                      
+[02:43:44] Epoch: 4, Traj Loss: 3.77, Score Loss: 0.0534     yopo_trainer.py:109
+           Batch FPS: 78.2                                                      
+[02:43:48] Epoch: 4, Traj Loss: 3.76, Score Loss: 0.0543     yopo_trainer.py:109
+           Batch FPS: 79.9                                                      
+[02:43:52] Epoch: 4, Traj Loss: 3.79, Score Loss: 0.0544     yopo_trainer.py:109
+           Batch FPS: 81.2                                                      
+[02:43:55] Eval: 4, Traj Loss: 3.79, Score Loss: 0.0561      yopo_trainer.py:139
+[02:43:59] Epoch: 5, Traj Loss: 3.78, Score Loss: 0.0576     yopo_trainer.py:109
+           Batch FPS: 77.8                                                      
+[02:44:04] Epoch: 5, Traj Loss: 3.8, Score Loss: 0.0542      yopo_trainer.py:109
+           Batch FPS: 75.2                                                      
+[02:44:09] Epoch: 5, Traj Loss: 3.78, Score Loss: 0.0552     yopo_trainer.py:109
+           Batch FPS: 75.2                                                      
+[02:44:13] Epoch: 5, Traj Loss: 3.76, Score Loss: 0.0543     yopo_trainer.py:109
+           Batch FPS: 76                                                        
+[02:44:18] Epoch: 5, Traj Loss: 3.81, Score Loss: 0.0536     yopo_trainer.py:109
+           Batch FPS: 81.6                                                      
+[02:44:22] Epoch: 5, Traj Loss: 3.76, Score Loss: 0.054      yopo_trainer.py:109
+           Batch FPS: 82                                                        
+[02:44:26] Epoch: 5, Traj Loss: 3.78, Score Loss: 0.0541     yopo_trainer.py:109
+           Batch FPS: 81.8                                                      
+[02:44:30] Epoch: 5, Traj Loss: 3.8, Score Loss: 0.054 Batch yopo_trainer.py:109
+           FPS: 81.9                                                            
+[02:44:35] Epoch: 5, Traj Loss: 3.78, Score Loss: 0.052      yopo_trainer.py:109
+           Batch FPS: 82.2                                                      
+[02:44:39] Epoch: 5, Traj Loss: 3.77, Score Loss: 0.055      yopo_trainer.py:109
+           Batch FPS: 81.8                                                      
+[02:44:43] Epoch: 5, Traj Loss: 3.77, Score Loss: 0.0517     yopo_trainer.py:109
+           Batch FPS: 81.9                                                      
+[02:44:48] Epoch: 5, Traj Loss: 3.76, Score Loss: 0.0525     yopo_trainer.py:109
+           Batch FPS: 81.9                                                      
+[02:44:52] Epoch: 5, Traj Loss: 3.76, Score Loss: 0.0502     yopo_trainer.py:109
+           Batch FPS: 81.9                                                      
+[02:44:56] Epoch: 5, Traj Loss: 3.78, Score Loss: 0.0525     yopo_trainer.py:109
+           Batch FPS: 78.2                                                      
+[02:45:01] Epoch: 5, Traj Loss: 3.79, Score Loss: 0.0524     yopo_trainer.py:109
+           Batch FPS: 76.7                                                      
+[02:45:06] Epoch: 5, Traj Loss: 3.79, Score Loss: 0.0524     yopo_trainer.py:109
+           Batch FPS: 76.3                                                      
+[02:45:08] Eval: 5, Traj Loss: 3.77, Score Loss: 0.0453      yopo_trainer.py:139
+[02:45:13] Epoch: 6, Traj Loss: 3.76, Score Loss: 0.0491     yopo_trainer.py:109
+           Batch FPS: 79.2                                                      
+[02:45:17] Epoch: 6, Traj Loss: 3.79, Score Loss: 0.0487     yopo_trainer.py:109
+           Batch FPS: 81.3                                                      
+[02:45:21] Epoch: 6, Traj Loss: 3.74, Score Loss: 0.0507     yopo_trainer.py:109
+           Batch FPS: 80.6                                                      
+[02:45:26] Epoch: 6, Traj Loss: 3.78, Score Loss: 0.0508     yopo_trainer.py:109
+           Batch FPS: 81.3                                                      
+[02:45:30] Epoch: 6, Traj Loss: 3.74, Score Loss: 0.049      yopo_trainer.py:109
+           Batch FPS: 80.7                                                      
+[02:45:34] Epoch: 6, Traj Loss: 3.8, Score Loss: 0.0501      yopo_trainer.py:109
+           Batch FPS: 80.1                                                      
+[02:45:39] Epoch: 6, Traj Loss: 3.81, Score Loss: 0.0509     yopo_trainer.py:109
+           Batch FPS: 80.2                                                      
+[02:45:43] Epoch: 6, Traj Loss: 3.78, Score Loss: 0.0495     yopo_trainer.py:109
+           Batch FPS: 79.5                                                      
+[02:45:48] Epoch: 6, Traj Loss: 3.75, Score Loss: 0.0478     yopo_trainer.py:109
+           Batch FPS: 75.6                                                      
+[02:45:52] Epoch: 6, Traj Loss: 3.79, Score Loss: 0.0492     yopo_trainer.py:109
+           Batch FPS: 76.6                                                      
+[02:45:57] Epoch: 6, Traj Loss: 3.75, Score Loss: 0.0468     yopo_trainer.py:109
+           Batch FPS: 76.5                                                      
+[02:46:02] Epoch: 6, Traj Loss: 3.79, Score Loss: 0.0475     yopo_trainer.py:109
+           Batch FPS: 76.7                                                      
+[02:46:06] Epoch: 6, Traj Loss: 3.77, Score Loss: 0.0495     yopo_trainer.py:109
+           Batch FPS: 76.6                                                      
+[02:46:11] Epoch: 6, Traj Loss: 3.75, Score Loss: 0.0486     yopo_trainer.py:109
+           Batch FPS: 77                                                        
+[02:46:15] Epoch: 6, Traj Loss: 3.75, Score Loss: 0.0488     yopo_trainer.py:109
+           Batch FPS: 77.2                                                      
+[02:46:20] Epoch: 6, Traj Loss: 3.74, Score Loss: 0.0482     yopo_trainer.py:109
+           Batch FPS: 77.3                                                      
+[02:46:22] Eval: 6, Traj Loss: 3.77, Score Loss: 0.044       yopo_trainer.py:139
+[02:46:27] Epoch: 7, Traj Loss: 3.81, Score Loss: 0.0491     yopo_trainer.py:109
+           Batch FPS: 79.9                                                      
+[02:46:31] Epoch: 7, Traj Loss: 3.77, Score Loss: 0.0469     yopo_trainer.py:109
+           Batch FPS: 81.8                                                      
+[02:46:35] Epoch: 7, Traj Loss: 3.79, Score Loss: 0.0475     yopo_trainer.py:109
+           Batch FPS: 81.8                                                      
+[02:46:40] Epoch: 7, Traj Loss: 3.75, Score Loss: 0.0484     yopo_trainer.py:109
+           Batch FPS: 81.8                                                      
+[02:46:44] Epoch: 7, Traj Loss: 3.75, Score Loss: 0.0502     yopo_trainer.py:109
+           Batch FPS: 81.5                                                      
+[02:46:49] Epoch: 7, Traj Loss: 3.76, Score Loss: 0.0475     yopo_trainer.py:109
+           Batch FPS: 76.8                                                      
+[02:46:53] Epoch: 7, Traj Loss: 3.78, Score Loss: 0.0453     yopo_trainer.py:109
+           Batch FPS: 76.1                                                      
+[02:46:58] Epoch: 7, Traj Loss: 3.78, Score Loss: 0.0474     yopo_trainer.py:109
+           Batch FPS: 76.1                                                      
+[02:47:02] Epoch: 7, Traj Loss: 3.78, Score Loss: 0.0471     yopo_trainer.py:109
+           Batch FPS: 76.6                                                      
+[02:47:07] Epoch: 7, Traj Loss: 3.79, Score Loss: 0.0451     yopo_trainer.py:109
+           Batch FPS: 75.8                                                      
+[02:47:12] Epoch: 7, Traj Loss: 3.78, Score Loss: 0.0459     yopo_trainer.py:109
+           Batch FPS: 75.9                                                      
+[02:47:16] Epoch: 7, Traj Loss: 3.78, Score Loss: 0.0489     yopo_trainer.py:109
+           Batch FPS: 79.4                                                      
+[02:47:20] Epoch: 7, Traj Loss: 3.75, Score Loss: 0.0449     yopo_trainer.py:109
+           Batch FPS: 82.2                                                      
+[02:47:25] Epoch: 7, Traj Loss: 3.78, Score Loss: 0.0443     yopo_trainer.py:109
+           Batch FPS: 82.8                                                      
+[02:47:29] Epoch: 7, Traj Loss: 3.77, Score Loss: 0.0463     yopo_trainer.py:109
+           Batch FPS: 87.2                                                      
+[02:47:33] Epoch: 7, Traj Loss: 3.81, Score Loss: 0.0478     yopo_trainer.py:109
+           Batch FPS: 82.1                                                      
+[02:47:36] Eval: 7, Traj Loss: 3.78, Score Loss: 0.0403      yopo_trainer.py:139
+[02:47:40] Epoch: 8, Traj Loss: 3.76, Score Loss: 0.0451     yopo_trainer.py:109
+           Batch FPS: 84.7                                                      
+[02:47:44] Epoch: 8, Traj Loss: 3.78, Score Loss: 0.0433     yopo_trainer.py:109
+           Batch FPS: 82.4                                                      
+[02:47:48] Epoch: 8, Traj Loss: 3.74, Score Loss: 0.0443     yopo_trainer.py:109
+           Batch FPS: 82.2                                                      
+[02:47:53] Epoch: 8, Traj Loss: 3.75, Score Loss: 0.0441     yopo_trainer.py:109
+           Batch FPS: 78.1                                                      
+[02:47:57] Epoch: 8, Traj Loss: 3.77, Score Loss: 0.0442     yopo_trainer.py:109
+           Batch FPS: 77.5                                                      
+[02:48:02] Epoch: 8, Traj Loss: 3.78, Score Loss: 0.0461     yopo_trainer.py:109
+           Batch FPS: 77.2                                                      
+[02:48:06] Epoch: 8, Traj Loss: 3.75, Score Loss: 0.0452     yopo_trainer.py:109
+           Batch FPS: 77.1                                                      
+[02:48:11] Epoch: 8, Traj Loss: 3.75, Score Loss: 0.0426     yopo_trainer.py:109
+           Batch FPS: 77.1                                                      
+[02:48:15] Epoch: 8, Traj Loss: 3.75, Score Loss: 0.0451     yopo_trainer.py:109
+           Batch FPS: 77                                                        
+[02:48:20] Epoch: 8, Traj Loss: 3.75, Score Loss: 0.0429     yopo_trainer.py:109
+           Batch FPS: 77                                                        
+[02:48:24] Epoch: 8, Traj Loss: 3.77, Score Loss: 0.0438     yopo_trainer.py:109
+           Batch FPS: 77.9                                                      
+[02:48:29] Epoch: 8, Traj Loss: 3.74, Score Loss: 0.0441     yopo_trainer.py:109
+           Batch FPS: 79                                                        
+[02:48:33] Epoch: 8, Traj Loss: 3.75, Score Loss: 0.0439     yopo_trainer.py:109
+           Batch FPS: 82.5                                                      
+[02:48:37] Epoch: 8, Traj Loss: 3.75, Score Loss: 0.0465     yopo_trainer.py:109
+           Batch FPS: 81.6                                                      
+[02:48:42] Epoch: 8, Traj Loss: 3.75, Score Loss: 0.0427     yopo_trainer.py:109
+           Batch FPS: 76.8                                                      
+[02:48:47] Epoch: 8, Traj Loss: 3.76, Score Loss: 0.0437     yopo_trainer.py:109
+           Batch FPS: 77                                                        
+[02:48:49] Eval: 8, Traj Loss: 3.77, Score Loss: 0.0389      yopo_trainer.py:139
+[02:48:54] Epoch: 9, Traj Loss: 3.77, Score Loss: 0.0402     yopo_trainer.py:109
+           Batch FPS: 79.1                                                      
+[02:48:58] Epoch: 9, Traj Loss: 3.74, Score Loss: 0.0431     yopo_trainer.py:109
+           Batch FPS: 82                                                        
+[02:49:02] Epoch: 9, Traj Loss: 3.79, Score Loss: 0.0436     yopo_trainer.py:109
+           Batch FPS: 78.5                                                      
+[02:49:07] Epoch: 9, Traj Loss: 3.74, Score Loss: 0.0435     yopo_trainer.py:109
+           Batch FPS: 75.5                                                      
+[02:49:12] Epoch: 9, Traj Loss: 3.76, Score Loss: 0.0423     yopo_trainer.py:109
+           Batch FPS: 75.6                                                      
+[02:49:16] Epoch: 9, Traj Loss: 3.78, Score Loss: 0.0445     yopo_trainer.py:109
+           Batch FPS: 75.5                                                      
+[02:49:21] Epoch: 9, Traj Loss: 3.77, Score Loss: 0.0446     yopo_trainer.py:109
+           Batch FPS: 75.7                                                      
+[02:49:26] Epoch: 9, Traj Loss: 3.77, Score Loss: 0.0428     yopo_trainer.py:109
+           Batch FPS: 75.4                                                      
+[02:49:30] Epoch: 9, Traj Loss: 3.73, Score Loss: 0.0409     yopo_trainer.py:109
+           Batch FPS: 76.8                                                      
+[02:49:35] Epoch: 9, Traj Loss: 3.75, Score Loss: 0.043      yopo_trainer.py:109
+           Batch FPS: 77.3                                                      
+[02:49:39] Epoch: 9, Traj Loss: 3.74, Score Loss: 0.041      yopo_trainer.py:109
+           Batch FPS: 77.3                                                      
+[02:49:44] Epoch: 9, Traj Loss: 3.75, Score Loss: 0.0423     yopo_trainer.py:109
+           Batch FPS: 77.3                                                      
+[02:49:48] Epoch: 9, Traj Loss: 3.78, Score Loss: 0.0422     yopo_trainer.py:109
+           Batch FPS: 78                                                        
+[02:49:53] Epoch: 9, Traj Loss: 3.77, Score Loss: 0.0432     yopo_trainer.py:109
+           Batch FPS: 77.9                                                      
+[02:49:57] Epoch: 9, Traj Loss: 3.79, Score Loss: 0.0418     yopo_trainer.py:109
+           Batch FPS: 77.4                                                      
+[02:50:02] Epoch: 9, Traj Loss: 3.77, Score Loss: 0.0412     yopo_trainer.py:109
+           Batch FPS: 81.7                                                      
+[02:50:04] Eval: 9, Traj Loss: 3.75, Score Loss: 0.0408      yopo_trainer.py:139
+[02:50:08] Epoch: 10, Traj Loss: 3.77, Score Loss: 0.0417    yopo_trainer.py:109
+           Batch FPS: 84.7                                                      
+[02:50:13] Epoch: 10, Traj Loss: 3.76, Score Loss: 0.043     yopo_trainer.py:109
+           Batch FPS: 79.5                                                      
+[02:50:17] Epoch: 10, Traj Loss: 3.77, Score Loss: 0.0397    yopo_trainer.py:109
+           Batch FPS: 75.8                                                      
+[02:50:22] Epoch: 10, Traj Loss: 3.75, Score Loss: 0.0409    yopo_trainer.py:109
+           Batch FPS: 75.3                                                      
+[02:50:27] Epoch: 10, Traj Loss: 3.75, Score Loss: 0.0398    yopo_trainer.py:109
+           Batch FPS: 79.5                                                      
+[02:50:31] Epoch: 10, Traj Loss: 3.76, Score Loss: 0.0423    yopo_trainer.py:109
+           Batch FPS: 75.5                                                      
+[02:50:36] Epoch: 10, Traj Loss: 3.78, Score Loss: 0.0415    yopo_trainer.py:109
+           Batch FPS: 75                                                        
+[02:50:41] Epoch: 10, Traj Loss: 3.77, Score Loss: 0.0403    yopo_trainer.py:109
+           Batch FPS: 75.4                                                      
+[02:50:45] Epoch: 10, Traj Loss: 3.79, Score Loss: 0.0415    yopo_trainer.py:109
+           Batch FPS: 75.8                                                      
+[02:50:50] Epoch: 10, Traj Loss: 3.75, Score Loss: 0.0418    yopo_trainer.py:109
+           Batch FPS: 75.5                                                      
+[02:50:54] Epoch: 10, Traj Loss: 3.78, Score Loss: 0.0406    yopo_trainer.py:109
+           Batch FPS: 74.8                                                      
+[02:50:59] Epoch: 10, Traj Loss: 3.76, Score Loss: 0.0416    yopo_trainer.py:109
+           Batch FPS: 76.2                                                      
+[02:51:04] Epoch: 10, Traj Loss: 3.76, Score Loss: 0.0411    yopo_trainer.py:109
+           Batch FPS: 76.1                                                      
+[02:51:08] Epoch: 10, Traj Loss: 3.77, Score Loss: 0.0413    yopo_trainer.py:109
+           Batch FPS: 79                                                        
+[02:51:12] Epoch: 10, Traj Loss: 3.78, Score Loss: 0.0416    yopo_trainer.py:109
+           Batch FPS: 81.2                                                      
+[02:51:17] Epoch: 10, Traj Loss: 3.8, Score Loss: 0.0403     yopo_trainer.py:109
+           Batch FPS: 77.2                                                      
+[02:51:20] Eval: 10, Traj Loss: 3.73, Score Loss: 0.0372     yopo_trainer.py:139
+[02:51:24] Epoch: 11, Traj Loss: 3.73, Score Loss: 0.0388    yopo_trainer.py:109
+           Batch FPS: 78.9                                                      
+[02:51:28] Epoch: 11, Traj Loss: 3.75, Score Loss: 0.0399    yopo_trainer.py:109
+           Batch FPS: 80.5                                                      
+[02:51:33] Epoch: 11, Traj Loss: 3.75, Score Loss: 0.0389    yopo_trainer.py:109
+           Batch FPS: 80.9                                                      
+[02:51:37] Epoch: 11, Traj Loss: 3.77, Score Loss: 0.0415    yopo_trainer.py:109
+           Batch FPS: 81.6                                                      
+[02:51:41] Epoch: 11, Traj Loss: 3.77, Score Loss: 0.0393    yopo_trainer.py:109
+           Batch FPS: 81.5                                                      
+[02:51:46] Epoch: 11, Traj Loss: 3.75, Score Loss: 0.0399    yopo_trainer.py:109
+           Batch FPS: 76.4                                                      
+[02:51:51] Epoch: 11, Traj Loss: 3.77, Score Loss: 0.041     yopo_trainer.py:109
+           Batch FPS: 76.5                                                      
+[02:51:55] Epoch: 11, Traj Loss: 3.78, Score Loss: 0.0394    yopo_trainer.py:109
+           Batch FPS: 77.3                                                      
+[02:52:00] Epoch: 11, Traj Loss: 3.74, Score Loss: 0.0388    yopo_trainer.py:109
+           Batch FPS: 76.7                                                      
+[02:52:04] Epoch: 11, Traj Loss: 3.77, Score Loss: 0.0389    yopo_trainer.py:109
+           Batch FPS: 76.9                                                      
+[02:52:09] Epoch: 11, Traj Loss: 3.77, Score Loss: 0.0395    yopo_trainer.py:109
+           Batch FPS: 77.1                                                      
+[02:52:13] Epoch: 11, Traj Loss: 3.74, Score Loss: 0.0379    yopo_trainer.py:109
+           Batch FPS: 79.8                                                      
+[02:52:18] Epoch: 11, Traj Loss: 3.77, Score Loss: 0.0397    yopo_trainer.py:109
+           Batch FPS: 75.5                                                      
+[02:52:23] Epoch: 11, Traj Loss: 3.74, Score Loss: 0.0395    yopo_trainer.py:109
+           Batch FPS: 75.6                                                      
+[02:52:27] Epoch: 11, Traj Loss: 3.72, Score Loss: 0.0376    yopo_trainer.py:109
+           Batch FPS: 76.8                                                      
+[02:52:32] Epoch: 11, Traj Loss: 3.76, Score Loss: 0.0401    yopo_trainer.py:109
+           Batch FPS: 77.5                                                      
+[02:52:34] Eval: 11, Traj Loss: 3.75, Score Loss: 0.0407     yopo_trainer.py:139
+[02:52:39] Epoch: 12, Traj Loss: 3.76, Score Loss: 0.0397    yopo_trainer.py:109
+           Batch FPS: 78.8                                                      
+[02:52:43] Epoch: 12, Traj Loss: 3.72, Score Loss: 0.0361    yopo_trainer.py:109
+           Batch FPS: 81.2                                                      
+[02:52:47] Epoch: 12, Traj Loss: 3.78, Score Loss: 0.0407    yopo_trainer.py:109
+           Batch FPS: 80.4                                                      
+[02:52:52] Epoch: 12, Traj Loss: 3.73, Score Loss: 0.0392    yopo_trainer.py:109
+           Batch FPS: 81.1                                                      
+[02:52:56] Epoch: 12, Traj Loss: 3.73, Score Loss: 0.0381    yopo_trainer.py:109
+           Batch FPS: 81.5                                                      
+[02:53:01] Epoch: 12, Traj Loss: 3.76, Score Loss: 0.038     yopo_trainer.py:109
+           Batch FPS: 75.7                                                      
+[02:53:05] Epoch: 12, Traj Loss: 3.74, Score Loss: 0.0368    yopo_trainer.py:109
+           Batch FPS: 76                                                        
+[02:53:10] Epoch: 12, Traj Loss: 3.75, Score Loss: 0.0386    yopo_trainer.py:109
+           Batch FPS: 80                                                        
+[02:53:14] Epoch: 12, Traj Loss: 3.77, Score Loss: 0.0391    yopo_trainer.py:109
+           Batch FPS: 80.6                                                      
+[02:53:18] Epoch: 12, Traj Loss: 3.75, Score Loss: 0.0381    yopo_trainer.py:109
+           Batch FPS: 81                                                        
+[02:53:23] Epoch: 12, Traj Loss: 3.77, Score Loss: 0.0388    yopo_trainer.py:109
+           Batch FPS: 80.8                                                      
+[02:53:27] Epoch: 12, Traj Loss: 3.76, Score Loss: 0.0395    yopo_trainer.py:109
+           Batch FPS: 77.4                                                      
+[02:53:32] Epoch: 12, Traj Loss: 3.76, Score Loss: 0.0373    yopo_trainer.py:109
+           Batch FPS: 76.7                                                      
+[02:53:36] Epoch: 12, Traj Loss: 3.75, Score Loss: 0.0384    yopo_trainer.py:109
+           Batch FPS: 76.8                                                      
+[02:53:41] Epoch: 12, Traj Loss: 3.75, Score Loss: 0.036     yopo_trainer.py:109
+           Batch FPS: 76.8                                                      
+[02:53:46] Epoch: 12, Traj Loss: 3.76, Score Loss: 0.0372    yopo_trainer.py:109
+           Batch FPS: 76.5                                                      
+[02:53:48] Eval: 12, Traj Loss: 3.75, Score Loss: 0.0342     yopo_trainer.py:139
+[02:53:53] Epoch: 13, Traj Loss: 3.74, Score Loss: 0.0373    yopo_trainer.py:109
+           Batch FPS: 74.6                                                      
+[02:53:58] Epoch: 13, Traj Loss: 3.74, Score Loss: 0.0362    yopo_trainer.py:109
+           Batch FPS: 75                                                        
+[02:54:02] Epoch: 13, Traj Loss: 3.72, Score Loss: 0.0356    yopo_trainer.py:109
+           Batch FPS: 74.8                                                      
+[02:54:07] Epoch: 13, Traj Loss: 3.74, Score Loss: 0.0367    yopo_trainer.py:109
+           Batch FPS: 75.3                                                      
+[02:54:12] Epoch: 13, Traj Loss: 3.74, Score Loss: 0.0381    yopo_trainer.py:109
+           Batch FPS: 75.2                                                      
+[02:54:16] Epoch: 13, Traj Loss: 3.77, Score Loss: 0.0378    yopo_trainer.py:109
+           Batch FPS: 75.1                                                      
+[02:54:21] Epoch: 13, Traj Loss: 3.74, Score Loss: 0.0389    yopo_trainer.py:109
+           Batch FPS: 75.5                                                      
+[02:54:26] Epoch: 13, Traj Loss: 3.75, Score Loss: 0.037     yopo_trainer.py:109
+           Batch FPS: 75.2                                                      
+[02:54:30] Epoch: 13, Traj Loss: 3.79, Score Loss: 0.0383    yopo_trainer.py:109
+           Batch FPS: 76                                                        
+[02:54:35] Epoch: 13, Traj Loss: 3.77, Score Loss: 0.0379    yopo_trainer.py:109
+           Batch FPS: 76.8                                                      
+[02:54:39] Epoch: 13, Traj Loss: 3.75, Score Loss: 0.0361    yopo_trainer.py:109
+           Batch FPS: 76.9                                                      
+[02:54:44] Epoch: 13, Traj Loss: 3.73, Score Loss: 0.0373    yopo_trainer.py:109
+           Batch FPS: 76.5                                                      
+[02:54:48] Epoch: 13, Traj Loss: 3.74, Score Loss: 0.0372    yopo_trainer.py:109
+           Batch FPS: 79                                                        
+[02:54:53] Epoch: 13, Traj Loss: 3.74, Score Loss: 0.038     yopo_trainer.py:109
+           Batch FPS: 81.8                                                      
+[02:54:57] Epoch: 13, Traj Loss: 3.76, Score Loss: 0.0364    yopo_trainer.py:109
+           Batch FPS: 78                                                        
+[02:55:02] Epoch: 13, Traj Loss: 3.74, Score Loss: 0.0378    yopo_trainer.py:109
+           Batch FPS: 77.3                                                      
+[02:55:04] Eval: 13, Traj Loss: 3.74, Score Loss: 0.0338     yopo_trainer.py:139
+[02:55:09] Epoch: 14, Traj Loss: 3.73, Score Loss: 0.0357    yopo_trainer.py:109
+           Batch FPS: 80.3                                                      
+[02:55:13] Epoch: 14, Traj Loss: 3.75, Score Loss: 0.0388    yopo_trainer.py:109
+           Batch FPS: 79.6                                                      
+[02:55:18] Epoch: 14, Traj Loss: 3.75, Score Loss: 0.0345    yopo_trainer.py:109
+           Batch FPS: 76.7                                                      
+[02:55:22] Epoch: 14, Traj Loss: 3.77, Score Loss: 0.0381    yopo_trainer.py:109
+           Batch FPS: 76.8                                                      
+[02:55:27] Epoch: 14, Traj Loss: 3.75, Score Loss: 0.0381    yopo_trainer.py:109
+           Batch FPS: 76.9                                                      
+[02:55:31] Epoch: 14, Traj Loss: 3.78, Score Loss: 0.0375    yopo_trainer.py:109
+           Batch FPS: 77.8                                                      
+[02:55:36] Epoch: 14, Traj Loss: 3.73, Score Loss: 0.0367    yopo_trainer.py:109
+           Batch FPS: 77.6                                                      
+[02:55:40] Epoch: 14, Traj Loss: 3.76, Score Loss: 0.0349    yopo_trainer.py:109
+           Batch FPS: 76.9                                                      
+[02:55:45] Epoch: 14, Traj Loss: 3.72, Score Loss: 0.0356    yopo_trainer.py:109
+           Batch FPS: 76.6                                                      
+[02:55:50] Epoch: 14, Traj Loss: 3.7, Score Loss: 0.0363     yopo_trainer.py:109
+           Batch FPS: 77.3                                                      
+[02:55:54] Epoch: 14, Traj Loss: 3.74, Score Loss: 0.0354    yopo_trainer.py:109
+           Batch FPS: 77.5                                                      
+[02:55:59] Epoch: 14, Traj Loss: 3.74, Score Loss: 0.0347    yopo_trainer.py:109
+           Batch FPS: 77.6                                                      
+[02:56:03] Epoch: 14, Traj Loss: 3.75, Score Loss: 0.0377    yopo_trainer.py:109
+           Batch FPS: 77                                                        
+[02:56:08] Epoch: 14, Traj Loss: 3.72, Score Loss: 0.0369    yopo_trainer.py:109
+           Batch FPS: 77.3                                                      
+[02:56:12] Epoch: 14, Traj Loss: 3.75, Score Loss: 0.0361    yopo_trainer.py:109
+           Batch FPS: 77.4                                                      
+[02:56:17] Epoch: 14, Traj Loss: 3.71, Score Loss: 0.0353    yopo_trainer.py:109
+           Batch FPS: 77                                                        
+[02:56:20] Eval: 14, Traj Loss: 3.74, Score Loss: 0.0352     yopo_trainer.py:139
+[02:56:24] Epoch: 15, Traj Loss: 3.75, Score Loss: 0.0353    yopo_trainer.py:109
+           Batch FPS: 82.8                                                      
+[02:56:28] Epoch: 15, Traj Loss: 3.75, Score Loss: 0.0392    yopo_trainer.py:109
+           Batch FPS: 85.9                                                      
+[02:56:32] Epoch: 15, Traj Loss: 3.77, Score Loss: 0.0346    yopo_trainer.py:109
+           Batch FPS: 81.4                                                      
+[02:56:37] Epoch: 15, Traj Loss: 3.78, Score Loss: 0.0359    yopo_trainer.py:109
+           Batch FPS: 80.9                                                      
+[02:56:41] Epoch: 15, Traj Loss: 3.74, Score Loss: 0.0349    yopo_trainer.py:109
+           Batch FPS: 77.6                                                      
+[02:56:46] Epoch: 15, Traj Loss: 3.74, Score Loss: 0.0351    yopo_trainer.py:109
+           Batch FPS: 75.1                                                      
+[02:56:50] Epoch: 15, Traj Loss: 3.76, Score Loss: 0.0355    yopo_trainer.py:109
+           Batch FPS: 76.5                                                      
+[02:56:55] Epoch: 15, Traj Loss: 3.75, Score Loss: 0.0349    yopo_trainer.py:109
+           Batch FPS: 76.6                                                      
+[02:56:59] Epoch: 15, Traj Loss: 3.74, Score Loss: 0.0351    yopo_trainer.py:109
+           Batch FPS: 76.9                                                      
+[02:57:04] Epoch: 15, Traj Loss: 3.77, Score Loss: 0.0356    yopo_trainer.py:109
+           Batch FPS: 76.5                                                      
+[02:57:09] Epoch: 15, Traj Loss: 3.75, Score Loss: 0.0357    yopo_trainer.py:109
+           Batch FPS: 76.3                                                      
+[02:57:13] Epoch: 15, Traj Loss: 3.76, Score Loss: 0.0344    yopo_trainer.py:109
+           Batch FPS: 76.5                                                      
+[02:57:18] Epoch: 15, Traj Loss: 3.73, Score Loss: 0.0352    yopo_trainer.py:109
+           Batch FPS: 77.2                                                      
+[02:57:22] Epoch: 15, Traj Loss: 3.78, Score Loss: 0.0347    yopo_trainer.py:109
+           Batch FPS: 77.7                                                      
+[02:57:27] Epoch: 15, Traj Loss: 3.73, Score Loss: 0.0352    yopo_trainer.py:109
+           Batch FPS: 76.8                                                      
+[02:57:32] Epoch: 15, Traj Loss: 3.73, Score Loss: 0.0346    yopo_trainer.py:109
+           Batch FPS: 76.1                                                      
+[02:57:34] Eval: 15, Traj Loss: 3.74, Score Loss: 0.0318     yopo_trainer.py:139
+[02:57:39] Epoch: 16, Traj Loss: 3.72, Score Loss: 0.0326    yopo_trainer.py:109
+           Batch FPS: 79.8                                                      
+[02:57:43] Epoch: 16, Traj Loss: 3.76, Score Loss: 0.0351    yopo_trainer.py:109
+           Batch FPS: 86.5                                                      
+[02:57:47] Epoch: 16, Traj Loss: 3.73, Score Loss: 0.0366    yopo_trainer.py:109
+           Batch FPS: 87.7                                                      
+[02:57:51] Epoch: 16, Traj Loss: 3.73, Score Loss: 0.0334    yopo_trainer.py:109
+           Batch FPS: 79.9                                                      
+[02:57:56] Epoch: 16, Traj Loss: 3.75, Score Loss: 0.0354    yopo_trainer.py:109
+           Batch FPS: 76.2                                                      
+[02:58:00] Epoch: 16, Traj Loss: 3.72, Score Loss: 0.0351    yopo_trainer.py:109
+           Batch FPS: 76                                                        
+[02:58:05] Epoch: 16, Traj Loss: 3.75, Score Loss: 0.0348    yopo_trainer.py:109
+           Batch FPS: 76.3                                                      
+[02:58:09] Epoch: 16, Traj Loss: 3.7, Score Loss: 0.0338     yopo_trainer.py:109
+           Batch FPS: 75.4                                                      
+[02:58:14] Epoch: 16, Traj Loss: 3.73, Score Loss: 0.0351    yopo_trainer.py:109
+           Batch FPS: 76                                                        
+[02:58:19] Epoch: 16, Traj Loss: 3.76, Score Loss: 0.034     yopo_trainer.py:109
+           Batch FPS: 75.7                                                      
+[02:58:23] Epoch: 16, Traj Loss: 3.76, Score Loss: 0.0365    yopo_trainer.py:109
+           Batch FPS: 75.9                                                      
+[02:58:28] Epoch: 16, Traj Loss: 3.78, Score Loss: 0.0381    yopo_trainer.py:109
+           Batch FPS: 75.5                                                      
+[02:58:33] Epoch: 16, Traj Loss: 3.73, Score Loss: 0.036     yopo_trainer.py:109
+           Batch FPS: 75.7                                                      
+[02:58:37] Epoch: 16, Traj Loss: 3.76, Score Loss: 0.0349    yopo_trainer.py:109
+           Batch FPS: 75.8                                                      
+[02:58:42] Epoch: 16, Traj Loss: 3.75, Score Loss: 0.0336    yopo_trainer.py:109
+           Batch FPS: 75.9                                                      
+[02:58:47] Epoch: 16, Traj Loss: 3.75, Score Loss: 0.0359    yopo_trainer.py:109
+           Batch FPS: 76.5                                                      
+[02:58:49] Eval: 16, Traj Loss: 3.75, Score Loss: 0.0323     yopo_trainer.py:139
+[02:58:54] Epoch: 17, Traj Loss: 3.74, Score Loss: 0.034     yopo_trainer.py:109
+           Batch FPS: 77.4                                                      
+[02:58:58] Epoch: 17, Traj Loss: 3.74, Score Loss: 0.0342    yopo_trainer.py:109
+           Batch FPS: 75.8                                                      
+[02:59:03] Epoch: 17, Traj Loss: 3.73, Score Loss: 0.0331    yopo_trainer.py:109
+           Batch FPS: 75.8                                                      
+[02:59:07] Epoch: 17, Traj Loss: 3.74, Score Loss: 0.0355    yopo_trainer.py:109
+           Batch FPS: 78.3                                                      
+[02:59:12] Epoch: 17, Traj Loss: 3.76, Score Loss: 0.0359    yopo_trainer.py:109
+           Batch FPS: 81.3                                                      
+[02:59:16] Epoch: 17, Traj Loss: 3.75, Score Loss: 0.0352    yopo_trainer.py:109
+           Batch FPS: 78.2                                                      
+[02:59:21] Epoch: 17, Traj Loss: 3.73, Score Loss: 0.0356    yopo_trainer.py:109
+           Batch FPS: 80.2                                                      
+[02:59:25] Epoch: 17, Traj Loss: 3.75, Score Loss: 0.0341    yopo_trainer.py:109
+           Batch FPS: 80.8                                                      
+[02:59:29] Epoch: 17, Traj Loss: 3.74, Score Loss: 0.0353    yopo_trainer.py:109
+           Batch FPS: 80.8                                                      
+[02:59:34] Epoch: 17, Traj Loss: 3.76, Score Loss: 0.033     yopo_trainer.py:109
+           Batch FPS: 80.7                                                      
+[02:59:38] Epoch: 17, Traj Loss: 3.73, Score Loss: 0.0339    yopo_trainer.py:109
+           Batch FPS: 82.6                                                      
+[02:59:42] Epoch: 17, Traj Loss: 3.74, Score Loss: 0.0343    yopo_trainer.py:109
+           Batch FPS: 82.1                                                      
+[02:59:47] Epoch: 17, Traj Loss: 3.75, Score Loss: 0.0351    yopo_trainer.py:109
+           Batch FPS: 79.3                                                      
+[02:59:51] Epoch: 17, Traj Loss: 3.76, Score Loss: 0.0346    yopo_trainer.py:109
+           Batch FPS: 76.9                                                      
+[02:59:56] Epoch: 17, Traj Loss: 3.74, Score Loss: 0.0334    yopo_trainer.py:109
+           Batch FPS: 76.8                                                      
+[03:00:00] Epoch: 17, Traj Loss: 3.75, Score Loss: 0.0341    yopo_trainer.py:109
+           Batch FPS: 77.2                                                      
+[03:00:03] Eval: 17, Traj Loss: 3.76, Score Loss: 0.036      yopo_trainer.py:139
+[03:00:07] Epoch: 18, Traj Loss: 3.75, Score Loss: 0.0322    yopo_trainer.py:109
+           Batch FPS: 79.9                                                      
+[03:00:11] Epoch: 18, Traj Loss: 3.73, Score Loss: 0.033     yopo_trainer.py:109
+           Batch FPS: 81.9                                                      
+[03:00:16] Epoch: 18, Traj Loss: 3.73, Score Loss: 0.0341    yopo_trainer.py:109
+           Batch FPS: 81.6                                                      
+[03:00:20] Epoch: 18, Traj Loss: 3.73, Score Loss: 0.0338    yopo_trainer.py:109
+           Batch FPS: 81.6                                                      
+[03:00:24] Epoch: 18, Traj Loss: 3.75, Score Loss: 0.0341    yopo_trainer.py:109
+           Batch FPS: 81.9                                                      
+[03:00:29] Epoch: 18, Traj Loss: 3.75, Score Loss: 0.0354    yopo_trainer.py:109
+           Batch FPS: 82.1                                                      
+[03:00:33] Epoch: 18, Traj Loss: 3.75, Score Loss: 0.0345    yopo_trainer.py:109
+           Batch FPS: 83.6                                                      
+[03:00:37] Epoch: 18, Traj Loss: 3.76, Score Loss: 0.0345    yopo_trainer.py:109
+           Batch FPS: 87.9                                                      
+[03:00:41] Epoch: 18, Traj Loss: 3.74, Score Loss: 0.0343    yopo_trainer.py:109
+           Batch FPS: 84.7                                                      
+[03:00:45] Epoch: 18, Traj Loss: 3.72, Score Loss: 0.0321    yopo_trainer.py:109
+           Batch FPS: 81.8                                                      
+[03:00:50] Epoch: 18, Traj Loss: 3.73, Score Loss: 0.0348    yopo_trainer.py:109
+           Batch FPS: 81.8                                                      
+[03:00:54] Epoch: 18, Traj Loss: 3.75, Score Loss: 0.0342    yopo_trainer.py:109
+           Batch FPS: 81.7                                                      
+[03:00:58] Epoch: 18, Traj Loss: 3.75, Score Loss: 0.0337    yopo_trainer.py:109
+           Batch FPS: 81.4                                                      
+[03:01:03] Epoch: 18, Traj Loss: 3.75, Score Loss: 0.0329    yopo_trainer.py:109
+           Batch FPS: 76.3                                                      
+[03:01:07] Epoch: 18, Traj Loss: 3.75, Score Loss: 0.0351    yopo_trainer.py:109
+           Batch FPS: 77                                                        
+[03:01:12] Epoch: 18, Traj Loss: 3.75, Score Loss: 0.0336    yopo_trainer.py:109
+           Batch FPS: 76.8                                                      
+[03:01:15] Eval: 18, Traj Loss: 3.73, Score Loss: 0.032      yopo_trainer.py:139
+[03:01:19] Epoch: 19, Traj Loss: 3.72, Score Loss: 0.0337    yopo_trainer.py:109
+           Batch FPS: 78.8                                                      
+[03:01:23] Epoch: 19, Traj Loss: 3.74, Score Loss: 0.0331    yopo_trainer.py:109
+           Batch FPS: 80.5                                                      
+[03:01:28] Epoch: 19, Traj Loss: 3.73, Score Loss: 0.0327    yopo_trainer.py:109
+           Batch FPS: 80.3                                                      
+[03:01:32] Epoch: 19, Traj Loss: 3.74, Score Loss: 0.0315    yopo_trainer.py:109
+           Batch FPS: 80.9                                                      
+[03:01:36] Epoch: 19, Traj Loss: 3.7, Score Loss: 0.0334     yopo_trainer.py:109
+           Batch FPS: 81.2                                                      
+[03:01:41] Epoch: 19, Traj Loss: 3.74, Score Loss: 0.034     yopo_trainer.py:109
+           Batch FPS: 81.6                                                      
+[03:01:45] Epoch: 19, Traj Loss: 3.74, Score Loss: 0.0329    yopo_trainer.py:109
+           Batch FPS: 81.9                                                      
+[03:01:49] Epoch: 19, Traj Loss: 3.74, Score Loss: 0.0339    yopo_trainer.py:109
+           Batch FPS: 83.1                                                      
+[03:01:53] Epoch: 19, Traj Loss: 3.71, Score Loss: 0.0324    yopo_trainer.py:109
+           Batch FPS: 81.8                                                      
+[03:01:58] Epoch: 19, Traj Loss: 3.73, Score Loss: 0.0344    yopo_trainer.py:109
+           Batch FPS: 82.5                                                      
+[03:02:02] Epoch: 19, Traj Loss: 3.75, Score Loss: 0.0354    yopo_trainer.py:109
+           Batch FPS: 86.1                                                      
+[03:02:06] Epoch: 19, Traj Loss: 3.75, Score Loss: 0.0344    yopo_trainer.py:109
+           Batch FPS: 81.8                                                      
+[03:02:10] Epoch: 19, Traj Loss: 3.75, Score Loss: 0.0324    yopo_trainer.py:109
+           Batch FPS: 82.1                                                      
+[03:02:15] Epoch: 19, Traj Loss: 3.73, Score Loss: 0.0341    yopo_trainer.py:109
+           Batch FPS: 82.6                                                      
+[03:02:19] Epoch: 19, Traj Loss: 3.75, Score Loss: 0.0352    yopo_trainer.py:109
+           Batch FPS: 82.2                                                      
+[03:02:23] Epoch: 19, Traj Loss: 3.73, Score Loss: 0.0331    yopo_trainer.py:109
+           Batch FPS: 77.7                                                      
+[03:02:26] Eval: 19, Traj Loss: 3.73, Score Loss: 0.0318     yopo_trainer.py:139
+[03:02:30] Epoch: 20, Traj Loss: 3.76, Score Loss: 0.0337    yopo_trainer.py:109
+           Batch FPS: 79.4                                                      
+[03:02:35] Epoch: 20, Traj Loss: 3.75, Score Loss: 0.0327    yopo_trainer.py:109
+           Batch FPS: 82.8                                                      
+[03:02:39] Epoch: 20, Traj Loss: 3.73, Score Loss: 0.032     yopo_trainer.py:109
+           Batch FPS: 81.3                                                      
+[03:02:43] Epoch: 20, Traj Loss: 3.73, Score Loss: 0.0332    yopo_trainer.py:109
+           Batch FPS: 82.8                                                      
+[03:02:48] Epoch: 20, Traj Loss: 3.74, Score Loss: 0.0319    yopo_trainer.py:109
+           Batch FPS: 77.3                                                      
+[03:02:52] Epoch: 20, Traj Loss: 3.75, Score Loss: 0.0326    yopo_trainer.py:109
+           Batch FPS: 76.7                                                      
+[03:02:57] Epoch: 20, Traj Loss: 3.72, Score Loss: 0.0309    yopo_trainer.py:109
+           Batch FPS: 76.7                                                      
+[03:03:02] Epoch: 20, Traj Loss: 3.73, Score Loss: 0.0337    yopo_trainer.py:109
+           Batch FPS: 76.7                                                      
+[03:03:06] Epoch: 20, Traj Loss: 3.76, Score Loss: 0.0335    yopo_trainer.py:109
+           Batch FPS: 76.9                                                      
+[03:03:11] Epoch: 20, Traj Loss: 3.75, Score Loss: 0.034     yopo_trainer.py:109
+           Batch FPS: 77.6                                                      
+[03:03:15] Epoch: 20, Traj Loss: 3.76, Score Loss: 0.0326    yopo_trainer.py:109
+           Batch FPS: 77.2                                                      
+[03:03:20] Epoch: 20, Traj Loss: 3.73, Score Loss: 0.0312    yopo_trainer.py:109
+           Batch FPS: 77.1                                                      
+[03:03:24] Epoch: 20, Traj Loss: 3.72, Score Loss: 0.0325    yopo_trainer.py:109
+           Batch FPS: 77.6                                                      
+[03:03:29] Epoch: 20, Traj Loss: 3.76, Score Loss: 0.0339    yopo_trainer.py:109
+           Batch FPS: 78.1                                                      
+[03:03:33] Epoch: 20, Traj Loss: 3.72, Score Loss: 0.0335    yopo_trainer.py:109
+           Batch FPS: 77.2                                                      
+[03:03:38] Epoch: 20, Traj Loss: 3.73, Score Loss: 0.0322    yopo_trainer.py:109
+           Batch FPS: 76.5                                                      
+[03:03:40] Eval: 20, Traj Loss: 3.75, Score Loss: 0.0313     yopo_trainer.py:139
+[03:03:45] Epoch: 21, Traj Loss: 3.75, Score Loss: 0.0334    yopo_trainer.py:109
+           Batch FPS: 79.4                                                      
+[03:03:49] Epoch: 21, Traj Loss: 3.73, Score Loss: 0.0318    yopo_trainer.py:109
+           Batch FPS: 81.2                                                      
+[03:03:54] Epoch: 21, Traj Loss: 3.72, Score Loss: 0.0321    yopo_trainer.py:109
+           Batch FPS: 81.2                                                      
+[03:03:58] Epoch: 21, Traj Loss: 3.73, Score Loss: 0.0319    yopo_trainer.py:109
+           Batch FPS: 81.7                                                      
+[03:04:02] Epoch: 21, Traj Loss: 3.76, Score Loss: 0.0325    yopo_trainer.py:109
+           Batch FPS: 82.3                                                      
+[03:04:07] Epoch: 21, Traj Loss: 3.74, Score Loss: 0.0314    yopo_trainer.py:109
+           Batch FPS: 77.3                                                      
+[03:04:11] Epoch: 21, Traj Loss: 3.74, Score Loss: 0.0332    yopo_trainer.py:109
+           Batch FPS: 76.6                                                      
+[03:04:16] Epoch: 21, Traj Loss: 3.73, Score Loss: 0.0321    yopo_trainer.py:109
+           Batch FPS: 76.4                                                      
+[03:04:20] Epoch: 21, Traj Loss: 3.74, Score Loss: 0.0312    yopo_trainer.py:109
+           Batch FPS: 76.5                                                      
+[03:04:25] Epoch: 21, Traj Loss: 3.76, Score Loss: 0.0346    yopo_trainer.py:109
+           Batch FPS: 77                                                        
+[03:04:30] Epoch: 21, Traj Loss: 3.71, Score Loss: 0.0325    yopo_trainer.py:109
+           Batch FPS: 73.8                                                      
+[03:04:34] Epoch: 21, Traj Loss: 3.74, Score Loss: 0.0335    yopo_trainer.py:109
+           Batch FPS: 80.7                                                      
+[03:04:38] Epoch: 21, Traj Loss: 3.74, Score Loss: 0.0322    yopo_trainer.py:109
+           Batch FPS: 81.4                                                      
+[03:04:43] Epoch: 21, Traj Loss: 3.72, Score Loss: 0.0318    yopo_trainer.py:109
+           Batch FPS: 81.6                                                      
+[03:04:47] Epoch: 21, Traj Loss: 3.74, Score Loss: 0.0328    yopo_trainer.py:109
+           Batch FPS: 81.5                                                      
+[03:04:51] Epoch: 21, Traj Loss: 3.73, Score Loss: 0.0328    yopo_trainer.py:109
+           Batch FPS: 80.4                                                      
+[03:04:54] Eval: 21, Traj Loss: 3.74, Score Loss: 0.0322     yopo_trainer.py:139
+[03:04:58] Epoch: 22, Traj Loss: 3.75, Score Loss: 0.0324    yopo_trainer.py:109
+           Batch FPS: 82.9                                                      
+[03:05:02] Epoch: 22, Traj Loss: 3.74, Score Loss: 0.0311    yopo_trainer.py:109
+           Batch FPS: 81.9                                                      
+[03:05:07] Epoch: 22, Traj Loss: 3.72, Score Loss: 0.0329    yopo_trainer.py:109
+           Batch FPS: 77.4                                                      
+[03:05:12] Epoch: 22, Traj Loss: 3.74, Score Loss: 0.0326    yopo_trainer.py:109
+           Batch FPS: 76.3                                                      
+[03:05:16] Epoch: 22, Traj Loss: 3.76, Score Loss: 0.0318    yopo_trainer.py:109
+           Batch FPS: 76.7                                                      
+[03:05:21] Epoch: 22, Traj Loss: 3.76, Score Loss: 0.0323    yopo_trainer.py:109
+           Batch FPS: 76.2                                                      
+[03:05:25] Epoch: 22, Traj Loss: 3.7, Score Loss: 0.0305     yopo_trainer.py:109
+           Batch FPS: 76.4                                                      
+[03:05:30] Epoch: 22, Traj Loss: 3.72, Score Loss: 0.0319    yopo_trainer.py:109
+           Batch FPS: 76.6                                                      
+[03:05:35] Epoch: 22, Traj Loss: 3.74, Score Loss: 0.0334    yopo_trainer.py:109
+           Batch FPS: 77.4                                                      
+[03:05:39] Epoch: 22, Traj Loss: 3.74, Score Loss: 0.0322    yopo_trainer.py:109
+           Batch FPS: 77.5                                                      
+[03:05:44] Epoch: 22, Traj Loss: 3.72, Score Loss: 0.0323    yopo_trainer.py:109
+           Batch FPS: 78.1                                                      
+[03:05:48] Epoch: 22, Traj Loss: 3.71, Score Loss: 0.0322    yopo_trainer.py:109
+           Batch FPS: 81.1                                                      
+[03:05:52] Epoch: 22, Traj Loss: 3.73, Score Loss: 0.0317    yopo_trainer.py:109
+           Batch FPS: 80.9                                                      
+[03:05:57] Epoch: 22, Traj Loss: 3.74, Score Loss: 0.0319    yopo_trainer.py:109
+           Batch FPS: 80.3                                                      
+[03:06:01] Epoch: 22, Traj Loss: 3.74, Score Loss: 0.0319    yopo_trainer.py:109
+           Batch FPS: 77.5                                                      
+[03:06:06] Epoch: 22, Traj Loss: 3.74, Score Loss: 0.032     yopo_trainer.py:109
+           Batch FPS: 75.5                                                      
+[03:06:08] Eval: 22, Traj Loss: 3.73, Score Loss: 0.031      yopo_trainer.py:139
+[03:06:13] Epoch: 23, Traj Loss: 3.72, Score Loss: 0.031     yopo_trainer.py:109
+           Batch FPS: 78.2                                                      
+[03:06:17] Epoch: 23, Traj Loss: 3.73, Score Loss: 0.0308    yopo_trainer.py:109
+           Batch FPS: 80.6                                                      
+[03:06:21] Epoch: 23, Traj Loss: 3.76, Score Loss: 0.0339    yopo_trainer.py:109
+           Batch FPS: 81.2                                                      
+[03:06:26] Epoch: 23, Traj Loss: 3.74, Score Loss: 0.0342    yopo_trainer.py:109
+           Batch FPS: 81                                                        
+[03:06:30] Epoch: 23, Traj Loss: 3.72, Score Loss: 0.0299    yopo_trainer.py:109
+           Batch FPS: 81.3                                                      
+[03:06:34] Epoch: 23, Traj Loss: 3.75, Score Loss: 0.0322    yopo_trainer.py:109
+           Batch FPS: 81.1                                                      
+[03:06:39] Epoch: 23, Traj Loss: 3.72, Score Loss: 0.0316    yopo_trainer.py:109
+           Batch FPS: 81.5                                                      
+[03:06:43] Epoch: 23, Traj Loss: 3.7, Score Loss: 0.0309     yopo_trainer.py:109
+           Batch FPS: 82.2                                                      
+[03:06:47] Epoch: 23, Traj Loss: 3.74, Score Loss: 0.0316    yopo_trainer.py:109
+           Batch FPS: 82.1                                                      
+[03:06:52] Epoch: 23, Traj Loss: 3.73, Score Loss: 0.0322    yopo_trainer.py:109
+           Batch FPS: 82.5                                                      
+[03:06:56] Epoch: 23, Traj Loss: 3.74, Score Loss: 0.0304    yopo_trainer.py:109
+           Batch FPS: 82.5                                                      
+[03:07:00] Epoch: 23, Traj Loss: 3.74, Score Loss: 0.0302    yopo_trainer.py:109
+           Batch FPS: 82.1                                                      
+[03:07:04] Epoch: 23, Traj Loss: 3.76, Score Loss: 0.0316    yopo_trainer.py:109
+           Batch FPS: 81.7                                                      
+[03:07:09] Epoch: 23, Traj Loss: 3.72, Score Loss: 0.0305    yopo_trainer.py:109
+           Batch FPS: 82.1                                                      
+[03:07:13] Epoch: 23, Traj Loss: 3.74, Score Loss: 0.0316    yopo_trainer.py:109
+           Batch FPS: 77.4                                                      
+[03:07:18] Epoch: 23, Traj Loss: 3.75, Score Loss: 0.031     yopo_trainer.py:109
+           Batch FPS: 76.6                                                      
+[03:07:20] Eval: 23, Traj Loss: 3.73, Score Loss: 0.0306     yopo_trainer.py:139
+[03:07:25] Epoch: 24, Traj Loss: 3.73, Score Loss: 0.0331    yopo_trainer.py:109
+           Batch FPS: 85                                                        
+[03:07:29] Epoch: 24, Traj Loss: 3.73, Score Loss: 0.0316    yopo_trainer.py:109
+           Batch FPS: 84.4                                                      
+[03:07:33] Epoch: 24, Traj Loss: 3.74, Score Loss: 0.0326    yopo_trainer.py:109
+           Batch FPS: 81.6                                                      
+[03:07:37] Epoch: 24, Traj Loss: 3.75, Score Loss: 0.0316    yopo_trainer.py:109
+           Batch FPS: 81.1                                                      
+[03:07:42] Epoch: 24, Traj Loss: 3.75, Score Loss: 0.0306    yopo_trainer.py:109
+           Batch FPS: 81.6                                                      
+[03:07:46] Epoch: 24, Traj Loss: 3.73, Score Loss: 0.0313    yopo_trainer.py:109
+           Batch FPS: 75.5                                                      
+[03:07:51] Epoch: 24, Traj Loss: 3.74, Score Loss: 0.0299    yopo_trainer.py:109
+           Batch FPS: 78.9                                                      
+[03:07:55] Epoch: 24, Traj Loss: 3.77, Score Loss: 0.0317    yopo_trainer.py:109
+           Batch FPS: 81.3                                                      
+[03:08:00] Epoch: 24, Traj Loss: 3.76, Score Loss: 0.0314    yopo_trainer.py:109
+           Batch FPS: 78.1                                                      
+[03:08:04] Epoch: 24, Traj Loss: 3.75, Score Loss: 0.0325    yopo_trainer.py:109
+           Batch FPS: 77                                                        
+[03:08:09] Epoch: 24, Traj Loss: 3.75, Score Loss: 0.0328    yopo_trainer.py:109
+           Batch FPS: 77.1                                                      
+[03:08:13] Epoch: 24, Traj Loss: 3.75, Score Loss: 0.0325    yopo_trainer.py:109
+           Batch FPS: 78.9                                                      
+[03:08:17] Epoch: 24, Traj Loss: 3.72, Score Loss: 0.0311    yopo_trainer.py:109
+           Batch FPS: 80.7                                                      
+[03:08:22] Epoch: 24, Traj Loss: 3.74, Score Loss: 0.0309    yopo_trainer.py:109
+           Batch FPS: 80.8                                                      
+[03:08:26] Epoch: 24, Traj Loss: 3.73, Score Loss: 0.0307    yopo_trainer.py:109
+           Batch FPS: 77.9                                                      
+[03:08:31] Epoch: 24, Traj Loss: 3.76, Score Loss: 0.0315    yopo_trainer.py:109
+           Batch FPS: 77.6                                                      
+[03:08:33] Eval: 24, Traj Loss: 3.73, Score Loss: 0.0291     yopo_trainer.py:139
+[03:08:38] Epoch: 25, Traj Loss: 3.76, Score Loss: 0.0308    yopo_trainer.py:109
+           Batch FPS: 85.2                                                      
+[03:08:42] Epoch: 25, Traj Loss: 3.74, Score Loss: 0.0311    yopo_trainer.py:109
+           Batch FPS: 87.8                                                      
+[03:08:46] Epoch: 25, Traj Loss: 3.72, Score Loss: 0.0306    yopo_trainer.py:109
+           Batch FPS: 88.3                                                      
+[03:08:50] Epoch: 25, Traj Loss: 3.74, Score Loss: 0.0302    yopo_trainer.py:109
+           Batch FPS: 87.8                                                      
+[03:08:54] Epoch: 25, Traj Loss: 3.73, Score Loss: 0.032     yopo_trainer.py:109
+           Batch FPS: 83.4                                                      
+[03:08:58] Epoch: 25, Traj Loss: 3.71, Score Loss: 0.0308    yopo_trainer.py:109
+           Batch FPS: 76.3                                                      
+[03:09:03] Epoch: 25, Traj Loss: 3.74, Score Loss: 0.0315    yopo_trainer.py:109
+           Batch FPS: 76.2                                                      
+[03:09:08] Epoch: 25, Traj Loss: 3.75, Score Loss: 0.0325    yopo_trainer.py:109
+           Batch FPS: 76                                                        
+[03:09:12] Epoch: 25, Traj Loss: 3.71, Score Loss: 0.0298    yopo_trainer.py:109
+           Batch FPS: 75.8                                                      
+[03:09:17] Epoch: 25, Traj Loss: 3.72, Score Loss: 0.0294    yopo_trainer.py:109
+           Batch FPS: 76.3                                                      
+[03:09:21] Epoch: 25, Traj Loss: 3.73, Score Loss: 0.0311    yopo_trainer.py:109
+           Batch FPS: 76.3                                                      
+[03:09:26] Epoch: 25, Traj Loss: 3.75, Score Loss: 0.0294    yopo_trainer.py:109
+           Batch FPS: 75.8                                                      
+[03:09:31] Epoch: 25, Traj Loss: 3.74, Score Loss: 0.0317    yopo_trainer.py:109
+           Batch FPS: 76.4                                                      
+[03:09:35] Epoch: 25, Traj Loss: 3.72, Score Loss: 0.0307    yopo_trainer.py:109
+           Batch FPS: 76.7                                                      
+[03:09:40] Epoch: 25, Traj Loss: 3.76, Score Loss: 0.0304    yopo_trainer.py:109
+           Batch FPS: 77                                                        
+[03:09:44] Epoch: 25, Traj Loss: 3.77, Score Loss: 0.031     yopo_trainer.py:109
+           Batch FPS: 77.2                                                      
+[03:09:47] Eval: 25, Traj Loss: 3.74, Score Loss: 0.0298     yopo_trainer.py:139
+[03:09:51] Epoch: 26, Traj Loss: 3.71, Score Loss: 0.0314    yopo_trainer.py:109
+           Batch FPS: 79.7                                                      
+[03:09:56] Epoch: 26, Traj Loss: 3.74, Score Loss: 0.0308    yopo_trainer.py:109
+           Batch FPS: 82.3                                                      
+[03:10:00] Epoch: 26, Traj Loss: 3.71, Score Loss: 0.0308    yopo_trainer.py:109
+           Batch FPS: 82.3                                                      
+[03:10:04] Epoch: 26, Traj Loss: 3.74, Score Loss: 0.0319    yopo_trainer.py:109
+           Batch FPS: 81.9                                                      
+[03:10:09] Epoch: 26, Traj Loss: 3.74, Score Loss: 0.0309    yopo_trainer.py:109
+           Batch FPS: 76.3                                                      
+[03:10:13] Epoch: 26, Traj Loss: 3.74, Score Loss: 0.0299    yopo_trainer.py:109
+           Batch FPS: 76.4                                                      
+[03:10:18] Epoch: 26, Traj Loss: 3.72, Score Loss: 0.0292    yopo_trainer.py:109
+           Batch FPS: 77                                                        
+[03:10:22] Epoch: 26, Traj Loss: 3.73, Score Loss: 0.0319    yopo_trainer.py:109
+           Batch FPS: 76.8                                                      
+[03:10:27] Epoch: 26, Traj Loss: 3.73, Score Loss: 0.0302    yopo_trainer.py:109
+           Batch FPS: 76.9                                                      
+[03:10:32] Epoch: 26, Traj Loss: 3.74, Score Loss: 0.0299    yopo_trainer.py:109
+           Batch FPS: 77.3                                                      
+[03:10:36] Epoch: 26, Traj Loss: 3.73, Score Loss: 0.0337    yopo_trainer.py:109
+           Batch FPS: 77.1                                                      
+[03:10:41] Epoch: 26, Traj Loss: 3.75, Score Loss: 0.0309    yopo_trainer.py:109
+           Batch FPS: 76.5                                                      
+[03:10:45] Epoch: 26, Traj Loss: 3.7, Score Loss: 0.0312     yopo_trainer.py:109
+           Batch FPS: 76.8                                                      
+[03:10:50] Epoch: 26, Traj Loss: 3.76, Score Loss: 0.0313    yopo_trainer.py:109
+           Batch FPS: 76.9                                                      
+[03:10:54] Epoch: 26, Traj Loss: 3.74, Score Loss: 0.0297    yopo_trainer.py:109
+           Batch FPS: 78.7                                                      
+[03:10:59] Epoch: 26, Traj Loss: 3.75, Score Loss: 0.0317    yopo_trainer.py:109
+           Batch FPS: 77.2                                                      
+[03:11:01] Eval: 26, Traj Loss: 3.73, Score Loss: 0.0288     yopo_trainer.py:139
+[03:11:06] Epoch: 27, Traj Loss: 3.76, Score Loss: 0.0311    yopo_trainer.py:109
+           Batch FPS: 79.1                                                      
+[03:11:10] Epoch: 27, Traj Loss: 3.74, Score Loss: 0.0324    yopo_trainer.py:109
+           Batch FPS: 81.3                                                      
+[03:11:15] Epoch: 27, Traj Loss: 3.73, Score Loss: 0.0294    yopo_trainer.py:109
+           Batch FPS: 81.4                                                      
+[03:11:19] Epoch: 27, Traj Loss: 3.74, Score Loss: 0.0302    yopo_trainer.py:109
+           Batch FPS: 77.6                                                      
+[03:11:24] Epoch: 27, Traj Loss: 3.75, Score Loss: 0.0306    yopo_trainer.py:109
+           Batch FPS: 76.6                                                      
+[03:11:28] Epoch: 27, Traj Loss: 3.75, Score Loss: 0.0317    yopo_trainer.py:109
+           Batch FPS: 77.3                                                      
+[03:11:33] Epoch: 27, Traj Loss: 3.77, Score Loss: 0.0299    yopo_trainer.py:109
+           Batch FPS: 77.4                                                      
+[03:11:37] Epoch: 27, Traj Loss: 3.72, Score Loss: 0.0309    yopo_trainer.py:109
+           Batch FPS: 77                                                        
+[03:11:42] Epoch: 27, Traj Loss: 3.74, Score Loss: 0.0279    yopo_trainer.py:109
+           Batch FPS: 77.4                                                      
+[03:11:46] Epoch: 27, Traj Loss: 3.73, Score Loss: 0.0311    yopo_trainer.py:109
+           Batch FPS: 76.5                                                      
+[03:11:51] Epoch: 27, Traj Loss: 3.73, Score Loss: 0.0303    yopo_trainer.py:109
+           Batch FPS: 76.4                                                      
+[03:11:56] Epoch: 27, Traj Loss: 3.73, Score Loss: 0.0295    yopo_trainer.py:109
+           Batch FPS: 76                                                        
+[03:12:00] Epoch: 27, Traj Loss: 3.74, Score Loss: 0.0298    yopo_trainer.py:109
+           Batch FPS: 76.5                                                      
+[03:12:05] Epoch: 27, Traj Loss: 3.71, Score Loss: 0.0306    yopo_trainer.py:109
+           Batch FPS: 76.2                                                      
+[03:12:09] Epoch: 27, Traj Loss: 3.75, Score Loss: 0.03      yopo_trainer.py:109
+           Batch FPS: 76                                                        
+[03:12:14] Epoch: 27, Traj Loss: 3.75, Score Loss: 0.029     yopo_trainer.py:109
+           Batch FPS: 75.7                                                      
+[03:12:17] Eval: 27, Traj Loss: 3.73, Score Loss: 0.028      yopo_trainer.py:139
+[03:12:21] Epoch: 28, Traj Loss: 3.71, Score Loss: 0.03      yopo_trainer.py:109
+           Batch FPS: 79.3                                                      
+[03:12:25] Epoch: 28, Traj Loss: 3.71, Score Loss: 0.0289    yopo_trainer.py:109
+           Batch FPS: 81.3                                                      
+[03:12:30] Epoch: 28, Traj Loss: 3.74, Score Loss: 0.0297    yopo_trainer.py:109
+           Batch FPS: 81.3                                                      
+[03:12:34] Epoch: 28, Traj Loss: 3.72, Score Loss: 0.0296    yopo_trainer.py:109
+           Batch FPS: 81.7                                                      
+[03:12:38] Epoch: 28, Traj Loss: 3.73, Score Loss: 0.0311    yopo_trainer.py:109
+           Batch FPS: 78.5                                                      
+[03:12:43] Epoch: 28, Traj Loss: 3.74, Score Loss: 0.0308    yopo_trainer.py:109
+           Batch FPS: 76.1                                                      
+[03:12:48] Epoch: 28, Traj Loss: 3.75, Score Loss: 0.0312    yopo_trainer.py:109
+           Batch FPS: 76                                                        
+[03:12:52] Epoch: 28, Traj Loss: 3.74, Score Loss: 0.0313    yopo_trainer.py:109
+           Batch FPS: 75.8                                                      
+[03:12:57] Epoch: 28, Traj Loss: 3.73, Score Loss: 0.0293    yopo_trainer.py:109
+           Batch FPS: 76.1                                                      
+[03:13:02] Epoch: 28, Traj Loss: 3.77, Score Loss: 0.03      yopo_trainer.py:109
+           Batch FPS: 75.7                                                      
+[03:13:06] Epoch: 28, Traj Loss: 3.76, Score Loss: 0.0296    yopo_trainer.py:109
+           Batch FPS: 76.3                                                      
+[03:13:11] Epoch: 28, Traj Loss: 3.73, Score Loss: 0.0298    yopo_trainer.py:109
+           Batch FPS: 76.7                                                      
+[03:13:15] Epoch: 28, Traj Loss: 3.73, Score Loss: 0.0299    yopo_trainer.py:109
+           Batch FPS: 76.6                                                      
+[03:13:20] Epoch: 28, Traj Loss: 3.71, Score Loss: 0.0309    yopo_trainer.py:109
+           Batch FPS: 76.5                                                      
+[03:13:24] Epoch: 28, Traj Loss: 3.75, Score Loss: 0.0296    yopo_trainer.py:109
+           Batch FPS: 77.5                                                      
+[03:13:29] Epoch: 28, Traj Loss: 3.72, Score Loss: 0.029     yopo_trainer.py:109
+           Batch FPS: 77.7                                                      
+[03:13:32] Eval: 28, Traj Loss: 3.73, Score Loss: 0.0292     yopo_trainer.py:139
+[03:13:36] Epoch: 29, Traj Loss: 3.74, Score Loss: 0.0297    yopo_trainer.py:109
+           Batch FPS: 78                                                        
+[03:13:40] Epoch: 29, Traj Loss: 3.72, Score Loss: 0.0294    yopo_trainer.py:109
+           Batch FPS: 81.3                                                      
+[03:13:45] Epoch: 29, Traj Loss: 3.74, Score Loss: 0.0301    yopo_trainer.py:109
+           Batch FPS: 82.1                                                      
+[03:13:49] Epoch: 29, Traj Loss: 3.74, Score Loss: 0.0298    yopo_trainer.py:109
+           Batch FPS: 81.6                                                      
+[03:13:53] Epoch: 29, Traj Loss: 3.72, Score Loss: 0.0296    yopo_trainer.py:109
+           Batch FPS: 79.9                                                      
+[03:13:58] Epoch: 29, Traj Loss: 3.73, Score Loss: 0.0299    yopo_trainer.py:109
+           Batch FPS: 76.7                                                      
+[03:14:02] Epoch: 29, Traj Loss: 3.72, Score Loss: 0.0317    yopo_trainer.py:109
+           Batch FPS: 77.6                                                      
+[03:14:07] Epoch: 29, Traj Loss: 3.74, Score Loss: 0.0289    yopo_trainer.py:109
+           Batch FPS: 82.3                                                      
+[03:14:11] Epoch: 29, Traj Loss: 3.73, Score Loss: 0.0304    yopo_trainer.py:109
+           Batch FPS: 83.2                                                      
+[03:14:15] Epoch: 29, Traj Loss: 3.73, Score Loss: 0.0285    yopo_trainer.py:109
+           Batch FPS: 80.2                                                      
+[03:14:20] Epoch: 29, Traj Loss: 3.72, Score Loss: 0.0308    yopo_trainer.py:109
+           Batch FPS: 78.4                                                      
+[03:14:24] Epoch: 29, Traj Loss: 3.74, Score Loss: 0.0297    yopo_trainer.py:109
+           Batch FPS: 78.2                                                      
+[03:14:29] Epoch: 29, Traj Loss: 3.71, Score Loss: 0.0299    yopo_trainer.py:109
+           Batch FPS: 77.8                                                      
+[03:14:33] Epoch: 29, Traj Loss: 3.74, Score Loss: 0.0317    yopo_trainer.py:109
+           Batch FPS: 77.3                                                      
+[03:14:37] Epoch: 29, Traj Loss: 3.69, Score Loss: 0.0286    yopo_trainer.py:109
+           Batch FPS: 87.4                                                      
+[03:14:41] Epoch: 29, Traj Loss: 3.73, Score Loss: 0.0293    yopo_trainer.py:109
+           Batch FPS: 89.7                                                      
+[03:14:44] Eval: 29, Traj Loss: 3.72, Score Loss: 0.0278     yopo_trainer.py:139
+[03:14:48] Epoch: 30, Traj Loss: 3.72, Score Loss: 0.0314    yopo_trainer.py:109
+           Batch FPS: 82.3                                                      
+[03:14:52] Epoch: 30, Traj Loss: 3.74, Score Loss: 0.0288    yopo_trainer.py:109
+           Batch FPS: 82.8                                                      
+[03:14:57] Epoch: 30, Traj Loss: 3.74, Score Loss: 0.0311    yopo_trainer.py:109
+           Batch FPS: 80.2                                                      
+[03:15:01] Epoch: 30, Traj Loss: 3.75, Score Loss: 0.031     yopo_trainer.py:109
+           Batch FPS: 77.1                                                      
+[03:15:06] Epoch: 30, Traj Loss: 3.71, Score Loss: 0.0302    yopo_trainer.py:109
+           Batch FPS: 77.3                                                      
+[03:15:10] Epoch: 30, Traj Loss: 3.74, Score Loss: 0.0304    yopo_trainer.py:109
+           Batch FPS: 77.3                                                      
+[03:15:15] Epoch: 30, Traj Loss: 3.75, Score Loss: 0.0282    yopo_trainer.py:109
+           Batch FPS: 77                                                        
+[03:15:19] Epoch: 30, Traj Loss: 3.72, Score Loss: 0.0304    yopo_trainer.py:109
+           Batch FPS: 77.1                                                      
+[03:15:24] Epoch: 30, Traj Loss: 3.73, Score Loss: 0.0295    yopo_trainer.py:109
+           Batch FPS: 77.6                                                      
+[03:15:29] Epoch: 30, Traj Loss: 3.74, Score Loss: 0.0303    yopo_trainer.py:109
+           Batch FPS: 77.5                                                      
+[03:15:33] Epoch: 30, Traj Loss: 3.7, Score Loss: 0.0282     yopo_trainer.py:109
+           Batch FPS: 77.8                                                      
+[03:15:38] Epoch: 30, Traj Loss: 3.74, Score Loss: 0.0295    yopo_trainer.py:109
+           Batch FPS: 77.2                                                      
+[03:15:42] Epoch: 30, Traj Loss: 3.77, Score Loss: 0.0308    yopo_trainer.py:109
+           Batch FPS: 77.7                                                      
+[03:15:47] Epoch: 30, Traj Loss: 3.71, Score Loss: 0.0299    yopo_trainer.py:109
+           Batch FPS: 78.2                                                      
+[03:15:51] Epoch: 30, Traj Loss: 3.74, Score Loss: 0.0302    yopo_trainer.py:109
+           Batch FPS: 78.2                                                      
+[03:15:55] Epoch: 30, Traj Loss: 3.74, Score Loss: 0.0303    yopo_trainer.py:109
+           Batch FPS: 82.7                                                      
+[03:15:58] Eval: 30, Traj Loss: 3.74, Score Loss: 0.0298     yopo_trainer.py:139
+[03:16:02] Epoch: 31, Traj Loss: 3.74, Score Loss: 0.0293    yopo_trainer.py:109
+           Batch FPS: 82.1                                                      
+[03:16:07] Epoch: 31, Traj Loss: 3.74, Score Loss: 0.0296    yopo_trainer.py:109
+           Batch FPS: 81                                                        
+[03:16:11] Epoch: 31, Traj Loss: 3.73, Score Loss: 0.0313    yopo_trainer.py:109
+           Batch FPS: 79.9                                                      
+[03:16:15] Epoch: 31, Traj Loss: 3.74, Score Loss: 0.0291    yopo_trainer.py:109
+           Batch FPS: 81.6                                                      
+[03:16:20] Epoch: 31, Traj Loss: 3.75, Score Loss: 0.0281    yopo_trainer.py:109
+           Batch FPS: 81.3                                                      
+[03:16:24] Epoch: 31, Traj Loss: 3.73, Score Loss: 0.0296    yopo_trainer.py:109
+           Batch FPS: 80.7                                                      
+[03:16:28] Epoch: 31, Traj Loss: 3.73, Score Loss: 0.0304    yopo_trainer.py:109
+           Batch FPS: 81.1                                                      
+[03:16:33] Epoch: 31, Traj Loss: 3.74, Score Loss: 0.0303    yopo_trainer.py:109
+           Batch FPS: 81.4                                                      
+[03:16:37] Epoch: 31, Traj Loss: 3.73, Score Loss: 0.0303    yopo_trainer.py:109
+           Batch FPS: 78.4                                                      
+[03:16:42] Epoch: 31, Traj Loss: 3.73, Score Loss: 0.0298    yopo_trainer.py:109
+           Batch FPS: 76.8                                                      
+[03:16:46] Epoch: 31, Traj Loss: 3.72, Score Loss: 0.029     yopo_trainer.py:109
+           Batch FPS: 76.7                                                      
+[03:16:51] Epoch: 31, Traj Loss: 3.73, Score Loss: 0.0298    yopo_trainer.py:109
+           Batch FPS: 76.9                                                      
+[03:16:55] Epoch: 31, Traj Loss: 3.7, Score Loss: 0.0274     yopo_trainer.py:109
+           Batch FPS: 78.3                                                      
+[03:17:00] Epoch: 31, Traj Loss: 3.73, Score Loss: 0.0295    yopo_trainer.py:109
+           Batch FPS: 78                                                        
+[03:17:04] Epoch: 31, Traj Loss: 3.7, Score Loss: 0.03 Batch yopo_trainer.py:109
+           FPS: 78.4                                                            
+[03:17:09] Epoch: 31, Traj Loss: 3.73, Score Loss: 0.0295    yopo_trainer.py:109
+           Batch FPS: 77.8                                                      
+[03:17:11] Eval: 31, Traj Loss: 3.72, Score Loss: 0.029      yopo_trainer.py:139
+[03:17:16] Epoch: 32, Traj Loss: 3.71, Score Loss: 0.0288    yopo_trainer.py:109
+           Batch FPS: 76.3                                                      
+[03:17:21] Epoch: 32, Traj Loss: 3.74, Score Loss: 0.0289    yopo_trainer.py:109
+           Batch FPS: 76.5                                                      
+[03:17:25] Epoch: 32, Traj Loss: 3.73, Score Loss: 0.0279    yopo_trainer.py:109
+           Batch FPS: 76.2                                                      
+[03:17:30] Epoch: 32, Traj Loss: 3.73, Score Loss: 0.0294    yopo_trainer.py:109
+           Batch FPS: 79.6                                                      
+[03:17:34] Epoch: 32, Traj Loss: 3.75, Score Loss: 0.0303    yopo_trainer.py:109
+           Batch FPS: 80.7                                                      
+[03:17:38] Epoch: 32, Traj Loss: 3.75, Score Loss: 0.0286    yopo_trainer.py:109
+           Batch FPS: 81                                                        
+[03:17:43] Epoch: 32, Traj Loss: 3.71, Score Loss: 0.0296    yopo_trainer.py:109
+           Batch FPS: 81.3                                                      
+[03:17:47] Epoch: 32, Traj Loss: 3.72, Score Loss: 0.0279    yopo_trainer.py:109
+           Batch FPS: 81.2                                                      
+[03:17:52] Epoch: 32, Traj Loss: 3.71, Score Loss: 0.0273    yopo_trainer.py:109
+           Batch FPS: 75.2                                                      
+[03:17:56] Epoch: 32, Traj Loss: 3.74, Score Loss: 0.0293    yopo_trainer.py:109
+           Batch FPS: 74.7                                                      
+[03:18:01] Epoch: 32, Traj Loss: 3.74, Score Loss: 0.0311    yopo_trainer.py:109
+           Batch FPS: 76                                                        
+[03:18:05] Epoch: 32, Traj Loss: 3.72, Score Loss: 0.0299    yopo_trainer.py:109
+           Batch FPS: 76.1                                                      
+[03:18:10] Epoch: 32, Traj Loss: 3.72, Score Loss: 0.0292    yopo_trainer.py:109
+           Batch FPS: 75.6                                                      
+[03:18:15] Epoch: 32, Traj Loss: 3.73, Score Loss: 0.0286    yopo_trainer.py:109
+           Batch FPS: 76.3                                                      
+[03:18:19] Epoch: 32, Traj Loss: 3.76, Score Loss: 0.0301    yopo_trainer.py:109
+           Batch FPS: 77                                                        
+[03:18:24] Epoch: 32, Traj Loss: 3.72, Score Loss: 0.03      yopo_trainer.py:109
+           Batch FPS: 76.8                                                      
+[03:18:26] Eval: 32, Traj Loss: 3.73, Score Loss: 0.0287     yopo_trainer.py:139
+[03:18:31] Epoch: 33, Traj Loss: 3.75, Score Loss: 0.031     yopo_trainer.py:109
+           Batch FPS: 81.7                                                      
+[03:18:35] Epoch: 33, Traj Loss: 3.7, Score Loss: 0.0284     yopo_trainer.py:109
+           Batch FPS: 80.6                                                      
+[03:18:39] Epoch: 33, Traj Loss: 3.73, Score Loss: 0.0286    yopo_trainer.py:109
+           Batch FPS: 80.3                                                      
+[03:18:44] Epoch: 33, Traj Loss: 3.73, Score Loss: 0.0274    yopo_trainer.py:109
+           Batch FPS: 80.9                                                      
+[03:18:48] Epoch: 33, Traj Loss: 3.72, Score Loss: 0.0288    yopo_trainer.py:109
+           Batch FPS: 80.7                                                      
+[03:18:52] Epoch: 33, Traj Loss: 3.74, Score Loss: 0.0285    yopo_trainer.py:109
+           Batch FPS: 81.1                                                      
+[03:18:57] Epoch: 33, Traj Loss: 3.72, Score Loss: 0.0278    yopo_trainer.py:109
+           Batch FPS: 81.9                                                      
+[03:19:01] Epoch: 33, Traj Loss: 3.74, Score Loss: 0.0291    yopo_trainer.py:109
+           Batch FPS: 80.4                                                      
+[03:19:05] Epoch: 33, Traj Loss: 3.74, Score Loss: 0.0298    yopo_trainer.py:109
+           Batch FPS: 81.3                                                      
+[03:19:10] Epoch: 33, Traj Loss: 3.73, Score Loss: 0.0265    yopo_trainer.py:109
+           Batch FPS: 81.4                                                      
+[03:19:14] Epoch: 33, Traj Loss: 3.72, Score Loss: 0.0285    yopo_trainer.py:109
+           Batch FPS: 81.5                                                      
+[03:19:18] Epoch: 33, Traj Loss: 3.73, Score Loss: 0.0285    yopo_trainer.py:109
+           Batch FPS: 81.1                                                      
+[03:19:23] Epoch: 33, Traj Loss: 3.71, Score Loss: 0.0286    yopo_trainer.py:109
+           Batch FPS: 81.9                                                      
+[03:19:27] Epoch: 33, Traj Loss: 3.73, Score Loss: 0.0291    yopo_trainer.py:109
+           Batch FPS: 81.9                                                      
+[03:19:31] Epoch: 33, Traj Loss: 3.73, Score Loss: 0.0304    yopo_trainer.py:109
+           Batch FPS: 81.7                                                      
+[03:19:36] Epoch: 33, Traj Loss: 3.7, Score Loss: 0.0283     yopo_trainer.py:109
+           Batch FPS: 79.9                                                      
+[03:19:38] Eval: 33, Traj Loss: 3.74, Score Loss: 0.0282     yopo_trainer.py:139
+[03:19:43] Epoch: 34, Traj Loss: 3.71, Score Loss: 0.0294    yopo_trainer.py:109
+           Batch FPS: 81.4                                                      
+[03:19:47] Epoch: 34, Traj Loss: 3.73, Score Loss: 0.0281    yopo_trainer.py:109
+           Batch FPS: 88.1                                                      
+[03:19:51] Epoch: 34, Traj Loss: 3.74, Score Loss: 0.0297    yopo_trainer.py:109
+           Batch FPS: 87.7                                                      
+[03:19:55] Epoch: 34, Traj Loss: 3.74, Score Loss: 0.0293    yopo_trainer.py:109
+           Batch FPS: 83                                                        
+[03:19:59] Epoch: 34, Traj Loss: 3.73, Score Loss: 0.029     yopo_trainer.py:109
+           Batch FPS: 81.8                                                      
+[03:20:04] Epoch: 34, Traj Loss: 3.74, Score Loss: 0.0287    yopo_trainer.py:109
+           Batch FPS: 78.7                                                      
+[03:20:08] Epoch: 34, Traj Loss: 3.72, Score Loss: 0.0292    yopo_trainer.py:109
+           Batch FPS: 76.9                                                      
+[03:20:13] Epoch: 34, Traj Loss: 3.72, Score Loss: 0.0278    yopo_trainer.py:109
+           Batch FPS: 77.1                                                      
+[03:20:17] Epoch: 34, Traj Loss: 3.72, Score Loss: 0.0296    yopo_trainer.py:109
+           Batch FPS: 77.3                                                      
+[03:20:22] Epoch: 34, Traj Loss: 3.74, Score Loss: 0.0286    yopo_trainer.py:109
+           Batch FPS: 77.8                                                      
+[03:20:26] Epoch: 34, Traj Loss: 3.74, Score Loss: 0.0299    yopo_trainer.py:109
+           Batch FPS: 77.1                                                      
+[03:20:31] Epoch: 34, Traj Loss: 3.73, Score Loss: 0.0289    yopo_trainer.py:109
+           Batch FPS: 77.2                                                      
+[03:20:35] Epoch: 34, Traj Loss: 3.73, Score Loss: 0.0288    yopo_trainer.py:109
+           Batch FPS: 79.6                                                      
+[03:20:39] Epoch: 34, Traj Loss: 3.76, Score Loss: 0.0284    yopo_trainer.py:109
+           Batch FPS: 82.7                                                      
+[03:20:44] Epoch: 34, Traj Loss: 3.73, Score Loss: 0.0276    yopo_trainer.py:109
+           Batch FPS: 82.2                                                      
+[03:20:48] Epoch: 34, Traj Loss: 3.75, Score Loss: 0.0296    yopo_trainer.py:109
+           Batch FPS: 81.4                                                      
+[03:20:51] Eval: 34, Traj Loss: 3.72, Score Loss: 0.028      yopo_trainer.py:139
+[03:20:55] Epoch: 35, Traj Loss: 3.72, Score Loss: 0.0282    yopo_trainer.py:109
+           Batch FPS: 84.2                                                      
+[03:20:59] Epoch: 35, Traj Loss: 3.71, Score Loss: 0.0281    yopo_trainer.py:109
+           Batch FPS: 81.4                                                      
+[03:21:03] Epoch: 35, Traj Loss: 3.73, Score Loss: 0.0284    yopo_trainer.py:109
+           Batch FPS: 81                                                        
+[03:21:08] Epoch: 35, Traj Loss: 3.75, Score Loss: 0.0295    yopo_trainer.py:109
+           Batch FPS: 81.6                                                      
+[03:21:12] Epoch: 35, Traj Loss: 3.72, Score Loss: 0.0296    yopo_trainer.py:109
+           Batch FPS: 77.2                                                      
+[03:21:17] Epoch: 35, Traj Loss: 3.7, Score Loss: 0.0282     yopo_trainer.py:109
+           Batch FPS: 76.9                                                      
+[03:21:21] Epoch: 35, Traj Loss: 3.74, Score Loss: 0.0298    yopo_trainer.py:109
+           Batch FPS: 78.3                                                      
+[03:21:26] Epoch: 35, Traj Loss: 3.76, Score Loss: 0.0287    yopo_trainer.py:109
+           Batch FPS: 81.7                                                      
+[03:21:30] Epoch: 35, Traj Loss: 3.74, Score Loss: 0.0285    yopo_trainer.py:109
+           Batch FPS: 81.7                                                      
+[03:21:34] Epoch: 35, Traj Loss: 3.72, Score Loss: 0.0283    yopo_trainer.py:109
+           Batch FPS: 81.6                                                      
+[03:21:39] Epoch: 35, Traj Loss: 3.75, Score Loss: 0.0301    yopo_trainer.py:109
+           Batch FPS: 81.2                                                      
+[03:21:43] Epoch: 35, Traj Loss: 3.74, Score Loss: 0.0292    yopo_trainer.py:109
+           Batch FPS: 81.5                                                      
+[03:21:47] Epoch: 35, Traj Loss: 3.75, Score Loss: 0.0275    yopo_trainer.py:109
+           Batch FPS: 79.3                                                      
+[03:21:52] Epoch: 35, Traj Loss: 3.72, Score Loss: 0.0308    yopo_trainer.py:109
+           Batch FPS: 77                                                        
+[03:21:56] Epoch: 35, Traj Loss: 3.73, Score Loss: 0.0282    yopo_trainer.py:109
+           Batch FPS: 77.6                                                      
+[03:22:01] Epoch: 35, Traj Loss: 3.74, Score Loss: 0.029     yopo_trainer.py:109
+           Batch FPS: 76.7                                                      
+[03:22:04] Eval: 35, Traj Loss: 3.75, Score Loss: 0.0276     yopo_trainer.py:139
+[03:22:08] Epoch: 36, Traj Loss: 3.74, Score Loss: 0.0277    yopo_trainer.py:109
+           Batch FPS: 78.9                                                      
+[03:22:12] Epoch: 36, Traj Loss: 3.74, Score Loss: 0.028     yopo_trainer.py:109
+           Batch FPS: 81                                                        
+[03:22:17] Epoch: 36, Traj Loss: 3.72, Score Loss: 0.0299    yopo_trainer.py:109
+           Batch FPS: 81                                                        
+[03:22:21] Epoch: 36, Traj Loss: 3.73, Score Loss: 0.0304    yopo_trainer.py:109
+           Batch FPS: 74.8                                                      
+[03:22:26] Epoch: 36, Traj Loss: 3.72, Score Loss: 0.0295    yopo_trainer.py:109
+           Batch FPS: 75.2                                                      
+[03:22:31] Epoch: 36, Traj Loss: 3.72, Score Loss: 0.0282    yopo_trainer.py:109
+           Batch FPS: 75.2                                                      
+[03:22:35] Epoch: 36, Traj Loss: 3.74, Score Loss: 0.0286    yopo_trainer.py:109
+           Batch FPS: 74.9                                                      
+[03:22:40] Epoch: 36, Traj Loss: 3.74, Score Loss: 0.0295    yopo_trainer.py:109
+           Batch FPS: 75                                                        
+[03:22:45] Epoch: 36, Traj Loss: 3.73, Score Loss: 0.0305    yopo_trainer.py:109
+           Batch FPS: 75                                                        
+[03:22:49] Epoch: 36, Traj Loss: 3.73, Score Loss: 0.0278    yopo_trainer.py:109
+           Batch FPS: 76.5                                                      
+[03:22:54] Epoch: 36, Traj Loss: 3.72, Score Loss: 0.0285    yopo_trainer.py:109
+           Batch FPS: 75.9                                                      
+[03:22:59] Epoch: 36, Traj Loss: 3.74, Score Loss: 0.0281    yopo_trainer.py:109
+           Batch FPS: 76.1                                                      
+[03:23:03] Epoch: 36, Traj Loss: 3.75, Score Loss: 0.0286    yopo_trainer.py:109
+           Batch FPS: 76.3                                                      
+[03:23:08] Epoch: 36, Traj Loss: 3.72, Score Loss: 0.0266    yopo_trainer.py:109
+           Batch FPS: 76.3                                                      
+[03:23:12] Epoch: 36, Traj Loss: 3.72, Score Loss: 0.0279    yopo_trainer.py:109
+           Batch FPS: 77                                                        
+[03:23:17] Epoch: 36, Traj Loss: 3.72, Score Loss: 0.0286    yopo_trainer.py:109
+           Batch FPS: 76.1                                                      
+[03:23:20] Eval: 36, Traj Loss: 3.72, Score Loss: 0.0263     yopo_trainer.py:139
+[03:23:24] Epoch: 37, Traj Loss: 3.7, Score Loss: 0.0265     yopo_trainer.py:109
+           Batch FPS: 77                                                        
+[03:23:29] Epoch: 37, Traj Loss: 3.71, Score Loss: 0.0268    yopo_trainer.py:109
+           Batch FPS: 80.3                                                      
+[03:23:33] Epoch: 37, Traj Loss: 3.72, Score Loss: 0.0277    yopo_trainer.py:109
+           Batch FPS: 78.5                                                      
+[03:23:38] Epoch: 37, Traj Loss: 3.72, Score Loss: 0.0276    yopo_trainer.py:109
+           Batch FPS: 74.6                                                      
+[03:23:42] Epoch: 37, Traj Loss: 3.71, Score Loss: 0.0282    yopo_trainer.py:109
+           Batch FPS: 76.9                                                      
+[03:23:47] Epoch: 37, Traj Loss: 3.7, Score Loss: 0.0288     yopo_trainer.py:109
+           Batch FPS: 77.9                                                      
+[03:23:52] Epoch: 37, Traj Loss: 3.75, Score Loss: 0.0302    yopo_trainer.py:109
+           Batch FPS: 75.3                                                      
+[03:23:56] Epoch: 37, Traj Loss: 3.73, Score Loss: 0.0266    yopo_trainer.py:109
+           Batch FPS: 74.9                                                      
+[03:24:01] Epoch: 37, Traj Loss: 3.71, Score Loss: 0.0275    yopo_trainer.py:109
+           Batch FPS: 75.5                                                      
+[03:24:06] Epoch: 37, Traj Loss: 3.73, Score Loss: 0.0293    yopo_trainer.py:109
+           Batch FPS: 75.9                                                      
+[03:24:10] Epoch: 37, Traj Loss: 3.69, Score Loss: 0.0274    yopo_trainer.py:109
+           Batch FPS: 76.2                                                      
+[03:24:15] Epoch: 37, Traj Loss: 3.74, Score Loss: 0.0278    yopo_trainer.py:109
+           Batch FPS: 77.3                                                      
+[03:24:19] Epoch: 37, Traj Loss: 3.72, Score Loss: 0.0283    yopo_trainer.py:109
+           Batch FPS: 76.9                                                      
+[03:24:24] Epoch: 37, Traj Loss: 3.71, Score Loss: 0.0269    yopo_trainer.py:109
+           Batch FPS: 76.9                                                      
+[03:24:28] Epoch: 37, Traj Loss: 3.71, Score Loss: 0.0299    yopo_trainer.py:109
+           Batch FPS: 76.9                                                      
+[03:24:33] Epoch: 37, Traj Loss: 3.73, Score Loss: 0.0279    yopo_trainer.py:109
+           Batch FPS: 77.2                                                      
+[03:24:36] Eval: 37, Traj Loss: 3.72, Score Loss: 0.0272     yopo_trainer.py:139
+[03:24:40] Epoch: 38, Traj Loss: 3.73, Score Loss: 0.0289    yopo_trainer.py:109
+           Batch FPS: 79.2                                                      
+[03:24:44] Epoch: 38, Traj Loss: 3.73, Score Loss: 0.03      yopo_trainer.py:109
+           Batch FPS: 81.4                                                      
+[03:24:48] Epoch: 38, Traj Loss: 3.74, Score Loss: 0.0276    yopo_trainer.py:109
+           Batch FPS: 83.7                                                      
+[03:24:52] Epoch: 38, Traj Loss: 3.72, Score Loss: 0.0269    yopo_trainer.py:109
+           Batch FPS: 88                                                        
+[03:24:57] Epoch: 38, Traj Loss: 3.73, Score Loss: 0.0303    yopo_trainer.py:109
+           Batch FPS: 82.2                                                      
+[03:25:01] Epoch: 38, Traj Loss: 3.75, Score Loss: 0.0284    yopo_trainer.py:109
+           Batch FPS: 81.4                                                      
+[03:25:06] Epoch: 38, Traj Loss: 3.72, Score Loss: 0.0277    yopo_trainer.py:109
+           Batch FPS: 78.4                                                      
+[03:25:10] Epoch: 38, Traj Loss: 3.7, Score Loss: 0.026      yopo_trainer.py:109
+           Batch FPS: 76.6                                                      
+[03:25:15] Epoch: 38, Traj Loss: 3.74, Score Loss: 0.0304    yopo_trainer.py:109
+           Batch FPS: 76.9                                                      
+[03:25:19] Epoch: 38, Traj Loss: 3.73, Score Loss: 0.0268    yopo_trainer.py:109
+           Batch FPS: 76.3                                                      
+[03:25:24] Epoch: 38, Traj Loss: 3.73, Score Loss: 0.0286    yopo_trainer.py:109
+           Batch FPS: 76.7                                                      
+[03:25:28] Epoch: 38, Traj Loss: 3.73, Score Loss: 0.0265    yopo_trainer.py:109
+           Batch FPS: 76.5                                                      
+[03:25:33] Epoch: 38, Traj Loss: 3.73, Score Loss: 0.0279    yopo_trainer.py:109
+           Batch FPS: 79.4                                                      
+[03:25:37] Epoch: 38, Traj Loss: 3.73, Score Loss: 0.0289    yopo_trainer.py:109
+           Batch FPS: 81.6                                                      
+[03:25:41] Epoch: 38, Traj Loss: 3.72, Score Loss: 0.0287    yopo_trainer.py:109
+           Batch FPS: 81.4                                                      
+[03:25:46] Epoch: 38, Traj Loss: 3.73, Score Loss: 0.0281    yopo_trainer.py:109
+           Batch FPS: 78.6                                                      
+[03:25:49] Eval: 38, Traj Loss: 3.71, Score Loss: 0.0306     yopo_trainer.py:139
+[03:25:53] Epoch: 39, Traj Loss: 3.69, Score Loss: 0.0278    yopo_trainer.py:109
+           Batch FPS: 79.5                                                      
+[03:25:58] Epoch: 39, Traj Loss: 3.75, Score Loss: 0.0283    yopo_trainer.py:109
+           Batch FPS: 77                                                        
+[03:26:02] Epoch: 39, Traj Loss: 3.74, Score Loss: 0.0282    yopo_trainer.py:109
+           Batch FPS: 75.8                                                      
+[03:26:07] Epoch: 39, Traj Loss: 3.74, Score Loss: 0.0293    yopo_trainer.py:109
+           Batch FPS: 76.5                                                      
+[03:26:11] Epoch: 39, Traj Loss: 3.75, Score Loss: 0.0291    yopo_trainer.py:109
+           Batch FPS: 77.3                                                      
+[03:26:16] Epoch: 39, Traj Loss: 3.73, Score Loss: 0.0287    yopo_trainer.py:109
+           Batch FPS: 76.4                                                      
+[03:26:21] Epoch: 39, Traj Loss: 3.72, Score Loss: 0.028     yopo_trainer.py:109
+           Batch FPS: 76.8                                                      
+[03:26:25] Epoch: 39, Traj Loss: 3.67, Score Loss: 0.0265    yopo_trainer.py:109
+           Batch FPS: 76.7                                                      
+[03:26:30] Epoch: 39, Traj Loss: 3.72, Score Loss: 0.0287    yopo_trainer.py:109
+           Batch FPS: 78.4                                                      
+[03:26:34] Epoch: 39, Traj Loss: 3.71, Score Loss: 0.0285    yopo_trainer.py:109
+           Batch FPS: 80.8                                                      
+[03:26:38] Epoch: 39, Traj Loss: 3.72, Score Loss: 0.0272    yopo_trainer.py:109
+           Batch FPS: 81.9                                                      
+[03:26:43] Epoch: 39, Traj Loss: 3.71, Score Loss: 0.0277    yopo_trainer.py:109
+           Batch FPS: 78.1                                                      
+[03:26:47] Epoch: 39, Traj Loss: 3.73, Score Loss: 0.0269    yopo_trainer.py:109
+           Batch FPS: 77                                                        
+[03:26:52] Epoch: 39, Traj Loss: 3.72, Score Loss: 0.028     yopo_trainer.py:109
+           Batch FPS: 76.6                                                      
+[03:26:56] Epoch: 39, Traj Loss: 3.7, Score Loss: 0.0283     yopo_trainer.py:109
+           Batch FPS: 76.7                                                      
+[03:27:01] Epoch: 39, Traj Loss: 3.73, Score Loss: 0.0271    yopo_trainer.py:109
+           Batch FPS: 76.9                                                      
+[03:27:04] Eval: 39, Traj Loss: 3.75, Score Loss: 0.0278     yopo_trainer.py:139
+[03:27:08] Epoch: 40, Traj Loss: 3.74, Score Loss: 0.0279    yopo_trainer.py:109
+           Batch FPS: 74.8                                                      
+[03:27:13] Epoch: 40, Traj Loss: 3.75, Score Loss: 0.0271    yopo_trainer.py:109
+           Batch FPS: 75.8                                                      
+[03:27:18] Epoch: 40, Traj Loss: 3.75, Score Loss: 0.027     yopo_trainer.py:109
+           Batch FPS: 75                                                        
+[03:27:22] Epoch: 40, Traj Loss: 3.73, Score Loss: 0.0286    yopo_trainer.py:109
+           Batch FPS: 74.9                                                      
+[03:27:27] Epoch: 40, Traj Loss: 3.72, Score Loss: 0.0273    yopo_trainer.py:109
+           Batch FPS: 75.1                                                      
+[03:27:32] Epoch: 40, Traj Loss: 3.7, Score Loss: 0.0269     yopo_trainer.py:109
+           Batch FPS: 75.9                                                      
+[03:27:36] Epoch: 40, Traj Loss: 3.71, Score Loss: 0.0282    yopo_trainer.py:109
+           Batch FPS: 76.6                                                      
+[03:27:41] Epoch: 40, Traj Loss: 3.73, Score Loss: 0.0292    yopo_trainer.py:109
+           Batch FPS: 76.9                                                      
+[03:27:45] Epoch: 40, Traj Loss: 3.72, Score Loss: 0.0266    yopo_trainer.py:109
+           Batch FPS: 77.2                                                      
+[03:27:50] Epoch: 40, Traj Loss: 3.71, Score Loss: 0.0293    yopo_trainer.py:109
+           Batch FPS: 76.9                                                      
+[03:27:54] Epoch: 40, Traj Loss: 3.73, Score Loss: 0.0284    yopo_trainer.py:109
+           Batch FPS: 77.4                                                      
+[03:27:59] Epoch: 40, Traj Loss: 3.74, Score Loss: 0.0266    yopo_trainer.py:109
+           Batch FPS: 79.5                                                      
+[03:28:03] Epoch: 40, Traj Loss: 3.75, Score Loss: 0.0286    yopo_trainer.py:109
+           Batch FPS: 80.9                                                      
+[03:28:08] Epoch: 40, Traj Loss: 3.71, Score Loss: 0.026     yopo_trainer.py:109
+           Batch FPS: 76.1                                                      
+[03:28:12] Epoch: 40, Traj Loss: 3.72, Score Loss: 0.0275    yopo_trainer.py:109
+           Batch FPS: 76.9                                                      
+[03:28:17] Epoch: 40, Traj Loss: 3.74, Score Loss: 0.0272    yopo_trainer.py:109
+           Batch FPS: 77.4                                                      
+[03:28:19] Eval: 40, Traj Loss: 3.72, Score Loss: 0.026      yopo_trainer.py:139
+[03:28:24] Epoch: 41, Traj Loss: 3.71, Score Loss: 0.0274    yopo_trainer.py:109
+           Batch FPS: 79.6                                                      
+[03:28:28] Epoch: 41, Traj Loss: 3.71, Score Loss: 0.0282    yopo_trainer.py:109
+           Batch FPS: 83                                                        
+[03:28:32] Epoch: 41, Traj Loss: 3.71, Score Loss: 0.0272    yopo_trainer.py:109
+           Batch FPS: 81.6                                                      
+[03:28:37] Epoch: 41, Traj Loss: 3.71, Score Loss: 0.028     yopo_trainer.py:109
+           Batch FPS: 82.1                                                      
+[03:28:41] Epoch: 41, Traj Loss: 3.72, Score Loss: 0.0268    yopo_trainer.py:109
+           Batch FPS: 88.8                                                      
+[03:28:45] Epoch: 41, Traj Loss: 3.71, Score Loss: 0.0294    yopo_trainer.py:109
+           Batch FPS: 88.1                                                      
+[03:28:49] Epoch: 41, Traj Loss: 3.73, Score Loss: 0.0263    yopo_trainer.py:109
+           Batch FPS: 81.8                                                      
+[03:28:53] Epoch: 41, Traj Loss: 3.7, Score Loss: 0.0277     yopo_trainer.py:109
+           Batch FPS: 82                                                        
+[03:28:57] Epoch: 41, Traj Loss: 3.73, Score Loss: 0.0279    yopo_trainer.py:109
+           Batch FPS: 82                                                        
+[03:29:02] Epoch: 41, Traj Loss: 3.72, Score Loss: 0.0282    yopo_trainer.py:109
+           Batch FPS: 81.7                                                      
+[03:29:06] Epoch: 41, Traj Loss: 3.69, Score Loss: 0.0279    yopo_trainer.py:109
+           Batch FPS: 82.3                                                      
+[03:29:10] Epoch: 41, Traj Loss: 3.71, Score Loss: 0.0275    yopo_trainer.py:109
+           Batch FPS: 82.7                                                      
+[03:29:14] Epoch: 41, Traj Loss: 3.72, Score Loss: 0.029     yopo_trainer.py:109
+           Batch FPS: 86.3                                                      
+[03:29:18] Epoch: 41, Traj Loss: 3.74, Score Loss: 0.0271    yopo_trainer.py:109
+           Batch FPS: 85.9                                                      
+[03:29:23] Epoch: 41, Traj Loss: 3.72, Score Loss: 0.0281    yopo_trainer.py:109
+           Batch FPS: 77.3                                                      
+[03:29:28] Epoch: 41, Traj Loss: 3.75, Score Loss: 0.0265    yopo_trainer.py:109
+           Batch FPS: 76.8                                                      
+[03:29:30] Eval: 41, Traj Loss: 3.72, Score Loss: 0.0276     yopo_trainer.py:139
+[03:29:35] Epoch: 42, Traj Loss: 3.7, Score Loss: 0.0277     yopo_trainer.py:109
+           Batch FPS: 79.2                                                      
+[03:29:39] Epoch: 42, Traj Loss: 3.73, Score Loss: 0.03      yopo_trainer.py:109
+           Batch FPS: 81.7                                                      
+[03:29:43] Epoch: 42, Traj Loss: 3.73, Score Loss: 0.0296    yopo_trainer.py:109
+           Batch FPS: 82                                                        
+[03:29:48] Epoch: 42, Traj Loss: 3.74, Score Loss: 0.0283    yopo_trainer.py:109
+           Batch FPS: 78                                                        
+[03:29:52] Epoch: 42, Traj Loss: 3.72, Score Loss: 0.0278    yopo_trainer.py:109
+           Batch FPS: 77.4                                                      
+[03:29:57] Epoch: 42, Traj Loss: 3.72, Score Loss: 0.0254    yopo_trainer.py:109
+           Batch FPS: 77.3                                                      
+[03:30:01] Epoch: 42, Traj Loss: 3.74, Score Loss: 0.0272    yopo_trainer.py:109
+           Batch FPS: 76.9                                                      
+[03:30:06] Epoch: 42, Traj Loss: 3.72, Score Loss: 0.0284    yopo_trainer.py:109
+           Batch FPS: 76.4                                                      
+[03:30:11] Epoch: 42, Traj Loss: 3.75, Score Loss: 0.0282    yopo_trainer.py:109
+           Batch FPS: 76.7                                                      
+[03:30:15] Epoch: 42, Traj Loss: 3.72, Score Loss: 0.0275    yopo_trainer.py:109
+           Batch FPS: 76.4                                                      
+[03:30:20] Epoch: 42, Traj Loss: 3.72, Score Loss: 0.028     yopo_trainer.py:109
+           Batch FPS: 76.3                                                      
+[03:30:24] Epoch: 42, Traj Loss: 3.72, Score Loss: 0.027     yopo_trainer.py:109
+           Batch FPS: 76.5                                                      
+[03:30:29] Epoch: 42, Traj Loss: 3.71, Score Loss: 0.0265    yopo_trainer.py:109
+           Batch FPS: 76                                                        
+[03:30:34] Epoch: 42, Traj Loss: 3.73, Score Loss: 0.0287    yopo_trainer.py:109
+           Batch FPS: 75.9                                                      
+[03:30:38] Epoch: 42, Traj Loss: 3.73, Score Loss: 0.0291    yopo_trainer.py:109
+           Batch FPS: 76.2                                                      
+[03:30:43] Epoch: 42, Traj Loss: 3.72, Score Loss: 0.0282    yopo_trainer.py:109
+           Batch FPS: 76.5                                                      
+[03:30:45] Eval: 42, Traj Loss: 3.71, Score Loss: 0.0267     yopo_trainer.py:139
+[03:30:50] Epoch: 43, Traj Loss: 3.73, Score Loss: 0.0269    yopo_trainer.py:109
+           Batch FPS: 78.4                                                      
+[03:30:54] Epoch: 43, Traj Loss: 3.76, Score Loss: 0.0281    yopo_trainer.py:109
+           Batch FPS: 81.9                                                      
+[03:30:58] Epoch: 43, Traj Loss: 3.72, Score Loss: 0.0273    yopo_trainer.py:109
+           Batch FPS: 81.5                                                      
+[03:31:03] Epoch: 43, Traj Loss: 3.74, Score Loss: 0.0297    yopo_trainer.py:109
+           Batch FPS: 85.1                                                      
+[03:31:06] Epoch: 43, Traj Loss: 3.72, Score Loss: 0.0266    yopo_trainer.py:109
+           Batch FPS: 88.6                                                      
+[03:31:10] Epoch: 43, Traj Loss: 3.69, Score Loss: 0.027     yopo_trainer.py:109
+           Batch FPS: 88.9                                                      
+[03:31:15] Epoch: 43, Traj Loss: 3.74, Score Loss: 0.0283    yopo_trainer.py:109
+           Batch FPS: 85.3                                                      
+[03:31:19] Epoch: 43, Traj Loss: 3.73, Score Loss: 0.0285    yopo_trainer.py:109
+           Batch FPS: 82.1                                                      
+[03:31:23] Epoch: 43, Traj Loss: 3.73, Score Loss: 0.027     yopo_trainer.py:109
+           Batch FPS: 82.2                                                      
+[03:31:27] Epoch: 43, Traj Loss: 3.72, Score Loss: 0.0289    yopo_trainer.py:109
+           Batch FPS: 80.2                                                      
+[03:31:32] Epoch: 43, Traj Loss: 3.75, Score Loss: 0.0277    yopo_trainer.py:109
+           Batch FPS: 77.9                                                      
+[03:31:37] Epoch: 43, Traj Loss: 3.69, Score Loss: 0.0256    yopo_trainer.py:109
+           Batch FPS: 77.1                                                      
+[03:31:41] Epoch: 43, Traj Loss: 3.73, Score Loss: 0.0274    yopo_trainer.py:109
+           Batch FPS: 76.8                                                      
+[03:31:46] Epoch: 43, Traj Loss: 3.71, Score Loss: 0.0286    yopo_trainer.py:109
+           Batch FPS: 76.4                                                      
+[03:31:50] Epoch: 43, Traj Loss: 3.74, Score Loss: 0.0276    yopo_trainer.py:109
+           Batch FPS: 77                                                        
+[03:31:55] Epoch: 43, Traj Loss: 3.71, Score Loss: 0.0261    yopo_trainer.py:109
+           Batch FPS: 77.2                                                      
+[03:31:57] Eval: 43, Traj Loss: 3.71, Score Loss: 0.0285     yopo_trainer.py:139
+[03:32:02] Epoch: 44, Traj Loss: 3.75, Score Loss: 0.0272    yopo_trainer.py:109
+           Batch FPS: 77.8                                                      
+[03:32:06] Epoch: 44, Traj Loss: 3.75, Score Loss: 0.0277    yopo_trainer.py:109
+           Batch FPS: 81.2                                                      
+[03:32:11] Epoch: 44, Traj Loss: 3.71, Score Loss: 0.0271    yopo_trainer.py:109
+           Batch FPS: 81.6                                                      
+[03:32:15] Epoch: 44, Traj Loss: 3.69, Score Loss: 0.0265    yopo_trainer.py:109
+           Batch FPS: 81.9                                                      
+[03:32:19] Epoch: 44, Traj Loss: 3.71, Score Loss: 0.0281    yopo_trainer.py:109
+           Batch FPS: 81.8                                                      
+[03:32:23] Epoch: 44, Traj Loss: 3.71, Score Loss: 0.0267    yopo_trainer.py:109
+           Batch FPS: 88.2                                                      
+[03:32:27] Epoch: 44, Traj Loss: 3.7, Score Loss: 0.0281     yopo_trainer.py:109
+           Batch FPS: 85.9                                                      
+[03:32:32] Epoch: 44, Traj Loss: 3.73, Score Loss: 0.0272    yopo_trainer.py:109
+           Batch FPS: 81.5                                                      
+[03:32:36] Epoch: 44, Traj Loss: 3.71, Score Loss: 0.0267    yopo_trainer.py:109
+           Batch FPS: 81.3                                                      
+[03:32:40] Epoch: 44, Traj Loss: 3.73, Score Loss: 0.0278    yopo_trainer.py:109
+           Batch FPS: 77.3                                                      
+[03:32:45] Epoch: 44, Traj Loss: 3.71, Score Loss: 0.0274    yopo_trainer.py:109
+           Batch FPS: 77.2                                                      
+[03:32:50] Epoch: 44, Traj Loss: 3.7, Score Loss: 0.0262     yopo_trainer.py:109
+           Batch FPS: 76.9                                                      
+[03:32:54] Epoch: 44, Traj Loss: 3.73, Score Loss: 0.0303    yopo_trainer.py:109
+           Batch FPS: 77.1                                                      
+[03:32:59] Epoch: 44, Traj Loss: 3.74, Score Loss: 0.0271    yopo_trainer.py:109
+           Batch FPS: 78.6                                                      
+[03:33:03] Epoch: 44, Traj Loss: 3.75, Score Loss: 0.0269    yopo_trainer.py:109
+           Batch FPS: 81.9                                                      
+[03:33:07] Epoch: 44, Traj Loss: 3.69, Score Loss: 0.0261    yopo_trainer.py:109
+           Batch FPS: 82.1                                                      
+[03:33:10] Eval: 44, Traj Loss: 3.73, Score Loss: 0.0251     yopo_trainer.py:139
+[03:33:14] Epoch: 45, Traj Loss: 3.72, Score Loss: 0.0274    yopo_trainer.py:109
+           Batch FPS: 80.2                                                      
+[03:33:19] Epoch: 45, Traj Loss: 3.7, Score Loss: 0.0283     yopo_trainer.py:109
+           Batch FPS: 76.7                                                      
+[03:33:23] Epoch: 45, Traj Loss: 3.71, Score Loss: 0.0268    yopo_trainer.py:109
+           Batch FPS: 75.1                                                      
+[03:33:28] Epoch: 45, Traj Loss: 3.73, Score Loss: 0.027     yopo_trainer.py:109
+           Batch FPS: 74.8                                                      
+[03:33:33] Epoch: 45, Traj Loss: 3.71, Score Loss: 0.0258    yopo_trainer.py:109
+           Batch FPS: 74.5                                                      
+[03:33:37] Epoch: 45, Traj Loss: 3.71, Score Loss: 0.0268    yopo_trainer.py:109
+           Batch FPS: 75.6                                                      
+[03:33:42] Epoch: 45, Traj Loss: 3.72, Score Loss: 0.0251    yopo_trainer.py:109
+           Batch FPS: 74.8                                                      
+[03:33:47] Epoch: 45, Traj Loss: 3.73, Score Loss: 0.0271    yopo_trainer.py:109
+           Batch FPS: 76                                                        
+[03:33:51] Epoch: 45, Traj Loss: 3.72, Score Loss: 0.0273    yopo_trainer.py:109
+           Batch FPS: 78.2                                                      
+[03:33:56] Epoch: 45, Traj Loss: 3.71, Score Loss: 0.0269    yopo_trainer.py:109
+           Batch FPS: 76.6                                                      
+[03:34:00] Epoch: 45, Traj Loss: 3.74, Score Loss: 0.0276    yopo_trainer.py:109
+           Batch FPS: 76.7                                                      
+[03:34:05] Epoch: 45, Traj Loss: 3.72, Score Loss: 0.0269    yopo_trainer.py:109
+           Batch FPS: 76.7                                                      
+[03:34:10] Epoch: 45, Traj Loss: 3.71, Score Loss: 0.0275    yopo_trainer.py:109
+           Batch FPS: 76.6                                                      
+[03:34:14] Epoch: 45, Traj Loss: 3.71, Score Loss: 0.0257    yopo_trainer.py:109
+           Batch FPS: 76.5                                                      
+[03:34:19] Epoch: 45, Traj Loss: 3.72, Score Loss: 0.0265    yopo_trainer.py:109
+           Batch FPS: 76.6                                                      
+[03:34:23] Epoch: 45, Traj Loss: 3.7, Score Loss: 0.0278     yopo_trainer.py:109
+           Batch FPS: 77                                                        
+[03:34:26] Eval: 45, Traj Loss: 3.75, Score Loss: 0.0265     yopo_trainer.py:139
+[03:34:30] Epoch: 46, Traj Loss: 3.73, Score Loss: 0.0276    yopo_trainer.py:109
+           Batch FPS: 78.8                                                      
+[03:34:35] Epoch: 46, Traj Loss: 3.72, Score Loss: 0.0268    yopo_trainer.py:109
+           Batch FPS: 80.5                                                      
+[03:34:39] Epoch: 46, Traj Loss: 3.72, Score Loss: 0.0262    yopo_trainer.py:109
+           Batch FPS: 74.5                                                      
+[03:34:44] Epoch: 46, Traj Loss: 3.72, Score Loss: 0.0262    yopo_trainer.py:109
+           Batch FPS: 74.1                                                      
+[03:34:49] Epoch: 46, Traj Loss: 3.71, Score Loss: 0.0272    yopo_trainer.py:109
+           Batch FPS: 75                                                        
+[03:34:53] Epoch: 46, Traj Loss: 3.72, Score Loss: 0.0262    yopo_trainer.py:109
+           Batch FPS: 80.3                                                      
+[03:34:58] Epoch: 46, Traj Loss: 3.71, Score Loss: 0.0259    yopo_trainer.py:109
+           Batch FPS: 81.2                                                      
+[03:35:02] Epoch: 46, Traj Loss: 3.72, Score Loss: 0.0264    yopo_trainer.py:109
+           Batch FPS: 81.4                                                      
+[03:35:06] Epoch: 46, Traj Loss: 3.74, Score Loss: 0.0282    yopo_trainer.py:109
+           Batch FPS: 81.5                                                      
+[03:35:10] Epoch: 46, Traj Loss: 3.74, Score Loss: 0.0273    yopo_trainer.py:109
+           Batch FPS: 81.4                                                      
+[03:35:15] Epoch: 46, Traj Loss: 3.73, Score Loss: 0.0268    yopo_trainer.py:109
+           Batch FPS: 81.1                                                      
+[03:35:19] Epoch: 46, Traj Loss: 3.73, Score Loss: 0.0264    yopo_trainer.py:109
+           Batch FPS: 76                                                        
+[03:35:24] Epoch: 46, Traj Loss: 3.73, Score Loss: 0.0267    yopo_trainer.py:109
+           Batch FPS: 75.3                                                      
+[03:35:29] Epoch: 46, Traj Loss: 3.75, Score Loss: 0.0277    yopo_trainer.py:109
+           Batch FPS: 75.8                                                      
+[03:35:33] Epoch: 46, Traj Loss: 3.7, Score Loss: 0.0259     yopo_trainer.py:109
+           Batch FPS: 76.4                                                      
+[03:35:38] Epoch: 46, Traj Loss: 3.74, Score Loss: 0.0268    yopo_trainer.py:109
+           Batch FPS: 76.3                                                      
+[03:35:40] Eval: 46, Traj Loss: 3.73, Score Loss: 0.028      yopo_trainer.py:139
+[03:35:45] Epoch: 47, Traj Loss: 3.74, Score Loss: 0.0275    yopo_trainer.py:109
+           Batch FPS: 79.7                                                      
+[03:35:49] Epoch: 47, Traj Loss: 3.73, Score Loss: 0.026     yopo_trainer.py:109
+           Batch FPS: 81.8                                                      
+[03:35:53] Epoch: 47, Traj Loss: 3.73, Score Loss: 0.0257    yopo_trainer.py:109
+           Batch FPS: 81.4                                                      
+[03:35:58] Epoch: 47, Traj Loss: 3.74, Score Loss: 0.0272    yopo_trainer.py:109
+           Batch FPS: 81.3                                                      
+[03:36:02] Epoch: 47, Traj Loss: 3.73, Score Loss: 0.027     yopo_trainer.py:109
+           Batch FPS: 81                                                        
+[03:36:06] Epoch: 47, Traj Loss: 3.7, Score Loss: 0.0267     yopo_trainer.py:109
+           Batch FPS: 81.7                                                      
+[03:36:10] Epoch: 47, Traj Loss: 3.73, Score Loss: 0.0273    yopo_trainer.py:109
+           Batch FPS: 87.6                                                      
+[03:36:14] Epoch: 47, Traj Loss: 3.71, Score Loss: 0.0272    yopo_trainer.py:109
+           Batch FPS: 88.4                                                      
+[03:36:18] Epoch: 47, Traj Loss: 3.72, Score Loss: 0.0267    yopo_trainer.py:109
+           Batch FPS: 88.2                                                      
+[03:36:22] Epoch: 47, Traj Loss: 3.71, Score Loss: 0.0266    yopo_trainer.py:109
+           Batch FPS: 88.2                                                      
+[03:36:26] Epoch: 47, Traj Loss: 3.71, Score Loss: 0.027     yopo_trainer.py:109
+           Batch FPS: 88                                                        
+[03:36:30] Epoch: 47, Traj Loss: 3.71, Score Loss: 0.0264    yopo_trainer.py:109
+           Batch FPS: 88.2                                                      
+[03:36:34] Epoch: 47, Traj Loss: 3.67, Score Loss: 0.0245    yopo_trainer.py:109
+           Batch FPS: 87.9                                                      
+[03:36:38] Epoch: 47, Traj Loss: 3.74, Score Loss: 0.0288    yopo_trainer.py:109
+           Batch FPS: 87.4                                                      
+[03:36:42] Epoch: 47, Traj Loss: 3.74, Score Loss: 0.0254    yopo_trainer.py:109
+           Batch FPS: 87.5                                                      
+[03:36:46] Epoch: 47, Traj Loss: 3.7, Score Loss: 0.0261     yopo_trainer.py:109
+           Batch FPS: 88.3                                                      
+[03:36:49] Eval: 47, Traj Loss: 3.73, Score Loss: 0.0264     yopo_trainer.py:139
+[03:36:53] Epoch: 48, Traj Loss: 3.73, Score Loss: 0.0251    yopo_trainer.py:109
+           Batch FPS: 79.5                                                      
+[03:36:58] Epoch: 48, Traj Loss: 3.68, Score Loss: 0.0257    yopo_trainer.py:109
+           Batch FPS: 79.2                                                      
+[03:37:02] Epoch: 48, Traj Loss: 3.72, Score Loss: 0.0263    yopo_trainer.py:109
+           Batch FPS: 77.5                                                      
+[03:37:07] Epoch: 48, Traj Loss: 3.7, Score Loss: 0.0272     yopo_trainer.py:109
+           Batch FPS: 77.4                                                      
+[03:37:11] Epoch: 48, Traj Loss: 3.75, Score Loss: 0.0284    yopo_trainer.py:109
+           Batch FPS: 76.8                                                      
+[03:37:16] Epoch: 48, Traj Loss: 3.73, Score Loss: 0.0255    yopo_trainer.py:109
+           Batch FPS: 76.5                                                      
+[03:37:21] Epoch: 48, Traj Loss: 3.74, Score Loss: 0.0263    yopo_trainer.py:109
+           Batch FPS: 76.4                                                      
+[03:37:25] Epoch: 48, Traj Loss: 3.74, Score Loss: 0.0267    yopo_trainer.py:109
+           Batch FPS: 76.9                                                      
+[03:37:30] Epoch: 48, Traj Loss: 3.71, Score Loss: 0.0273    yopo_trainer.py:109
+           Batch FPS: 76.8                                                      
+[03:37:34] Epoch: 48, Traj Loss: 3.72, Score Loss: 0.0256    yopo_trainer.py:109
+           Batch FPS: 76.8                                                      
+[03:37:39] Epoch: 48, Traj Loss: 3.7, Score Loss: 0.0274     yopo_trainer.py:109
+           Batch FPS: 76.8                                                      
+[03:37:43] Epoch: 48, Traj Loss: 3.71, Score Loss: 0.0252    yopo_trainer.py:109
+           Batch FPS: 76.9                                                      
+[03:37:48] Epoch: 48, Traj Loss: 3.72, Score Loss: 0.0264    yopo_trainer.py:109
+           Batch FPS: 76.7                                                      
+[03:37:52] Epoch: 48, Traj Loss: 3.73, Score Loss: 0.0279    yopo_trainer.py:109
+           Batch FPS: 77.4                                                      
+[03:37:57] Epoch: 48, Traj Loss: 3.7, Score Loss: 0.0263     yopo_trainer.py:109
+           Batch FPS: 82.8                                                      
+[03:38:01] Epoch: 48, Traj Loss: 3.74, Score Loss: 0.0259    yopo_trainer.py:109
+           Batch FPS: 80.5                                                      
+[03:38:04] Eval: 48, Traj Loss: 3.71, Score Loss: 0.0254     yopo_trainer.py:139
+[03:38:08] Epoch: 49, Traj Loss: 3.72, Score Loss: 0.0276    yopo_trainer.py:109
+           Batch FPS: 79.3                                                      
+[03:38:13] Epoch: 49, Traj Loss: 3.7, Score Loss: 0.0268     yopo_trainer.py:109
+           Batch FPS: 77.1                                                      
+[03:38:17] Epoch: 49, Traj Loss: 3.72, Score Loss: 0.0276    yopo_trainer.py:109
+           Batch FPS: 76.8                                                      
+[03:38:22] Epoch: 49, Traj Loss: 3.7, Score Loss: 0.027      yopo_trainer.py:109
+           Batch FPS: 76.4                                                      
+[03:38:27] Epoch: 49, Traj Loss: 3.73, Score Loss: 0.0254    yopo_trainer.py:109
+           Batch FPS: 76.5                                                      
+[03:38:31] Epoch: 49, Traj Loss: 3.7, Score Loss: 0.0272     yopo_trainer.py:109
+           Batch FPS: 76.8                                                      
+[03:38:36] Epoch: 49, Traj Loss: 3.71, Score Loss: 0.0264    yopo_trainer.py:109
+           Batch FPS: 76.4                                                      
+[03:38:40] Epoch: 49, Traj Loss: 3.72, Score Loss: 0.0258    yopo_trainer.py:109
+           Batch FPS: 75.7                                                      
+[03:38:45] Epoch: 49, Traj Loss: 3.73, Score Loss: 0.0278    yopo_trainer.py:109
+           Batch FPS: 76.8                                                      
+[03:38:50] Epoch: 49, Traj Loss: 3.74, Score Loss: 0.0264    yopo_trainer.py:109
+           Batch FPS: 75.2                                                      
+[03:38:54] Epoch: 49, Traj Loss: 3.7, Score Loss: 0.0251     yopo_trainer.py:109
+           Batch FPS: 75.6                                                      
+[03:38:59] Epoch: 49, Traj Loss: 3.71, Score Loss: 0.0264    yopo_trainer.py:109
+           Batch FPS: 77.7                                                      
+[03:39:03] Epoch: 49, Traj Loss: 3.75, Score Loss: 0.0275    yopo_trainer.py:109
+           Batch FPS: 78.1                                                      
+[03:39:08] Epoch: 49, Traj Loss: 3.75, Score Loss: 0.0266    yopo_trainer.py:109
+           Batch FPS: 77.7                                                      
+[03:39:12] Epoch: 49, Traj Loss: 3.74, Score Loss: 0.0285    yopo_trainer.py:109
+           Batch FPS: 77.8                                                      
+[03:39:17] Epoch: 49, Traj Loss: 3.73, Score Loss: 0.0288    yopo_trainer.py:109
+           Batch FPS: 81.8                                                      
+[03:39:19] Eval: 49, Traj Loss: 3.71, Score Loss: 0.0262     yopo_trainer.py:139
+           Train YOPO Finish!                                 yopo_trainer.py:79
+
+Run YOPO Finish!
+           Saving model...                                   yopo_trainer.py:185

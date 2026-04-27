@@ -82,6 +82,6 @@ roll_range: 30          # 采样点的roll角度范围
 pitch_range: 30         # 采样点的pitch角度范围
 x_range: 40             # x方向采样范围 (请小于地图大小x_length并保留一定边缘间距)
 y_range: 40             # y方向采样范围 (请小于地图大小y_length并保留一定边缘间距)
-z_range: [0.5, 4]       # z方向采样范围 (请小于地图大小z_length并保留一定边缘间距)
+z_range: [0.3, 1.3]     # z方向采样范围 (请小于地图大小z_length并保留一定边缘间距)
 safe_dist: 0.5          # 安全距离，采样点与障碍的最小距离
 ply_res: 0.1            # 保存点云滤波的体素网格大小
