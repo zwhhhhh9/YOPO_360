@@ -118,7 +118,7 @@ class YopoNet:
         self.odom_init = True
 
         pos = np.array((self.odom.pose.pose.position.x, self.odom.pose.pose.position.y, self.odom.pose.pose.position.z))
-        if np.linalg.norm(pos - self.goal) < 5 and not self.arrive:
+        if np.linalg.norm(pos - self.goal) < 2.0 and not self.arrive:
             print("Arrive!")
             self.arrive = True
 
