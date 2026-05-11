@@ -15,17 +15,19 @@ wc: 2.0    # collision    (distance to obstacle)
 wh: 20.0   # height hold  (keep the local trajectory close to the fixed-height plane)
 
 # dataset: set image_size = primitive_num × downsampling_factor (×32 for ResNet-18) in each axis
+# AirSim360 风格全 ERP: image_height = vertical_num × 32 = 6 × 32 = 192, image_width = horizon_num × 32 = 12 × 32 = 384
 dataset_path: "../dataset"
-image_height: 96
-image_width: 160
+image_height: 192
+image_width: 384
+image_channels: 2     # 0: normalized depth, 1: validity mask (1=valid)
 
 # trajectory and primitive param (Note: traj_time = 2 * radio / vel_max) (can be visualized in rviz)
-horizon_num: 5
-vertical_num: 3
-horizon_camera_fov: 90.0
-vertical_camera_fov: 60.0
-horizon_anchor_fov: 30.0
-vertical_anchor_fov: 30.0
+horizon_num: 12               # 12 anchors evenly spaced over 360°
+vertical_num: 6               # AirSim360 全 ERP: 6 anchors over 180° vertical
+horizon_camera_fov: 360.0     # full panorama
+vertical_camera_fov: 180.0    # AirSim360 全 ERP 垂直覆盖
+horizon_anchor_fov: 30.0      # 360 / 12 = 30, exact closed loop
+vertical_anchor_fov: 30.0     # 180 / 6 = 30, exact closed loop
 radio_range: 5.0    # planning horizon: 2 * radio_range
 radio_num: 1        # only support 1 currently
 
@@ -34,10 +36,13 @@ d0: 1.2
 r: 0.6
 
 # distribution for unit state sampling (can be visualized by 'python ./policy/yopo_dataset.py')
-vx_mean_unit: 0.4
+# yaw-locked + 360° avoidance: drone may fly in any horizontal direction, so vx/vy distribution
+# is made isotropic (zero-mean, equal std). vx_lognorm path is disabled via vx_isotropic flag.
+vx_isotropic: true
+vx_mean_unit: 0.0
 vy_mean_unit: 0.0
 vz_mean_unit: 0.0
-vx_std_unit: 2.0
+vx_std_unit: 0.45
 vy_std_unit: 0.45
 vz_std_unit: 0.3
 ax_mean_unit: 0.0
@@ -47,7 +52,8 @@ ax_std_unit: 0.5
 ay_std_unit: 0.5
 az_std_unit: 0.3
 goal_pitch_std: 0.0   # keep the training goal on the fixed-height plane
-goal_yaw_std: 20.0
+goal_yaw_std: 180.0   # ERP / yaw-locked: sample goal direction uniformly over the full 360° azimuth
+goal_yaw_uniform: true   # if true, sample goal yaw from Uniform(-180°, 180°) instead of Normal(0, goal_yaw_std)
 height_loss_eval_points: 30
 
 # extend the map to avoid trajectory exceeding bounds (especially in z-axis) and treating the sky outside the map as obstacle

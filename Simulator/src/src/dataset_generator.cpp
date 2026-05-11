@@ -94,7 +94,14 @@ int main(int argc, char **argv)
     camera.image_height = config["camera"]["image_height"].as<int>();
     camera.max_depth_dist = config["camera"]["max_depth_dist"].as<float>();
     camera.normalize_depth = config["camera"]["normalize_depth"].as<bool>();
+    if (config["camera"]["panoramic"]) {
+        camera.panoramic = config["camera"]["panoramic"].as<bool>();
+    }
+    if (config["camera"]["vertical_fov_deg"]) {
+        camera.vertical_fov_deg = config["camera"]["vertical_fov_deg"].as<float>();
+    }
     float pitch = config["camera"]["pitch"].as<float>() * M_PI / 180.0;
+    if (camera.panoramic) pitch = 0.0f;  // ERP 全景: camera 系 = body 系
     Eigen::AngleAxisf angle_axis(pitch, Eigen::Vector3f::UnitY());
     Eigen::Quaternionf quat_bc(angle_axis);
 
@@ -212,11 +219,15 @@ int main(int argc, char **argv)
             cudaMat::SE3<float> T_wc(quat_wc.w(), quat_wc.x(), quat_wc.y(), quat_wc.z(),
                                      pos.x(), pos.y(), pos.z());
 
-            cv::Mat depth_image;
-            renderDepthImage(&grid_map, &camera, T_wc, depth_image);
+            cv::Mat depth_image, mask_image;
+            renderDepthImage(&grid_map, &camera, T_wc, depth_image, camera.panoramic ? &mask_image : nullptr);
 
             std::string filename = image_path + "/img_" + std::to_string(image_i) + ".png";
             saveDepthAs16BitPNG(depth_image, camera.max_depth_dist, filename);
+            if (camera.panoramic) {
+                std::string mask_filename = image_path + "/img_" + std::to_string(image_i) + "_m.png";
+                cv::imwrite(mask_filename, mask_image);
+            }
 
             pose_file << std::fixed << std::setprecision(6)
                       << pos.x() << "," << pos.y() << "," << pos.z() << ","

@@ -1,0 +1,25 @@
+[02:31:30] === stage 1: dataset generation (10x10000 ERP) ===
+[02:34:18] dataset done in 168s.
+2
+3
+4
+5
+6
+7
+8
+9
+pointcloud-3.ply
+pointcloud-4.ply
+pointcloud-5.ply
+pointcloud-6.ply
+pointcloud-7.ply
+pointcloud-8.ply
+pointcloud-9.ply
+pose-3.csv
+pose-4.csv
+pose-5.csv
+pose-6.csv
+pose-7.csv
+pose-8.csv
+pose-9.csv
+[02:34:18] === stage 2: training (50 epoch, save every 5, auto-resume) ===

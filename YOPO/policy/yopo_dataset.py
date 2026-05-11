@@ -16,11 +16,14 @@ class YOPODataset(Dataset):
         # image params
         self.height = int(cfg["image_height"])
         self.width = int(cfg["image_width"])
-        # ramdom state: x-direction: log-normal distribution, yz-direction: normal distribution
+        self.in_channels = int(cfg["image_channels"])
+        # ramdom state: yaw-locked / 360°-avoidance: vx is isotropic (no log-normal forward bias)
         self.vel_max = cfg["vel_max_train"]
         self.acc_max = cfg["acc_max_train"]
-        self.vx_lognorm_mean = np.log(1 - cfg["vx_mean_unit"])
-        self.vx_logmorm_sigma = np.log(cfg["vx_std_unit"])
+        self.vx_isotropic = bool(cfg["vx_isotropic"]) if "vx_isotropic" in cfg._data else False
+        if not self.vx_isotropic:
+            self.vx_lognorm_mean = np.log(1 - cfg["vx_mean_unit"])
+            self.vx_logmorm_sigma = np.log(cfg["vx_std_unit"])
         self.v_mean = np.array([cfg["vx_mean_unit"], cfg["vy_mean_unit"], cfg["vz_mean_unit"]])
         self.v_std = np.array([cfg["vx_std_unit"], cfg["vy_std_unit"], cfg["vz_std_unit"]])
         self.a_mean = np.array([cfg["ax_mean_unit"], cfg["ay_mean_unit"], cfg["az_mean_unit"]])
@@ -29,6 +32,7 @@ class YOPODataset(Dataset):
         self.fixed_height = cfg["fixed_height"]
         self.goal_pitch_std = cfg["goal_pitch_std"]
         self.goal_yaw_std = cfg["goal_yaw_std"]
+        self.goal_yaw_uniform = bool(cfg["goal_yaw_uniform"]) if "goal_yaw_uniform" in cfg._data else False
         if mode == 'train': self.print_data()
 
         # dataset
@@ -47,9 +51,10 @@ class YOPODataset(Dataset):
         for data_idx in range(len(datafolders)):
             datafolder = datafolders[data_idx]
 
+            # collect depth PNGs only — exclude validity masks (suffix "_m.png")
             image_file_names = [datafolder + "/" + filename
                                 for filename in os.listdir(datafolder)
-                                if os.path.splitext(filename)[1] == '.png']
+                                if os.path.splitext(filename)[1] == '.png' and not filename.endswith('_m.png')]
             image_file_names.sort(key=lambda x: int(os.path.basename(x).split('.')[0].split("_")[1]))  # sort by filename to align with the label
 
             states = np.loadtxt(data_dir + f"/pose-{data_idx}.csv", delimiter=',', skiprows=1).astype(np.float32)
@@ -82,10 +87,25 @@ class YOPODataset(Dataset):
         return len(self.img_list)
 
     def __getitem__(self, item):
-        # 1. read the image
-        # NOTE: The depth images are normalized from 0–20m to a 0–1 and converted to int16 during data collection.
-        image = cv2.imread(self.img_list[item], -1).astype(np.float32)
-        image = np.expand_dims(cv2.resize(image, (self.width, self.height), interpolation=cv2.INTER_NEAREST) / 65535.0, axis=0)
+        # 1. read the depth image and (optional) validity mask.
+        # NOTE: depth PNG is normalized 0–max_depth → 0–65535 (uint16). mask PNG is 0/255 (uint8).
+        # Depth file:  <stem>.png    (e.g. img_42.png)
+        # Mask file:   <stem>_m.png  (sibling, same basename + "_m"). If absent, mask = 1 everywhere.
+        depth_path = self.img_list[item]
+        depth = cv2.imread(depth_path, -1).astype(np.float32)
+        depth = cv2.resize(depth, (self.width, self.height), interpolation=cv2.INTER_NEAREST) / 65535.0
+
+        if self.in_channels >= 2:
+            mask_path = depth_path[:-4] + "_m.png"
+            mask_raw = cv2.imread(mask_path, -1)
+            if mask_raw is None:
+                mask = np.ones_like(depth, dtype=np.float32)
+            else:
+                mask = cv2.resize(mask_raw, (self.width, self.height), interpolation=cv2.INTER_NEAREST).astype(np.float32)
+                mask = (mask > 127).astype(np.float32)
+            image = np.stack([depth, mask], axis=0)  # [2, H, W]
+        else:
+            image = np.expand_dims(depth, axis=0)  # [1, H, W]
 
         # W: world frame; B/b: body frame
         # w: level with the ground but with the same orientation (yaw) as the body frame
@@ -108,15 +128,23 @@ class YOPODataset(Dataset):
         return image, self.positions[item], rot_wb, random_obs, self.map_idx[item]
 
     def _get_random_state(self):
-        while True:
-            vel = self.vel_max * (self.v_mean + self.v_std * np.random.randn(3))
-            right_skewed_vx = -1
-            while right_skewed_vx < 0:
-                right_skewed_vx = self.vel_max * np.random.lognormal(mean=self.vx_lognorm_mean, sigma=self.vx_logmorm_sigma, size=None)
-                right_skewed_vx = -right_skewed_vx + 1.2 * self.vel_max  # * 1.2 to ensure v_max can be sampled
-            vel[0] = right_skewed_vx
-            if np.linalg.norm(vel) < 1.2 * self.vel_max:  # avoid outliers
-                break
+        if self.vx_isotropic:
+            # Isotropic horizontal velocity: vx, vy ~ N(0, std), vz ~ N(0, std_z).
+            # Combined norm clamped to 1.2*vel_max to avoid outliers.
+            while True:
+                vel = self.vel_max * (self.v_mean + self.v_std * np.random.randn(3))
+                if np.linalg.norm(vel) < 1.2 * self.vel_max:
+                    break
+        else:
+            while True:
+                vel = self.vel_max * (self.v_mean + self.v_std * np.random.randn(3))
+                right_skewed_vx = -1
+                while right_skewed_vx < 0:
+                    right_skewed_vx = self.vel_max * np.random.lognormal(mean=self.vx_lognorm_mean, sigma=self.vx_logmorm_sigma, size=None)
+                    right_skewed_vx = -right_skewed_vx + 1.2 * self.vel_max  # * 1.2 to ensure v_max can be sampled
+                vel[0] = right_skewed_vx
+                if np.linalg.norm(vel) < 1.2 * self.vel_max:
+                    break
 
         while True:
             acc = self.acc_max * (self.a_mean + self.a_std * np.random.randn(3))
@@ -126,7 +154,10 @@ class YOPODataset(Dataset):
 
     def _get_random_goal(self, current_height):
         goal_pitch_angle = np.random.normal(0.0, self.goal_pitch_std)
-        goal_yaw_angle = np.random.normal(0.0, self.goal_yaw_std)
+        if self.goal_yaw_uniform:
+            goal_yaw_angle = np.random.uniform(-180.0, 180.0)
+        else:
+            goal_yaw_angle = np.random.normal(0.0, self.goal_yaw_std)
         goal_pitch_angle, goal_yaw_angle = np.radians(goal_pitch_angle), np.radians(goal_yaw_angle)
         goal_w_dir = np.array([np.cos(goal_yaw_angle) * np.cos(goal_pitch_angle),
                                np.sin(goal_yaw_angle) * np.cos(goal_pitch_angle), np.sin(goal_pitch_angle)])
@@ -140,15 +171,14 @@ class YOPODataset(Dataset):
         return horizontal_goal
 
     def print_data(self):
-        import scipy.stats as stats
-        # 计算Vx 5% ~ 95% 区间
-        p5 = self.vel_max * np.exp(stats.norm.ppf(0.05, loc=self.vx_lognorm_mean, scale=self.vx_logmorm_sigma))
-        p95 = self.vel_max * np.exp(stats.norm.ppf(0.95, loc=self.vx_lognorm_mean, scale=self.vx_logmorm_sigma))
-
         v_lower = self.vel_max * (self.v_mean - 2 * self.v_std)
         v_upper = self.vel_max * (self.v_mean + 2 * self.v_std)
-        v_lower[0] = max(-p95 + 1.2 * self.vel_max, 0)
-        v_upper[0] = -p5 + 1.2 * self.vel_max
+        if not self.vx_isotropic:
+            import scipy.stats as stats
+            p5 = self.vel_max * np.exp(stats.norm.ppf(0.05, loc=self.vx_lognorm_mean, scale=self.vx_logmorm_sigma))
+            p95 = self.vel_max * np.exp(stats.norm.ppf(0.95, loc=self.vx_lognorm_mean, scale=self.vx_logmorm_sigma))
+            v_lower[0] = max(-p95 + 1.2 * self.vel_max, 0)
+            v_upper[0] = -p5 + 1.2 * self.vel_max
 
         a_lower = self.acc_max * (self.a_mean - 2 * self.a_std)
         a_upper = self.acc_max * (self.a_mean + 2 * self.a_std)

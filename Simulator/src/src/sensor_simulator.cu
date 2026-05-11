@@ -102,90 +102,102 @@ namespace raycast
         return 0;        
     }
 
-    __global__ void cameraRaycastKernel(float* depth_values, GridMap grid_map, CameraParams camera_param, cudaMat::SE3<float> T_wc)
+    __global__ void cameraRaycastKernel(float* depth_values, unsigned char* mask_values, GridMap grid_map, CameraParams camera_param, cudaMat::SE3<float> T_wc)
     {
         int u = threadIdx.x;
         int v = blockIdx.x;
 
-        // printf("u: %d, v: %d \n", u, v);
+        if (!(u < camera_param.image_width && v < camera_param.image_height))
+            return;
 
-        if (u < camera_param.image_width && v < camera_param.image_height)
-        {
-            // 计算射线方向
-            float y = -(u - camera_param.cx) / camera_param.fx;
-            float z = -(v - camera_param.cy) / camera_param.fy;
+        const int W = camera_param.image_width;
+        const int H = camera_param.image_height;
+
+        // ---- compute ray direction in camera/body frame ----
+        float dirx, diry, dirz;
+        if (camera_param.panoramic) {
+            // ERP: yaw_u = pi - (u+0.5)/W * 2pi;  pitch_v = pi/2 - (v+0.5)/H * vfov
+            float yaw   = (float)M_PI - ((float)u + 0.5f) / (float)W * 2.0f * (float)M_PI;
+            float vfov  = camera_param.vertical_fov_deg * (float)M_PI / 180.0f;
+            float pitch = 0.5f * vfov - ((float)v + 0.5f) / (float)H * vfov;
+            float cp = cosf(pitch);
+            dirx = cp * cosf(yaw);
+            diry = cp * sinf(yaw);
+            dirz = sinf(pitch);
+        } else {
+            // Pinhole: y = -(u-cx)/fx, z = -(v-cy)/fy, x = 1
+            float y = -((float)u - camera_param.cx) / camera_param.fx;
+            float z = -((float)v - camera_param.cy) / camera_param.fy;
             float x = 1.0f;
-
-            // 归一化射线方向
             float length = sqrtf(x * x + y * y + z * z);
-            x /= length;
-            y /= length;
-            z /= length;
-
-            // 计算每个轴的增量比例 (x方向固定步长避免近距离处畸变; 0.5是瞎设的防止过于稀疏导致错误)
-            float dx = 0.5 * grid_map.raycast_step_;
-            float dy = (y / x) * dx;
-            float dz = (z / x) * dx;
-
-            // 递增射线方向上的每个轴
-            int scale = 0;
-            float depth = 0.0f;
-
-            while (1)
-            {
-                scale += 1;
-
-                float point_x = scale * dx;
-                float point_y = scale * dy;
-                float point_z = scale * dz;
-
-                float3 point_c = make_float3(point_x, point_y, point_z);
-                float3 point_w = T_wc * point_c;
-
-                Vector3f point(point_w.x, point_w.y, point_w.z);
-
-                int occupied = grid_map.mapQuery(point);
-
-                if (occupied == 1)
-                {
-                    // depth = point_x;  // 直接这样赋值会有一点误差
-                    // 栅格化避免平面变曲面 (有些冗余，但在机体系栅格化会有类似摩尔纹的东西)
-                    Vector3i occ_vox_w = grid_map.Pos2Vox(point);
-                    Vector3f occ_point_w = grid_map.Vox2Pos(occ_vox_w);
-                    float3 occ_point_w_ = make_float3(occ_point_w.x, occ_point_w.y, occ_point_w.z);
-                    float3 occ_point_c_ = T_wc.inv() * occ_point_w_;
-                    depth = occ_point_c_.x;
-                    break;
-                }
-
-                if (point_x >= camera_param.max_depth_dist){
-                    depth = camera_param.max_depth_dist;
-                    break;
-                }
-            }
-
-            // 将深度值存储到输出数组中
-            if (camera_param.normalize_depth)
-                depth = depth / camera_param.max_depth_dist;
-            depth_values[v * camera_param.image_width + u] = depth;
+            dirx = x / length;
+            diry = y / length;
+            dirz = z / length;
         }
+
+        // ---- raycast with fixed step (radial) ----
+        const float step = 0.5f * grid_map.raycast_step_;
+        float depth = camera_param.max_depth_dist;
+        int scale = 0;
+        while (true)
+        {
+            scale += 1;
+            float r = scale * step;
+            if (r >= camera_param.max_depth_dist) {
+                depth = camera_param.max_depth_dist;
+                break;
+            }
+            float3 point_c = make_float3(dirx * r, diry * r, dirz * r);
+            float3 point_w = T_wc * point_c;
+            Vector3f point(point_w.x, point_w.y, point_w.z);
+
+            int occupied = grid_map.mapQuery(point);
+            if (occupied == 1)
+            {
+                // 栅格化避免平面变曲面
+                Vector3i occ_vox_w = grid_map.Pos2Vox(point);
+                Vector3f occ_point_w = grid_map.Vox2Pos(occ_vox_w);
+                float3 occ_point_w_ = make_float3(occ_point_w.x, occ_point_w.y, occ_point_w.z);
+                float3 occ_point_c_ = T_wc.inv() * occ_point_w_;
+                if (camera_param.panoramic) {
+                    depth = sqrtf(occ_point_c_.x * occ_point_c_.x + occ_point_c_.y * occ_point_c_.y + occ_point_c_.z * occ_point_c_.z);
+                } else {
+                    depth = occ_point_c_.x;  // pinhole z-depth
+                }
+                break;
+            }
+        }
+
+        if (camera_param.normalize_depth)
+            depth = depth / camera_param.max_depth_dist;
+        depth_values[v * W + u] = depth;
+        if (mask_values != nullptr)
+            mask_values[v * W + u] = 255;  // simulator has no blind region within configured FOV
     }
 
-    void renderDepthImage(GridMap* grid_map, CameraParams* camera_param, cudaMat::SE3<float>& T_wc, cv::Mat& depth_image)
-    {   
+    void renderDepthImage(GridMap* grid_map, CameraParams* camera_param, cudaMat::SE3<float>& T_wc, cv::Mat& depth_image, cv::Mat* mask_image)
+    {
         float* depth_values;
+        unsigned char* mask_values = nullptr;
         size_t num_elements = camera_param->image_width * camera_param->image_height;
         cudaMallocManaged(&depth_values, num_elements * sizeof(float));
+        if (mask_image != nullptr)
+            cudaMallocManaged(&mask_values, num_elements * sizeof(unsigned char));
 
         // 在GPU上启动核函数
-        cameraRaycastKernel<<<camera_param->image_height, camera_param->image_width>>>(depth_values, *grid_map, *camera_param, T_wc);
-        
+        cameraRaycastKernel<<<camera_param->image_height, camera_param->image_width>>>(depth_values, mask_values, *grid_map, *camera_param, T_wc);
+
         cudaDeviceSynchronize();
 
         depth_image.create(camera_param->image_height, camera_param->image_width, CV_32FC1);
-
         cudaMemcpy(depth_image.data, depth_values, num_elements * sizeof(float), cudaMemcpyDeviceToHost);
-        
+
+        if (mask_image != nullptr) {
+            mask_image->create(camera_param->image_height, camera_param->image_width, CV_8UC1);
+            cudaMemcpy(mask_image->data, mask_values, num_elements * sizeof(unsigned char), cudaMemcpyDeviceToHost);
+            cudaFree(mask_values);
+        }
+
         cudaFree(depth_values);
         return;
     }

@@ -1,0 +1,29 @@
+kx: (5.700000, 5.700000, 6.200000), kv: (3.400000, 3.400000, 4.000000) 
+Error in XmlRpcClient::writeRequest: write error (Connection refused).
+[33m[WARN] [1778508123.066611512]: Simulator loop overrun: loop_time = 1.02 ms > expected 1.00 ms![0m
+[0m[INFO] [1778508124.297125066]: Odom Recived! Ready to TakeOff...[0m
+takeoff process start
+[0m[INFO] [1778508124.299014612]: UAV will be armed![0m
+[0m[INFO] [1778508124.299056094]: Takeoff called successfully[0m
+takeoff altitude: 0.8 m
+takeoff velocity: 0.8 m/s
+[33m[WARN] [1778508140.560038285]: Simulator loop overrun: loop_time = 14.46 ms > expected 1.00 ms![0m
+[33m[WARN] [1778508163.627546658]: Simulator loop overrun: loop_time = 1.76 ms > expected 1.00 ms![0m
+[33m[WARN] [1778508168.677602174]: Simulator loop overrun: loop_time = 2.01 ms > expected 1.00 ms![0m
+[33m[WARN] [1778508176.037615699]: Simulator loop overrun: loop_time = 2.11 ms > expected 1.00 ms![0m
+[33m[WARN] [1778508178.527549418]: Simulator loop overrun: loop_time = 1.95 ms > expected 1.00 ms![0m
+[33m[WARN] [1778508189.777600668]: Simulator loop overrun: loop_time = 1.61 ms > expected 1.00 ms![0m
+[33m[WARN] [1778508195.578593259]: Simulator loop overrun: loop_time = 2.92 ms > expected 1.00 ms![0m
+[33m[WARN] [1778508217.977610353]: Simulator loop overrun: loop_time = 1.62 ms > expected 1.00 ms![0m
+[33m[WARN] [1778508221.427594113]: Simulator loop overrun: loop_time = 1.99 ms > expected 1.00 ms![0m
+[33m[WARN] [1778508237.587541404]: Simulator loop overrun: loop_time = 1.86 ms > expected 1.00 ms![0m
+[33m[WARN] [1778508241.677584812]: Simulator loop overrun: loop_time = 1.98 ms > expected 1.00 ms![0m
+[33m[WARN] [1778508251.277604496]: Simulator loop overrun: loop_time = 2.01 ms > expected 1.00 ms![0m
+[33m[WARN] [1778508255.186642274]: Simulator loop overrun: loop_time = 1.95 ms > expected 1.00 ms![0m
+[33m[WARN] [1778508257.146932234]: Simulator loop overrun: loop_time = 1.14 ms > expected 1.00 ms![0m
+[33m[WARN] [1778508260.996978952]: Simulator loop overrun: loop_time = 1.36 ms > expected 1.00 ms![0m
+[33m[WARN] [1778508265.825554125]: Simulator loop overrun: loop_time = 1.94 ms > expected 1.00 ms![0m
+[33m[WARN] [1778508269.636945309]: Simulator loop overrun: loop_time = 1.24 ms > expected 1.00 ms![0m
+[33m[WARN] [1778508269.737544791]: Simulator loop overrun: loop_time = 1.86 ms > expected 1.00 ms![0m
+[33m[WARN] [1778508300.587550581]: Simulator loop overrun: loop_time = 1.91 ms > expected 1.00 ms![0m
+[33m[WARN] [1778508314.496863505]: Simulator loop overrun: loop_time = 1.26 ms > expected 1.00 ms![0m

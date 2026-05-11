@@ -40,6 +40,14 @@ namespace raycast
         int image_height = 90;
         float max_depth_dist{20};
         bool normalize_depth{false};
+        // ---- ERP panorama mode (Omni-D) ----
+        // If panoramic=true, fx/fy/cx/cy are ignored. Ray direction in camera frame is:
+        //   yaw   = M_PI - (u + 0.5) / W * 2*M_PI
+        //   pitch = M_PI/2 - (v + 0.5) / H * (vertical_fov_deg * M_PI/180)
+        //   d_c   = (cos(pitch)*cos(yaw),  cos(pitch)*sin(yaw),  sin(pitch))   // body NWU: x fwd, y left, z up
+        // Depth is the radial distance along d_c (not the pinhole depth-along-x).
+        bool panoramic{false};
+        float vertical_fov_deg{60.0f};
     };
 
     struct LidarParams
@@ -75,10 +83,10 @@ namespace raycast
             int occupy_threshold_;                                        // occupancy threshold
     };
 
-    __global__ void cameraRaycastKernel(float *depth_values, GridMap grid_map, CameraParams camera_param, cudaMat::SE3<float> T_wc);
+    __global__ void cameraRaycastKernel(float *depth_values, unsigned char *mask_values, GridMap grid_map, CameraParams camera_param, cudaMat::SE3<float> T_wc);
     __global__ void lidarRaycastKernel(Vector3f* point_values, GridMap grid_map, LidarParams lidar_param, cudaMat::SE3<float> T_wc);
 
-    void renderDepthImage(GridMap *grid_map, CameraParams *camera_param, cudaMat::SE3<float>& T_wc, cv::Mat &depth_image);
+    void renderDepthImage(GridMap *grid_map, CameraParams *camera_param, cudaMat::SE3<float>& T_wc, cv::Mat &depth_image, cv::Mat *mask_image = nullptr);
     void renderLidarPointcloud(GridMap *grid_map, LidarParams *lidar_param, cudaMat::SE3<float>& T_wc, pcl::PointCloud<pcl::PointXYZ>& lidar_points);
 }
 #endif // CUDA_UTILS_CUH

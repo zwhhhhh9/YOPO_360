@@ -1,5 +1,6 @@
 import rospy
 import std_msgs.msg
+import message_filters
 from nav_msgs.msg import Odometry
 from geometry_msgs.msg import PoseStamped
 from threading import Lock
@@ -34,6 +35,7 @@ class YopoNet:
         cfg["train"] = False
         self.height = cfg['image_height']
         self.width = cfg['image_width']
+        self.in_channels = int(cfg['image_channels'])
         self.fixed_height = cfg['fixed_height']
         self.min_dis, self.max_dis = 0.04, 20.0
         self.goal = np.array(self.config['goal'])
@@ -41,7 +43,9 @@ class YopoNet:
         self.use_trt = self.config['use_tensorrt']
         self.verbose = self.config['verbose']
         self.visualize = self.config['visualize']
+        # ERP / yaw-locked: camera frame coincides with body frame (no fixed pitch offset).
         self.Rotation_bc = R.from_euler('ZYX', [0, self.config['pitch_angle_deg'], 0], degrees=True).as_matrix()
+        self.lock_yaw = bool(self.config.get('lock_yaw', True))
         self.device = "cuda" if torch.cuda.is_available() else "cpu"
 
         # variables
@@ -92,8 +96,15 @@ class YopoNet:
         self.ctrl_pub = rospy.Publisher(self.config["ctrl_topic"], PositionCommand, queue_size=1)
         # ros subscriber
         self.odom_sub = rospy.Subscriber(self.config['odom_topic'], Odometry, self.callback_odometry, queue_size=1, tcp_nodelay=True)
-        self.depth_sub = rospy.Subscriber(self.config['depth_topic'], Image, self.callback_depth, queue_size=1, tcp_nodelay=True)
         self.goal_sub = rospy.Subscriber("/move_base_simple/goal", PoseStamped, self.callback_set_goal, queue_size=1)
+        if self.in_channels >= 2 and self.config.get('mask_topic'):
+            # synchronize depth + mask
+            depth_sub = message_filters.Subscriber(self.config['depth_topic'], Image, queue_size=1, tcp_nodelay=True)
+            mask_sub = message_filters.Subscriber(self.config['mask_topic'], Image, queue_size=1, tcp_nodelay=True)
+            self.sync = message_filters.ApproximateTimeSynchronizer([depth_sub, mask_sub], queue_size=2, slop=0.05)
+            self.sync.registerCallback(self.callback_depth_mask)
+        else:
+            self.depth_sub = rospy.Subscriber(self.config['depth_topic'], Image, self.callback_depth, queue_size=1, tcp_nodelay=True)
         # ros timer
         rospy.sleep(1.0)  # wait connection...
         self.timer_ctrl = rospy.Timer(rospy.Duration(self.ctrl_dt), self.control_pub)
@@ -143,31 +154,67 @@ class YopoNet:
         obs_norm = self.state_transform.normalize_obs(torch.from_numpy(obs[None, :]))
         return obs_norm
 
-    @torch.inference_mode()
-    def callback_depth(self, data):
-        if not self.odom_init: return
-
-        # 1. Depth Image Process (Be careful with the depth units in your application)
-        time0 = time.time()
+    def _decode_depth_msg(self, data):
         if data.encoding == "32FC1":    # Simulator, meter
             depth = np.frombuffer(data.data, dtype=np.float32).reshape(data.height, data.width)
-        elif data.encoding == "16UC1":  # RealSense, millimeter
+        elif data.encoding == "16UC1":  # RealSense / Omni-D, millimeter
             depth = np.frombuffer(data.data, dtype=np.uint16).reshape(data.height, data.width).astype(np.float32) / 1000.0
         else:
             raise ValueError(f"Unsupported depth encoding: {data.encoding}. Expected '32FC1' or '16UC1'.")
+        return depth
 
-        if depth.shape[0] != self.height or depth.shape[1] != self.width:
-            depth = cv2.resize(depth, (self.width, self.height), interpolation=cv2.INTER_NEAREST)
-        depth = np.minimum(depth, self.max_dis) / self.max_dis
+    def _preprocess_depth(self, depth_raw, mask_raw=None):
+        """Normalize depth to [0,1], compute validity mask, return (1, C, H, W) tensor data."""
+        if depth_raw.shape[0] != self.height or depth_raw.shape[1] != self.width:
+            depth_raw = cv2.resize(depth_raw, (self.width, self.height), interpolation=cv2.INTER_NEAREST)
+            if mask_raw is not None:
+                mask_raw = cv2.resize(mask_raw, (self.width, self.height), interpolation=cv2.INTER_NEAREST)
 
-        # interpolated the nan value (experiment shows that treating nan directly as 0 produces similar results)
+        depth = np.minimum(depth_raw, self.max_dis) / self.max_dis
         nan_mask = np.isnan(depth) | (depth < self.min_dis / self.max_dis)
-        interpolated_image = cv2.inpaint(np.uint8(depth * 255), np.uint8(nan_mask), 1, cv2.INPAINT_NS)
-        interpolated_image = interpolated_image.astype(np.float32) / 255.0
-        depth = interpolated_image.reshape([1, 1, self.height, self.width])
-        # cv2.imshow("1", depth[0][0])
-        # cv2.waitKey(1)
 
+        if mask_raw is not None:
+            valid = (mask_raw > 127).astype(np.uint8)
+        else:
+            valid = (~nan_mask).astype(np.uint8)
+
+        # Replace invalid pixels with the panorama-mean of valid pixels (cheap, sim2real-safe).
+        invalid = nan_mask | (valid == 0)
+        if invalid.any():
+            if (~invalid).any():
+                fill = float(depth[~invalid].mean())
+            else:
+                fill = 1.0
+            depth = np.where(invalid, fill, depth)
+        depth = depth.astype(np.float32)
+
+        if self.in_channels >= 2:
+            stacked = np.stack([depth, valid.astype(np.float32)], axis=0)  # (2, H, W)
+        else:
+            stacked = depth[np.newaxis, ...]  # (1, H, W)
+        return stacked.reshape(1, self.in_channels, self.height, self.width)
+
+    @torch.inference_mode()
+    def callback_depth(self, data):
+        if not self.odom_init: return
+        time0 = time.time()
+        depth_raw = self._decode_depth_msg(data)
+        depth = self._preprocess_depth(depth_raw, mask_raw=None)
+        self._run_inference(depth, time0)
+
+    @torch.inference_mode()
+    def callback_depth_mask(self, depth_msg, mask_msg):
+        if not self.odom_init: return
+        time0 = time.time()
+        depth_raw = self._decode_depth_msg(depth_msg)
+        if mask_msg.encoding in ("mono8", "8UC1"):
+            mask_raw = np.frombuffer(mask_msg.data, dtype=np.uint8).reshape(mask_msg.height, mask_msg.width)
+        else:
+            raise ValueError(f"Unsupported mask encoding: {mask_msg.encoding}. Expected 'mono8' or '8UC1'.")
+        depth = self._preprocess_depth(depth_raw, mask_raw=mask_raw)
+        self._run_inference(depth, time0)
+
+    def _run_inference(self, depth, time0):
         # 2. YOPO Network Inference
         # input prepare
         time1 = time.time()
@@ -233,11 +280,16 @@ class YopoNet:
             self.desire_pos = np.array([control_msg.position.x, control_msg.position.y, control_msg.position.z])
             self.desire_vel = np.array([control_msg.velocity.x, control_msg.velocity.y, control_msg.velocity.z])
             self.desire_acc = np.array([control_msg.acceleration.x, control_msg.acceleration.y, control_msg.acceleration.z])
-            goal_dir = self.goal - self.desire_pos
-            yaw, yaw_dot = calculate_yaw(self.desire_vel, goal_dir, self.last_yaw, self.ctrl_dt)
-            self.last_yaw = yaw
-            control_msg.yaw = yaw
-            control_msg.yaw_dot = yaw_dot
+            if self.lock_yaw:
+                # ERP / 360°: yaw is decoupled from avoidance; hold the initial yaw.
+                control_msg.yaw = self.last_yaw
+                control_msg.yaw_dot = 0.0
+            else:
+                goal_dir = self.goal - self.desire_pos
+                yaw, yaw_dot = calculate_yaw(self.desire_vel, goal_dir, self.last_yaw, self.ctrl_dt)
+                self.last_yaw = yaw
+                control_msg.yaw = yaw
+                control_msg.yaw_dot = yaw_dot
             self.desire_init = True
             self.last_control_msg = control_msg
             self.ctrl_pub.publish(control_msg)
@@ -357,7 +409,7 @@ class YopoNet:
                   f"visualize-trajectory: \033[32m{1000 * self.time_visualize / self.count:.2f} ms\033[0m")
 
     def warm_up(self):
-        depth = torch.zeros((1, 1, self.height, self.width), dtype=torch.float32, device=self.device)
+        depth = torch.zeros((1, self.in_channels, self.height, self.width), dtype=torch.float32, device=self.device)
         obs = torch.zeros((1, 9), dtype=torch.float32, device=self.device)
         obs = self.state_transform.prepare_input(obs)
         endstate_pred, score_pred = self.policy(depth, obs)
@@ -380,11 +432,13 @@ if __name__ == "__main__":
 
     settings = {'use_tensorrt': args.use_tensorrt,
                 'goal': [50, 0, cfg["fixed_height"]],      # 目标点位置
-                'pitch_angle_deg': -0,   # 相机俯仰角(仰为负)
+                'pitch_angle_deg': -0,   # 相机俯仰角(仰为负)；ERP 全景应保持 0
                 'odom_topic': '/sim/odom',                   # 里程计话题
-                'depth_topic': '/depth_image',               # 深度图话题
+                'depth_topic': '/depth_image',               # ERP 深度图话题
+                'mask_topic': '/depth_mask',                 # ERP 有效区 mask (mono8, 0/255)；如不可用则置空字符串走单通道
                 'ctrl_topic': '/so3_control/pos_cmd',        # 控制器话题
                 'plan_from_reference': False,   # 从参考状态规划？位置控制器: True, 神经网络直接控制: False
+                'lock_yaw': True,               # ERP 全景下 yaw 与避障解耦, 默认锁定为初始 yaw
                 'verbose': False,               # 打印耗时？
                 'visualize': True               # 可视化所有轨迹？(实飞改为False节省计算)
                 }

@@ -34,7 +34,15 @@ public:
         camera->image_height = config["camera"]["image_height"].as<int>();
         camera->max_depth_dist = config["camera"]["max_depth_dist"].as<float>();
         camera->normalize_depth = config["camera"]["normalize_depth"].as<bool>();
+        if (config["camera"]["panoramic"]) {
+            camera->panoramic = config["camera"]["panoramic"].as<bool>();
+        }
+        if (config["camera"]["vertical_fov_deg"]) {
+            camera->vertical_fov_deg = config["camera"]["vertical_fov_deg"].as<float>();
+        }
         float pitch = config["camera"]["pitch"].as<float>() * M_PI / 180.0;
+        // ERP / yaw-locked: camera frame coincides with body frame; ignore pitch offset.
+        if (camera->panoramic) pitch = 0.0f;
         quat_bc = Eigen::AngleAxisf(pitch, Eigen::Vector3f::UnitY());
 
         // 读取lidar参数
@@ -56,7 +64,9 @@ public:
         std::string ply_file = config["ply_file"].as<std::string>();
         std::string odom_topic = config["odom_topic"].as<std::string>();
         std::string depth_topic = config["depth_topic"].as<std::string>();
+        std::string mask_topic = config["mask_topic"] ? config["mask_topic"].as<std::string>() : std::string("/depth_mask");
         std::string lidar_topic = config["lidar_topic"].as<std::string>();
+        publish_mask_ = (bool)camera->panoramic;
 
         // 读取地图参数
         bool use_random_map = config["random_map"].as<bool>();
@@ -107,6 +117,8 @@ public:
 
         // ROS
         image_pub_ = nh_.advertise<sensor_msgs::Image>(depth_topic, 1);
+        if (publish_mask_)
+            mask_pub_ = nh_.advertise<sensor_msgs::Image>(mask_topic, 1);
         point_cloud_pub_ = nh_.advertise<sensor_msgs::PointCloud2>(lidar_topic, 1);
         odom_sub_ = nh_.subscribe(odom_topic, 1, &SensorSimulator::odomCallback, this, ros::TransportHints().tcpNoDelay());
         timer_map_   = nh_.createTimer(ros::Duration(1), &SensorSimulator::timerMapCallback, this);
@@ -136,8 +148,9 @@ private:
     sensor_msgs::PointCloud2 output;
     
     ros::NodeHandle nh_;
-    ros::Publisher image_pub_, point_cloud_pub_;
+    ros::Publisher image_pub_, mask_pub_, point_cloud_pub_;
     ros::Publisher pcl_pub;
+    bool publish_mask_{false};
     ros::Subscriber odom_sub_;
     ros::Timer timer_depth_, timer_lidar_, timer_map_;
 
@@ -157,14 +170,13 @@ void SensorSimulator::renderDepthCallback(const ros::Time stamp) {
     auto start = std::chrono::high_resolution_clock::now();
 
     cudaMat::SE3<float> T_wc(quat_wc.w(), quat_wc.x(), quat_wc.y(), quat_wc.z(), pos.x(), pos.y(), pos.z());
-    cv::Mat depth_image;
-    renderDepthImage(grid_map, camera, T_wc, depth_image);
-    
+    cv::Mat depth_image, mask_image;
+    renderDepthImage(grid_map, camera, T_wc, depth_image, publish_mask_ ? &mask_image : nullptr);
+
     auto end = std::chrono::high_resolution_clock::now();
     std::chrono::duration<double> elapsed = end - start;
     depth_time += elapsed.count();
     depth_count++;
-    // std::cout << "生成图像耗时: " << elapsed.count() << " 秒" << std::endl;
 
     sensor_msgs::Image ros_image;
     cv_bridge::CvImage cv_image;
@@ -173,6 +185,16 @@ void SensorSimulator::renderDepthCallback(const ros::Time stamp) {
     cv_image.image = depth_image;
     cv_image.toImageMsg(ros_image);
     image_pub_.publish(ros_image);
+
+    if (publish_mask_) {
+        sensor_msgs::Image ros_mask;
+        cv_bridge::CvImage cv_mask;
+        cv_mask.header.stamp = stamp;
+        cv_mask.encoding = sensor_msgs::image_encodings::MONO8;
+        cv_mask.image = mask_image;
+        cv_mask.toImageMsg(ros_mask);
+        mask_pub_.publish(ros_mask);
+    }
 }
 
 void SensorSimulator::timerMapCallback(const ros::TimerEvent&) {

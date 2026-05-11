@@ -1,6 +1,7 @@
 # 1. ROS节点参数 =============================================================
 odom_topic: "/sim/odom"
 depth_topic: "/depth_image"
+mask_topic: "/depth_mask"
 lidar_topic: "/lidar_points"
 
 render_depth: true
@@ -24,7 +25,7 @@ seed: 3
 x_length: 60           # 真正随机范围(XY更大范围处为其镜像)
 y_length: 60
 z_length: 15
-maze_type: 5           # 1: 溶洞 2: 柱子 3:迷宫 5:森林 6:房间 7:墙面  (当前策略支持1,2,5,7)
+maze_type: 2           # 1: 溶洞 2: 柱子 3:迷宫 5:森林 6:房间 7:墙面  (当前策略支持1,2,5,7)
 # 溶洞
 complexity: 0.02       # 复杂度 0.0-0.5
 fill: 0.1              # 填充率 0.0-0.4
@@ -56,15 +57,19 @@ wall_ceiling: 1        # 是否添加天花板
 
 # 3. 传感器参数 ==============================================================
 camera:
-  fx: 80.0             # focal length x
-  fy: 80.0             # focal length y
-  cx: 80.0             # principal point x (image center)
-  cy: 45.0              # principal point y (image center)
-  image_width: 160
-  image_height: 90
+  # ERP 全景模式 (AirSim360 风格全 ERP) ----
+  panoramic: true              # true=ERP 全景, false=针孔
+  vertical_fov_deg: 180.0      # AirSim360 风格全 ERP, 与训练数据/网络输入对齐 (vertical_num=6)
+  image_width: 384             # ERP: 12 anchor × 32 = 384
+  image_height: 192            # AirSim360 风格全 ERP: 6 anchor × 32 = 192, 与 YOPO/config/traj_opt.yaml 一致
+  # 针孔模式参数 (panoramic=false 时生效)
+  fx: 80.0
+  fy: 80.0
+  cx: 80.0
+  cy: 45.0
   max_depth_dist: 20.0
   normalize_depth: false
-  pitch: -0.0           # 相机相对机体的俯仰角 (仰为负, cpu版尚未添加)
+  pitch: -0.0                  # 针孔相机俯仰角 (panoramic=true 时被忽略, 强制 0)
 
 lidar:
   vertical_lines: 16             # 纵向16线
@@ -76,8 +81,8 @@ lidar:
 
 # 4. 数据收集参数 =============================================================
 save_path: "../dataset/"
-env_num: 10             # 地图数量
-image_num: 10000        # 每个地图收集图像数量
+env_num: 5              # 地图数量
+image_num: 5000         # 每个地图收集图像数量
 roll_range: 30          # 采样点的roll角度范围
 pitch_range: 30         # 采样点的pitch角度范围
 x_range: 40             # x方向采样范围 (请小于地图大小x_length并保留一定边缘间距)
