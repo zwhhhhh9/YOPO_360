@@ -99,10 +99,80 @@ namespace raycast
         int idx = Vox2Idx(vox);
         if (map_cuda_[idx] > occupy_threshold_)
             return 1;
-        return 0;        
+        return 0;
     }
 
-    __global__ void cameraRaycastKernel(float* depth_values, unsigned char* mask_values, GridMap grid_map, CameraParams camera_param, cudaMat::SE3<float> T_wc)
+    // 同 mapQuery, 但额外查询动态柱子占据栅格 (dyn_map_cuda_)。位置先经过 symmetricIndex 折叠到
+    // canonical 网格, 然后单次 O(1) 查表 — 与静态地图查询代价相同。
+    __device__ int GridMap::mapQueryWithDyn(const Vector3f &pos)
+    {
+        Vector3i vox = Pos2Vox(pos);
+        vox.x = symmetricIndex(vox.x, grid_size_x_);
+        vox.y = symmetricIndex(vox.y, grid_size_y_);
+
+        if (vox.z >= grid_size_z_)
+            return 0;
+        if (vox.z <= 0)
+            return 1;
+
+        int idx = Vox2Idx(vox);
+        if (map_cuda_[idx] > occupy_threshold_)
+            return 1;
+        if (dyn_map_cuda_ != nullptr && dyn_map_cuda_[idx] != 0)
+            return 1;
+        return 0;
+    }
+
+    void GridMap::allocateDynMap()
+    {
+        dyn_map_total_ = grid_size_x_ * grid_size_y_ * grid_size_z_;
+        cudaMalloc((void**)&dyn_map_cuda_, dyn_map_total_ * sizeof(unsigned char));
+        cudaMemset(dyn_map_cuda_, 0, dyn_map_total_ * sizeof(unsigned char));
+    }
+
+    void GridMap::clearDynMap()
+    {
+        if (dyn_map_cuda_ != nullptr)
+            cudaMemset(dyn_map_cuda_, 0, dyn_map_total_ * sizeof(unsigned char));
+    }
+
+    // 每根柱子用 32×32 线程覆盖其 xy 截面 (>= ceil(width_max/resolution) = 15), 32 个 block 覆盖
+    // 其 z 高度 (>= ceil(h_max/resolution) = 20); blockIdx.x = obstacle index。
+    __global__ void stampDynKernel(unsigned char *dyn_map, GridMap grid_map, const DynObstacle *obs, int n_obs)
+    {
+        int oi = blockIdx.x;
+        if (oi >= n_obs) return;
+        DynObstacle o = obs[oi];
+        int cx = threadIdx.x;
+        int cy = threadIdx.y;
+        int cz = blockIdx.y;
+
+        float res = grid_map.getResolution();
+        int wcells = (int)ceilf(o.w / res);
+        int hcells = (int)ceilf(o.h / res);
+        if (cx >= wcells || cy >= wcells || cz >= hcells) return;
+
+        float fx = o.x - 0.5f * o.w + ((float)cx + 0.5f) * res;
+        float fy = o.y - 0.5f * o.w + ((float)cy + 0.5f) * res;
+        float fz = ((float)cz + 0.5f) * res;
+
+        Vector3i vox = grid_map.Pos2Vox(Vector3f(fx, fy, fz));
+        if (vox.x < 0 || vox.x >= grid_map.getGridSizeX() ||
+            vox.y < 0 || vox.y >= grid_map.getGridSizeY() ||
+            vox.z < 0 || vox.z >= grid_map.getGridSizeZ()) return;
+        int idx = grid_map.Vox2Idx(vox);
+        dyn_map[idx] = 1;
+    }
+
+    void GridMap::stampDynObstacles(const DynObstacle *d_obs, int n_obs)
+    {
+        if (dyn_map_cuda_ == nullptr || n_obs <= 0) return;
+        dim3 block(32, 32, 1);
+        dim3 grid(n_obs, 32, 1);
+        stampDynKernel<<<grid, block>>>(dyn_map_cuda_, *this, d_obs, n_obs);
+    }
+
+    __global__ void cameraRaycastKernel(float* depth_values, unsigned char* mask_values, GridMap grid_map, CameraParams camera_param, cudaMat::SE3<float> T_wc, bool use_dyn)
     {
         int u = threadIdx.x;
         int v = blockIdx.x;
@@ -151,7 +221,7 @@ namespace raycast
             float3 point_w = T_wc * point_c;
             Vector3f point(point_w.x, point_w.y, point_w.z);
 
-            int occupied = grid_map.mapQuery(point);
+            int occupied = use_dyn ? grid_map.mapQueryWithDyn(point) : grid_map.mapQuery(point);
             if (occupied == 1)
             {
                 // 栅格化避免平面变曲面
@@ -175,7 +245,7 @@ namespace raycast
             mask_values[v * W + u] = 255;  // simulator has no blind region within configured FOV
     }
 
-    void renderDepthImage(GridMap* grid_map, CameraParams* camera_param, cudaMat::SE3<float>& T_wc, cv::Mat& depth_image, cv::Mat* mask_image)
+    void renderDepthImage(GridMap* grid_map, CameraParams* camera_param, cudaMat::SE3<float>& T_wc, cv::Mat& depth_image, cv::Mat* mask_image, bool use_dyn)
     {
         float* depth_values;
         unsigned char* mask_values = nullptr;
@@ -185,7 +255,7 @@ namespace raycast
             cudaMallocManaged(&mask_values, num_elements * sizeof(unsigned char));
 
         // 在GPU上启动核函数
-        cameraRaycastKernel<<<camera_param->image_height, camera_param->image_width>>>(depth_values, mask_values, *grid_map, *camera_param, T_wc);
+        cameraRaycastKernel<<<camera_param->image_height, camera_param->image_width>>>(depth_values, mask_values, *grid_map, *camera_param, T_wc, use_dyn);
 
         cudaDeviceSynchronize();
 
@@ -202,7 +272,7 @@ namespace raycast
         return;
     }
 
-    __global__ void lidarRaycastKernel(Vector3f* point_values, GridMap grid_map, LidarParams lidar_param, cudaMat::SE3<float> T_wc)
+    __global__ void lidarRaycastKernel(Vector3f* point_values, GridMap grid_map, LidarParams lidar_param, cudaMat::SE3<float> T_wc, bool use_dyn)
     {
         int h = threadIdx.x;
         int v = blockIdx.x;
@@ -242,7 +312,7 @@ namespace raycast
 
                 Vector3f point(point_w.x, point_w.y, point_w.z);
 
-                int occupied = grid_map.mapQuery(point);
+                int occupied = use_dyn ? grid_map.mapQueryWithDyn(point) : grid_map.mapQuery(point);
 
                 float ray_length = sqrtf(point_x * point_x + point_y * point_y + point_z * point_z);
 
@@ -264,13 +334,13 @@ namespace raycast
         }
     }
 
-    void renderLidarPointcloud(GridMap *grid_map, LidarParams *lidar_param, cudaMat::SE3<float>& T_wc, pcl::PointCloud<pcl::PointXYZ>& lidar_points){
+    void renderLidarPointcloud(GridMap *grid_map, LidarParams *lidar_param, cudaMat::SE3<float>& T_wc, pcl::PointCloud<pcl::PointXYZ>& lidar_points, bool use_dyn){
         Vector3f* point_values;
         size_t num_elements = lidar_param->vertical_lines * lidar_param->horizontal_num;
         cudaMallocManaged(&point_values, num_elements * sizeof(Vector3f));
 
         // 在GPU上启动核函数
-        lidarRaycastKernel<<<lidar_param->vertical_lines, lidar_param->horizontal_num>>>(point_values, *grid_map, *lidar_param, T_wc);
+        lidarRaycastKernel<<<lidar_param->vertical_lines, lidar_param->horizontal_num>>>(point_values, *grid_map, *lidar_param, T_wc, use_dyn);
         
         cudaDeviceSynchronize();
 

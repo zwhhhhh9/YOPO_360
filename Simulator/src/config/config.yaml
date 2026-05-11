@@ -35,6 +35,14 @@ attenuation: 0.1
 width_min: 0.6
 width_max: 1.5
 obstacle_number: 100
+# 动态柱子 (仅 sensor_simulator_cuda 推理时生效; dataset_generator 不使用)
+dyn_obs:
+  number: 60           # 动态柱子数量
+  speed_min: 0.8       # m/s
+  speed_max: 1.0       # m/s
+  height_min: 1.5      # m
+  height_max: 2.0      # m
+  # 横截面宽度沿用静态柱子 width_min / width_max
 # 迷宫
 road_width: 3
 add_wall_x: 1

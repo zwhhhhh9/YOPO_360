@@ -188,6 +188,14 @@ Visualization Manager:
         mesh: true
       Queue Size: 100
       Value: true
+    - Class: rviz/MarkerArray
+      Enabled: true
+      Marker Topic: /dyn_obs_markers
+      Name: DynamicPillars
+      Namespaces:
+        dyn_pillars: true
+      Queue Size: 100
+      Value: true
   Enabled: true
   Global Options:
     Background Color: 255; 255; 255

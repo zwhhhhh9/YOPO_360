@@ -1,14 +1,22 @@
 QStandardPaths: XDG_RUNTIME_DIR not set, defaulting to '/tmp/runtime-root'
-[0m[INFO] [1778508139.895651609]: rviz version 1.14.26[0m
-[0m[INFO] [1778508139.895690128]: compiled against Qt version 5.12.8[0m
-[0m[INFO] [1778508139.895696481]: compiled against OGRE version 1.9.0 (Ghadamon)[0m
-[0m[INFO] [1778508139.899029494]: Forcing OpenGl version 0.[0m
-[0m[INFO] [1778508140.342582153]: Stereo is NOT SUPPORTED[0m
-[0m[INFO] [1778508140.342636641]: OpenGL device: NVIDIA GeForce RTX 5080 Laptop GPU/PCIe/SSE2[0m
-[0m[INFO] [1778508140.342648265]: OpenGl version: 4.6 (GLSL 4.6).[0m
-Error in XmlRpcClient::writeRequest: write error (Connection refused).
-Error in XmlRpcClient::writeRequest: write error (Connection refused).
-[0m[INFO] [1778508161.330360670]: Setting goal: Frame:world, Position(126.137, 125.420, 0.000), Orientation(0.000, 0.000, 0.466, 0.885) = Angle: 0.968
+[0m[INFO] [1778518886.911510149]: rviz version 1.14.26[0m
+[0m[INFO] [1778518886.911532921]: compiled against Qt version 5.12.8[0m
+[0m[INFO] [1778518886.911536370]: compiled against OGRE version 1.9.0 (Ghadamon)[0m
+[0m[INFO] [1778518886.914505973]: Forcing OpenGl version 0.[0m
+[0m[INFO] [1778518887.405582249]: Stereo is NOT SUPPORTED[0m
+[0m[INFO] [1778518887.405618524]: OpenGL device: NVIDIA GeForce RTX 5080 Laptop GPU/PCIe/SSE2[0m
+[0m[INFO] [1778518887.405626354]: OpenGl version: 4.6 (GLSL 4.6).[0m
+[0m[INFO] [1778518898.197027035]: Setting goal: Frame:world, Position(81.996, 118.406, 0.000), Orientation(0.000, 0.000, 0.362, 0.932) = Angle: 0.740
 [0m
-[0m[INFO] [1778508209.426475419]: Setting goal: Frame:world, Position(158.679, 29.161, 0.000), Orientation(0.000, 0.000, -0.460, 0.888) = Angle: -0.957
+[0m[INFO] [1778518975.007454139]: Setting goal: Frame:world, Position(72.158, 86.771, 0.000), Orientation(0.000, 0.000, -0.797, 0.604) = Angle: -1.845
+[0m
+[0m[INFO] [1778518995.093028860]: Setting goal: Frame:world, Position(-97.705, -90.058, 0.000), Orientation(0.000, 0.000, -0.903, 0.430) = Angle: -2.253
+[0m
+[0m[INFO] [1778519233.794188885]: Setting goal: Frame:world, Position(-14.730, 36.938, 0.000), Orientation(0.000, 0.000, 0.550, 0.835) = Angle: 1.166
+[0m
+[0m[INFO] [1778519279.479154009]: Setting goal: Frame:world, Position(88.149, -83.676, 0.000), Orientation(0.000, 0.000, -0.397, 0.918) = Angle: -0.816
+[0m
+[0m[INFO] [1778519495.167914225]: Setting goal: Frame:world, Position(-111.550, 100.801, 0.000), Orientation(0.000, 0.000, 0.974, 0.225) = Angle: 2.687
+[0m
+[0m[INFO] [1778520347.326880244]: Setting goal: Frame:world, Position(96.667, -12.840, 0.000), Orientation(0.000, 0.000, -0.294, 0.956) = Angle: -0.596
 [0m

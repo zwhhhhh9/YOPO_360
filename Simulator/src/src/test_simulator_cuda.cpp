@@ -11,11 +11,14 @@
 #include <sensor_msgs/Image.h>
 #include <pcl_ros/point_cloud.h>
 #include <cv_bridge/cv_bridge.h>
+#include <visualization_msgs/Marker.h>
+#include <visualization_msgs/MarkerArray.h>
 #include <iostream>
 #include <vector>
 #include <yaml-cpp/yaml.h>
 #include "sensor_simulator.cuh"
 #include <chrono>
+#include <random>
 #include "maps.hpp"
 
 using namespace raycast;
@@ -111,7 +114,53 @@ public:
         std::cout<<"Pointloud size:"<<cloud->points.size()<<std::endl;
         printf("2.Mapping... \n");
         grid_map = new GridMap(cloud, resolution, occupy_threshold);
-        
+
+        // ---- 动态柱子初始化 (仅当 maze_type==2 且配置存在时启用) ----
+        n_dyn_obs_ = 0;
+        d_dyn_obs_ = nullptr;
+        dyn_x_half_ = sizeX / (2.0f * scale);
+        dyn_y_half_ = sizeY / (2.0f * scale);
+        if (type == 2 && config["dyn_obs"] && config["dyn_obs"]["number"]) {
+            int n = config["dyn_obs"]["number"].as<int>();
+            if (n > 0) {
+                float v_min = config["dyn_obs"]["speed_min"].as<float>();
+                float v_max = config["dyn_obs"]["speed_max"].as<float>();
+                float h_min = config["dyn_obs"]["height_min"].as<float>();
+                float h_max = config["dyn_obs"]["height_max"].as<float>();
+                float w_min = config["width_min"].as<float>();
+                float w_max = config["width_max"].as<float>();
+                std::mt19937 eng(seed + 12345u);
+                std::uniform_real_distribution<float> rx(-dyn_x_half_, dyn_x_half_);
+                std::uniform_real_distribution<float> ry(-dyn_y_half_, dyn_y_half_);
+                std::uniform_real_distribution<float> rv(v_min, v_max);
+                std::uniform_real_distribution<float> rh(h_min, h_max);
+                std::uniform_real_distribution<float> rw(w_min, w_max);
+                std::uniform_real_distribution<float> rang(-(float)M_PI, (float)M_PI);
+                h_dyn_obs_.resize(n);
+                dyn_vx_.resize(n);
+                dyn_vy_.resize(n);
+                for (int i = 0; i < n; ++i) {
+                    h_dyn_obs_[i].x = rx(eng);
+                    h_dyn_obs_[i].y = ry(eng);
+                    h_dyn_obs_[i].w = rw(eng);
+                    h_dyn_obs_[i].h = rh(eng);
+                    float speed = rv(eng);
+                    float angle = rang(eng);
+                    dyn_vx_[i] = speed * std::cos(angle);
+                    dyn_vy_[i] = speed * std::sin(angle);
+                }
+                cudaMalloc((void**)&d_dyn_obs_, n * sizeof(DynObstacle));
+                cudaMemcpy(d_dyn_obs_, h_dyn_obs_.data(), n * sizeof(DynObstacle), cudaMemcpyHostToDevice);
+                n_dyn_obs_ = n;
+                grid_map->allocateDynMap();
+                grid_map->clearDynMap();
+                grid_map->stampDynObstacles(d_dyn_obs_, n);
+                cudaDeviceSynchronize();
+                printf("   Dynamic obstacles: %d pillars, speed=[%.2f,%.2f], h=[%.2f,%.2f]\n",
+                       n, v_min, v_max, h_min, h_max);
+            }
+        }
+
         ros::Time next_depth_pub_time = ros::Time::now();
         ros::Time next_lidar_pub_time = ros::Time::now();
 
@@ -120,8 +169,14 @@ public:
         if (publish_mask_)
             mask_pub_ = nh_.advertise<sensor_msgs::Image>(mask_topic, 1);
         point_cloud_pub_ = nh_.advertise<sensor_msgs::PointCloud2>(lidar_topic, 1);
+        if (n_dyn_obs_ > 0)
+            dyn_obs_pub_ = nh_.advertise<visualization_msgs::MarkerArray>("dyn_obs_markers", 1);
         odom_sub_ = nh_.subscribe(odom_topic, 1, &SensorSimulator::odomCallback, this, ros::TransportHints().tcpNoDelay());
         timer_map_   = nh_.createTimer(ros::Duration(1), &SensorSimulator::timerMapCallback, this);
+        if (n_dyn_obs_ > 0)
+            timer_dyn_viz_ = nh_.createTimer(ros::Duration(0.1), &SensorSimulator::timerDynVizCallback, this);
+
+        last_dyn_update_ = ros::Time(0);
 
         printf("3.Simulation Ready! \n");
         ros::spin();
@@ -135,6 +190,10 @@ public:
 
     void timerMapCallback(const ros::TimerEvent &);
 
+    void timerDynVizCallback(const ros::TimerEvent &);
+
+    void updateDynObstacles(const ros::Time &now);
+
 private:
     bool render_depth{false};
     bool render_lidar{false};
@@ -146,13 +205,22 @@ private:
     LidarParams* lidar;
     GridMap* grid_map;
     sensor_msgs::PointCloud2 output;
-    
+
+    // dynamic obstacles
+    std::vector<DynObstacle> h_dyn_obs_;
+    std::vector<float> dyn_vx_, dyn_vy_;
+    DynObstacle* d_dyn_obs_{nullptr};
+    int n_dyn_obs_{0};
+    float dyn_x_half_{0.0f}, dyn_y_half_{0.0f};
+    ros::Time last_dyn_update_;
+
     ros::NodeHandle nh_;
     ros::Publisher image_pub_, mask_pub_, point_cloud_pub_;
     ros::Publisher pcl_pub;
+    ros::Publisher dyn_obs_pub_;
     bool publish_mask_{false};
     ros::Subscriber odom_sub_;
-    ros::Timer timer_depth_, timer_lidar_, timer_map_;
+    ros::Timer timer_depth_, timer_lidar_, timer_map_, timer_dyn_viz_;
 
     ros::Time next_depth_pub_time, next_lidar_pub_time;
     ros::Duration depth_pub_duration, lidar_pub_duration;
@@ -171,7 +239,7 @@ void SensorSimulator::renderDepthCallback(const ros::Time stamp) {
 
     cudaMat::SE3<float> T_wc(quat_wc.w(), quat_wc.x(), quat_wc.y(), quat_wc.z(), pos.x(), pos.y(), pos.z());
     cv::Mat depth_image, mask_image;
-    renderDepthImage(grid_map, camera, T_wc, depth_image, publish_mask_ ? &mask_image : nullptr);
+    renderDepthImage(grid_map, camera, T_wc, depth_image, publish_mask_ ? &mask_image : nullptr, n_dyn_obs_ > 0);
 
     auto end = std::chrono::high_resolution_clock::now();
     std::chrono::duration<double> elapsed = end - start;
@@ -199,7 +267,72 @@ void SensorSimulator::renderDepthCallback(const ros::Time stamp) {
 
 void SensorSimulator::timerMapCallback(const ros::TimerEvent&) {
     if (pcl_pub.getNumSubscribers() > 0)
-        pcl_pub.publish(output);    
+        pcl_pub.publish(output);
+}
+
+void SensorSimulator::timerDynVizCallback(const ros::TimerEvent&) {
+    if (n_dyn_obs_ <= 0 || dyn_obs_pub_.getNumSubscribers() == 0) return;
+    // 镜像周期 = 2 * 半边长 (canonical 范围 [-half, +half], 边界处镜像)
+    // 显示 5x5 tiles = ±2 个周期, 复制出 25 份/柱子
+    const int tile_range = 2;
+    const float Lx = 2.0f * dyn_x_half_;
+    const float Ly = 2.0f * dyn_y_half_;
+    const int n_tiles = (2 * tile_range + 1) * (2 * tile_range + 1);
+    visualization_msgs::MarkerArray arr;
+    arr.markers.reserve(n_dyn_obs_ * n_tiles);
+    ros::Time now = ros::Time::now();
+    int marker_id = 0;
+    for (int i = 0; i < n_dyn_obs_; ++i) {
+        const DynObstacle &o = h_dyn_obs_[i];
+        for (int tx = -tile_range; tx <= tile_range; ++tx) {
+            // 偶数 tile 直接平移, 奇数 tile 沿边界镜像
+            float wx = (tx % 2 == 0) ? (o.x + tx * Lx) : (tx * Lx - o.x);
+            for (int ty = -tile_range; ty <= tile_range; ++ty) {
+                float wy = (ty % 2 == 0) ? (o.y + ty * Ly) : (ty * Ly - o.y);
+                visualization_msgs::Marker m;
+                m.header.frame_id = "world";
+                m.header.stamp = now;
+                m.ns = "dyn_pillars";
+                m.id = marker_id++;
+                m.type = visualization_msgs::Marker::CUBE;
+                m.action = visualization_msgs::Marker::ADD;
+                m.pose.position.x = wx;
+                m.pose.position.y = wy;
+                m.pose.position.z = 0.5f * o.h;
+                m.pose.orientation.w = 1.0;
+                m.scale.x = o.w;
+                m.scale.y = o.w;
+                m.scale.z = o.h;
+                m.color.r = 1.0f;
+                m.color.g = 0.0f;
+                m.color.b = 0.0f;
+                m.color.a = 1.0f;
+                m.lifetime = ros::Duration(0);
+                arr.markers.push_back(m);
+            }
+        }
+    }
+    dyn_obs_pub_.publish(arr);
+}
+
+void SensorSimulator::updateDynObstacles(const ros::Time &now) {
+    if (n_dyn_obs_ <= 0) return;
+    if (last_dyn_update_.isZero()) { last_dyn_update_ = now; return; }
+    float dt = (now - last_dyn_update_).toSec();
+    if (dt <= 0.0f) return;
+    if (dt > 0.1f) dt = 0.1f;  // 防止暂停后跳变
+    last_dyn_update_ = now;
+    for (int i = 0; i < n_dyn_obs_; ++i) {
+        h_dyn_obs_[i].x += dyn_vx_[i] * dt;
+        h_dyn_obs_[i].y += dyn_vy_[i] * dt;
+        if (h_dyn_obs_[i].x >  dyn_x_half_) { h_dyn_obs_[i].x =  dyn_x_half_; dyn_vx_[i] = -dyn_vx_[i]; }
+        if (h_dyn_obs_[i].x < -dyn_x_half_) { h_dyn_obs_[i].x = -dyn_x_half_; dyn_vx_[i] = -dyn_vx_[i]; }
+        if (h_dyn_obs_[i].y >  dyn_y_half_) { h_dyn_obs_[i].y =  dyn_y_half_; dyn_vy_[i] = -dyn_vy_[i]; }
+        if (h_dyn_obs_[i].y < -dyn_y_half_) { h_dyn_obs_[i].y = -dyn_y_half_; dyn_vy_[i] = -dyn_vy_[i]; }
+    }
+    cudaMemcpy(d_dyn_obs_, h_dyn_obs_.data(), n_dyn_obs_ * sizeof(DynObstacle), cudaMemcpyHostToDevice);
+    grid_map->clearDynMap();
+    grid_map->stampDynObstacles(d_dyn_obs_, n_dyn_obs_);
 }
 
 void SensorSimulator::renderLidarCallback(const ros::Time stamp) {
@@ -210,7 +343,7 @@ void SensorSimulator::renderLidarCallback(const ros::Time stamp) {
 
     cudaMat::SE3<float> T_wc(quat.w(), quat.x(), quat.y(), quat.z(), pos.x(), pos.y(), pos.z());
     pcl::PointCloud<pcl::PointXYZ> lidar_points;
-    renderLidarPointcloud(grid_map, lidar, T_wc, lidar_points);
+    renderLidarPointcloud(grid_map, lidar, T_wc, lidar_points, n_dyn_obs_ > 0);
     
     auto end = std::chrono::high_resolution_clock::now();
     std::chrono::duration<double> elapsed = end - start;
@@ -243,6 +376,8 @@ void SensorSimulator::odomCallback(const nav_msgs::Odometry::ConstPtr& msg) {
         next_depth_pub_time = tnow;
     if (fabs((tnow - next_lidar_pub_time).toSec()) > 10 * lidar_pub_duration.toSec())
         next_lidar_pub_time = tnow;
+
+    updateDynObstacles(tnow);
 
     if (tnow >= next_depth_pub_time){
         next_depth_pub_time += depth_pub_duration;
