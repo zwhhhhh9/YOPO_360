@@ -115,12 +115,12 @@ public:
         printf("2.Mapping... \n");
         grid_map = new GridMap(cloud, resolution, occupy_threshold);
 
-        // ---- 动态柱子初始化 (仅当 maze_type==2 且配置存在时启用) ----
+        // ---- 动态柱子初始化 (与 maze_type 无关, 仅依赖 dyn_obs 配置块) ----
         n_dyn_obs_ = 0;
         d_dyn_obs_ = nullptr;
         dyn_x_half_ = sizeX / (2.0f * scale);
         dyn_y_half_ = sizeY / (2.0f * scale);
-        if (type == 2 && config["dyn_obs"] && config["dyn_obs"]["number"]) {
+        if (config["dyn_obs"] && config["dyn_obs"]["number"]) {
             int n = config["dyn_obs"]["number"].as<int>();
             if (n > 0) {
                 float v_min = config["dyn_obs"]["speed_min"].as<float>();

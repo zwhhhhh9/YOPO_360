@@ -432,7 +432,8 @@ odomToHeightText(const nav_msgs::Odometry& odom_msg,
   textROS.action = visualization_msgs::Marker::ADD;
 
   textROS.pose = odom_msg.pose.pose;
-  textROS.pose.position.z += 3.0;
+  textROS.pose.position.x -= 2.0;  // 世界坐标系 x 轴负方向
+  textROS.pose.position.z += 0.5;  // 稍微抬高避免遮挡
   textROS.pose.orientation.x = 0.0;
   textROS.pose.orientation.y = 0.0;
   textROS.pose.orientation.z = 0.0;

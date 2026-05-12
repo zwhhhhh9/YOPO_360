@@ -438,7 +438,7 @@ if __name__ == "__main__":
                 'mask_topic': '/depth_mask',                 # ERP 有效区 mask (mono8, 0/255)；如不可用则置空字符串走单通道
                 'ctrl_topic': '/so3_control/pos_cmd',        # 控制器话题
                 'plan_from_reference': False,   # 从参考状态规划？位置控制器: True, 神经网络直接控制: False
-                'lock_yaw': True,               # ERP 全景下 yaw 与避障解耦, 默认锁定为初始 yaw
+                'lock_yaw': False,              # False: yaw 跟随目标方向转动; True: 锁定为初始 yaw
                 'verbose': False,               # 打印耗时？
                 'visualize': True               # 可视化所有轨迹？(实飞改为False节省计算)
                 }

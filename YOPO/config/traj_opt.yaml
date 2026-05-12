@@ -36,13 +36,13 @@ d0: 1.2
 r: 0.6
 
 # distribution for unit state sampling (can be visualized by 'python ./policy/yopo_dataset.py')
-# yaw-locked + 360° avoidance: drone may fly in any horizontal direction, so vx/vy distribution
-# is made isotropic (zero-mean, equal std). vx_lognorm path is disabled via vx_isotropic flag.
-vx_isotropic: true
-vx_mean_unit: 0.0
+# yaw-following: drone rotates to face goal, so vx is forward-biased (log-normal),
+# and goal direction is concentrated in front of the body (Normal with std ≈ 30°).
+vx_isotropic: false
+vx_mean_unit: 0.4
 vy_mean_unit: 0.0
 vz_mean_unit: 0.0
-vx_std_unit: 0.45
+vx_std_unit: 2.0      # lognormal sigma = log(vx_std_unit), must be > 0 ⇒ keep > 1
 vy_std_unit: 0.45
 vz_std_unit: 0.3
 ax_mean_unit: 0.0
@@ -52,8 +52,8 @@ ax_std_unit: 0.5
 ay_std_unit: 0.5
 az_std_unit: 0.3
 goal_pitch_std: 0.0   # keep the training goal on the fixed-height plane
-goal_yaw_std: 180.0   # ERP / yaw-locked: sample goal direction uniformly over the full 360° azimuth
-goal_yaw_uniform: true   # if true, sample goal yaw from Uniform(-180°, 180°) instead of Normal(0, goal_yaw_std)
+goal_yaw_std: 30.0    # yaw-following: goal direction concentrated within ±60° of forward (2σ)
+goal_yaw_uniform: false   # if true, sample goal yaw from Uniform(-180°, 180°) instead of Normal(0, goal_yaw_std)
 height_loss_eval_points: 30
 
 # extend the map to avoid trajectory exceeding bounds (especially in z-axis) and treating the sky outside the map as obstacle
