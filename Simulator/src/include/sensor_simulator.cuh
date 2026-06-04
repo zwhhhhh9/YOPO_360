@@ -48,6 +48,21 @@ namespace raycast
         // Depth is the radial distance along d_c (not the pinhole depth-along-x).
         bool panoramic{false};
         float vertical_fov_deg{60.0f};
+        // ---- Multi-camera mode (rectilinear pinhole / 小孔成像, NO distortion) ----
+        // If multicam=true (and panoramic=false), the image is a horizontal concatenation of
+        // num_cams pinhole sub-images, each sub_width wide (image_width = sub_width * num_cams).
+        // Each sub-image is a true perspective pinhole (straight lines stay straight) with shared
+        // intrinsics fx/fy/cx/cy (cx≈sub_width/2, cy≈image_height/2; 90° HFOV -> fx=sub_width/2).
+        // Sub-camera k looks along body-frame yaw cam_yaw_deg[k] (about +z; 0=forward/+x,
+        // +90=left/+y, -90=right/-y, 180=back/-x). Column order is left→front→right→back
+        // (e.g. cam_yaw_deg = {90,0,-90,-180}). Depth is the pinhole z-depth along each
+        // sub-camera's optical axis. (vertical_fov_deg / sub_hfov_deg are NOT used in this mode.)
+        static const int kMaxCams = 8;
+        bool multicam{false};
+        int sub_width{256};
+        int num_cams{4};
+        float sub_hfov_deg{90.0f};  // unused in pinhole multicam (kept for config compatibility)
+        float cam_yaw_deg[kMaxCams] = {90.0f, 0.0f, -90.0f, -180.0f, 0.0f, 0.0f, 0.0f, 0.0f};
     };
 
     struct LidarParams

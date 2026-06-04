@@ -184,7 +184,10 @@ namespace raycast
         const int H = camera_param.image_height;
 
         // ---- compute ray direction in camera/body frame ----
+        // axis_* = optical axis used for the reported depth: radial for ERP, pinhole z-depth along
+        // the (sub-)camera optical axis otherwise.
         float dirx, diry, dirz;
+        float axis_x = 1.0f, axis_y = 0.0f, axis_z = 0.0f;
         if (camera_param.panoramic) {
             // ERP: yaw_u = pi - (u+0.5)/W * 2pi;  pitch_v = pi/2 - (v+0.5)/H * vfov
             float yaw   = (float)M_PI - ((float)u + 0.5f) / (float)W * 2.0f * (float)M_PI;
@@ -194,6 +197,27 @@ namespace raycast
             dirx = cp * cosf(yaw);
             diry = cp * sinf(yaw);
             dirz = sinf(pitch);
+        } else if (camera_param.multicam) {
+            // Pinhole multi-camera (rectilinear / 小孔成像, NO distortion): each sub-camera is a true
+            // perspective pinhole, so straight world lines stay straight (no curvature). fx/fy/cx/cy
+            // are the sub-camera intrinsics (90° HFOV -> fx=sub_width/2). Column u -> sub-camera +
+            // local column; build the pinhole ray in the sub-camera frame, then rotate by the
+            // sub-camera yaw about +z into body frame. Depth is the pinhole z-depth along the
+            // sub-camera optical axis.
+            int cam = u / camera_param.sub_width;
+            if (cam >= camera_param.num_cams) cam = camera_param.num_cams - 1;
+            int lu  = u - cam * camera_param.sub_width;
+            float y = -((float)lu - camera_param.cx) / camera_param.fx;
+            float z = -((float)v  - camera_param.cy) / camera_param.fy;
+            float x = 1.0f;
+            float length = sqrtf(x * x + y * y + z * z);
+            x /= length; y /= length; z /= length;
+            float yaw = camera_param.cam_yaw_deg[cam] * (float)M_PI / 180.0f;
+            float cyaw = cosf(yaw), syaw = sinf(yaw);
+            dirx = cyaw * x - syaw * y;
+            diry = syaw * x + cyaw * y;
+            dirz = z;
+            axis_x = cyaw; axis_y = syaw; axis_z = 0.0f;  // sub-camera optical axis in body frame
         } else {
             // Pinhole: y = -(u-cx)/fx, z = -(v-cy)/fy, x = 1
             float y = -((float)u - camera_param.cx) / camera_param.fx;
@@ -230,9 +254,11 @@ namespace raycast
                 float3 occ_point_w_ = make_float3(occ_point_w.x, occ_point_w.y, occ_point_w.z);
                 float3 occ_point_c_ = T_wc.inv() * occ_point_w_;
                 if (camera_param.panoramic) {
+                    // ERP: radial distance
                     depth = sqrtf(occ_point_c_.x * occ_point_c_.x + occ_point_c_.y * occ_point_c_.y + occ_point_c_.z * occ_point_c_.z);
                 } else {
-                    depth = occ_point_c_.x;  // pinhole z-depth
+                    // pinhole z-depth along the (sub-)camera optical axis (axis=(1,0,0) for single pinhole)
+                    depth = occ_point_c_.x * axis_x + occ_point_c_.y * axis_y + occ_point_c_.z * axis_z;
                 }
                 break;
             }

@@ -65,16 +65,24 @@ wall_ceiling: 1        # 是否添加天花板
 
 # 3. 传感器参数 ==============================================================
 camera:
-  # ERP 全景模式 (AirSim360 风格全 ERP) ----
-  panoramic: true              # true=ERP 全景, false=针孔
-  vertical_fov_deg: 180.0      # AirSim360 风格全 ERP, 与训练数据/网络输入对齐 (vertical_num=6)
-  image_width: 384             # ERP: 12 anchor × 32 = 384
-  image_height: 192            # AirSim360 风格全 ERP: 6 anchor × 32 = 192, 与 YOPO/config/traj_opt.yaml 一致
-  # 针孔模式参数 (panoramic=false 时生效)
-  fx: 80.0
-  fy: 80.0
-  cx: 80.0
-  cy: 45.0
+  # ---- 多相机拼接模式 (针孔小孔成像 / rectilinear, 无畸变) ----
+  # 前后左右各一个【真实透视针孔】深度相机, 直线笔直、无曲率/畸变。每路 256x192, 拼成 1024x192。
+  # 每路用针孔内参 fx/fy/cx/cy: 水平 FOV 90° -> fx = sub_width/2 / tan(45°) = 128; cx ≈ sub_width/2;
+  # 方形像素 fy=fx=128 -> 垂直 FOV ≈ 73.7° (4:3 画幅决定; 若要垂直也 90° 把 fy 设 96)。
+  # 深度 = 沿各子相机光轴的 z-depth。列顺序(左→右)=左→前→右→后 (cam_yaw_deg)。
+  panoramic: false             # true=ERP 全景, false=针孔/多相机
+  multicam: true               # true=多相机针孔拼接 (须 panoramic=false)
+  sub_width: 256               # 每个子相机宽度; 拼接宽 = sub_width * len(cam_yaw_deg) = 1024
+  cam_yaw_deg: [90.0, 0.0, -90.0, -180.0]  # body 系朝向 yaw: 左(+90) 前(0) 右(-90) 后(-180)
+  image_height: 192            # 子相机高度 (= 拼接图高度)
+  # 针孔内参 (单个子相机): 90° 水平 FOV
+  fx: 128.0
+  fy: 128.0
+  cx: 128.0                    # ≈ sub_width / 2
+  cy: 96.0                     # ≈ image_height / 2
+  image_width: 1024            # multicam 下由 sub_width*num_cams 推导, 此处仅作记录
+  vertical_fov_deg: 180.0      # 仅 panoramic=true 用; multicam(针孔) 忽略
+  sub_hfov_deg: 90.0           # multicam(针孔) 忽略 (水平 FOV 由 fx/sub_width 决定); 保留作兼容
   max_depth_dist: 20.0
   normalize_depth: false
   pitch: -0.0                  # 针孔相机俯仰角 (panoramic=true 时被忽略, 强制 0)

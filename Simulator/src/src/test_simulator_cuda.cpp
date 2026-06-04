@@ -43,6 +43,21 @@ public:
         if (config["camera"]["vertical_fov_deg"]) {
             camera->vertical_fov_deg = config["camera"]["vertical_fov_deg"].as<float>();
         }
+        // ---- multi-camera (quad-pinhole) mode ----
+        if (config["camera"]["multicam"] && config["camera"]["multicam"].as<bool>()) {
+            camera->multicam = true;
+            camera->sub_width = config["camera"]["sub_width"].as<int>();
+            if (config["camera"]["sub_hfov_deg"])
+                camera->sub_hfov_deg = config["camera"]["sub_hfov_deg"].as<float>();
+            std::vector<float> yaws = config["camera"]["cam_yaw_deg"].as<std::vector<float>>();
+            camera->num_cams = std::min((int)yaws.size(), (int)CameraParams::kMaxCams);
+            for (int i = 0; i < camera->num_cams; ++i)
+                camera->cam_yaw_deg[i] = yaws[i];
+            // stitched width is derived from the sub-camera layout; overrides image_width above
+            camera->image_width = camera->sub_width * camera->num_cams;
+            printf("   Multi-camera: %d pinhole sub-cameras x %dpx -> %dx%d depth image\n",
+                   camera->num_cams, camera->sub_width, camera->image_width, camera->image_height);
+        }
         float pitch = config["camera"]["pitch"].as<float>() * M_PI / 180.0;
         // ERP / yaw-locked: camera frame coincides with body frame; ignore pitch offset.
         if (camera->panoramic) pitch = 0.0f;
@@ -69,7 +84,7 @@ public:
         std::string depth_topic = config["depth_topic"].as<std::string>();
         std::string mask_topic = config["mask_topic"] ? config["mask_topic"].as<std::string>() : std::string("/depth_mask");
         std::string lidar_topic = config["lidar_topic"].as<std::string>();
-        publish_mask_ = (bool)camera->panoramic;
+        publish_mask_ = camera->panoramic || camera->multicam;
 
         // 读取地图参数
         bool use_random_map = config["random_map"].as<bool>();
