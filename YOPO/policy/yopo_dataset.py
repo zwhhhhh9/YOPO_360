@@ -97,7 +97,8 @@ class YOPODataset(Dataset):
 
         if self.in_channels >= 2:
             mask_path = depth_path[:-4] + "_m.png"
-            mask_raw = cv2.imread(mask_path, -1)
+            # pinhole multicam has no mask files -> treat the whole frame as valid (mask = 1)
+            mask_raw = cv2.imread(mask_path, -1) if os.path.exists(mask_path) else None
             if mask_raw is None:
                 mask = np.ones_like(depth, dtype=np.float32)
             else:

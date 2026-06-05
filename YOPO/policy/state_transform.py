@@ -27,8 +27,11 @@ class StateTransform:
         Rbp = self.lattice_primitive.getRotation().flip(0)  # [15, 3, 3]
         Rbp = Rbp[None, :, :, :].expand(B, -1, -1, -1)  # [B, 15, 3, 3]
 
-        delta_yaw = endstate_pred[:, :, 0] * self.lattice_primitive.yaw_diff  # [B, 15]
-        delta_pitch = endstate_pred[:, :, 1] * self.lattice_primitive.pitch_diff
+        # per-anchor half-range tensors [N], flipped to match the CNN-cell order (like yaw/pitch)
+        yaw_diff = self.lattice_primitive.yaw_diff.flip(0)[None, :]      # [1, N]
+        pitch_diff = self.lattice_primitive.pitch_diff.flip(0)[None, :]  # [1, N]
+        delta_yaw = endstate_pred[:, :, 0] * yaw_diff  # [B, N]
+        delta_pitch = endstate_pred[:, :, 1] * pitch_diff
         radio = (endstate_pred[:, :, 2] + 1.0) * self.lattice_primitive.radio_range
 
         cos_pitch = torch.cos(pitch + delta_pitch)
@@ -56,8 +59,11 @@ class StateTransform:
             Numpy version of pred_to_endstate() on CPU (used in test, x10 times faster than torch on CUDA)
             :return [B; px py pz vx vy vz ax ay az] in body frame
         """
-        delta_yaw = endstate_pred[:, 0] * self.lattice_primitive.yaw_diff
-        delta_pitch = endstate_pred[:, 1] * self.lattice_primitive.pitch_diff
+        # per-anchor half-range, indexed by the selected lattice ids
+        yaw_diff = self.lattice_primitive.yaw_diff[lattice_id].cpu().numpy()
+        pitch_diff = self.lattice_primitive.pitch_diff[lattice_id].cpu().numpy()
+        delta_yaw = endstate_pred[:, 0] * yaw_diff
+        delta_pitch = endstate_pred[:, 1] * pitch_diff
         radio = (endstate_pred[:, 2] + 1.0) * self.lattice_primitive.radio_range
 
         yaw, pitch = self.lattice_primitive.getAngleLattice(lattice_id)

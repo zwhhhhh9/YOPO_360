@@ -100,6 +100,20 @@ int main(int argc, char **argv)
     if (config["camera"]["vertical_fov_deg"]) {
         camera.vertical_fov_deg = config["camera"]["vertical_fov_deg"].as<float>();
     }
+    // ---- multi-camera (4-pinhole stitched) mode: keep in sync with test_simulator_cuda.cpp ----
+    if (config["camera"]["multicam"] && config["camera"]["multicam"].as<bool>()) {
+        camera.multicam = true;
+        camera.sub_width = config["camera"]["sub_width"].as<int>();
+        if (config["camera"]["sub_hfov_deg"])
+            camera.sub_hfov_deg = config["camera"]["sub_hfov_deg"].as<float>();
+        std::vector<float> yaws = config["camera"]["cam_yaw_deg"].as<std::vector<float>>();
+        camera.num_cams = std::min((int)yaws.size(), (int)CameraParams::kMaxCams);
+        for (int i = 0; i < camera.num_cams; ++i)
+            camera.cam_yaw_deg[i] = yaws[i];
+        camera.image_width = camera.sub_width * camera.num_cams;
+        printf("   Multi-camera dataset: %d pinhole sub-cameras x %dpx -> %dx%d\n",
+               camera.num_cams, camera.sub_width, camera.image_width, camera.image_height);
+    }
     float pitch = config["camera"]["pitch"].as<float>() * M_PI / 180.0;
     if (camera.panoramic) pitch = 0.0f;  // ERP 全景: camera 系 = body 系
     Eigen::AngleAxisf angle_axis(pitch, Eigen::Vector3f::UnitY());
