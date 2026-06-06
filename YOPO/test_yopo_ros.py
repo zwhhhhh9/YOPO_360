@@ -52,6 +52,7 @@ class YopoNet:
         self.odom = Odometry()
         self.odom_init = False
         self.last_yaw = 0.0
+        self.initial_yaw = None   # 仿真初始化时的 yaw, 只捕获一次, lock_yaw 飞行全程保持不变
         self.ctrl_dt = 0.02
         self.ctrl_time = None
         self.desire_init = False
@@ -126,6 +127,8 @@ class YopoNet:
             ypr = R.from_quat([self.odom.pose.pose.orientation.x, self.odom.pose.pose.orientation.y,
                                self.odom.pose.pose.orientation.z, self.odom.pose.pose.orientation.w]).as_euler('ZYX', degrees=False)
             self.last_yaw = ypr[0]
+            if self.initial_yaw is None:   # 只在第一帧里程计捕获初始 yaw
+                self.initial_yaw = ypr[0]
         self.odom_init = True
 
         pos = np.array((self.odom.pose.pose.position.x, self.odom.pose.pose.position.y, self.odom.pose.pose.position.z))
@@ -281,8 +284,8 @@ class YopoNet:
             self.desire_vel = np.array([control_msg.velocity.x, control_msg.velocity.y, control_msg.velocity.z])
             self.desire_acc = np.array([control_msg.acceleration.x, control_msg.acceleration.y, control_msg.acceleration.z])
             if self.lock_yaw:
-                # ERP / 360°: yaw is decoupled from avoidance; hold the initial yaw.
-                control_msg.yaw = self.last_yaw
+                # ERP / 360°: yaw is decoupled from avoidance; hold the initial yaw (captured once).
+                control_msg.yaw = self.initial_yaw
                 control_msg.yaw_dot = 0.0
             else:
                 goal_dir = self.goal - self.desire_pos
@@ -431,7 +434,7 @@ if __name__ == "__main__":
     print("load weight from:", weight)
 
     settings = {'use_tensorrt': args.use_tensorrt,
-                'goal': [50, 0, cfg["fixed_height"]],      # 目标点位置
+                'goal': [0, 0, cfg["fixed_height"]],       # 初始目标点 (0,0,0.8): 起飞后原地悬停, 等遥控器给目标
                 'pitch_angle_deg': -0,   # 相机俯仰角(仰为负)；ERP 全景应保持 0
                 'odom_topic': '/sim/odom',                   # 里程计话题
                 'depth_topic': '/depth_image',               # ERP 深度图话题

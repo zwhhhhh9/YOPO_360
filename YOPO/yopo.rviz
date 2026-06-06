@@ -196,6 +196,14 @@ Visualization Manager:
         dyn_pillars: true
       Queue Size: 100
       Value: true
+    - Class: rviz/Marker
+      Enabled: true
+      Marker Topic: /rc_goal_marker
+      Name: RC_Goal
+      Namespaces:
+        rc_goal: true
+      Queue Size: 100
+      Value: true
   Enabled: true
   Global Options:
     Background Color: 255; 255; 255

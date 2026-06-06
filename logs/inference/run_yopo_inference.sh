@@ -8,6 +8,7 @@ LOG=$WS/logs/inference
 TRIAL=${TRIAL:-17}
 EPOCH=${EPOCH:-20}
 mkdir -p "$LOG"
+export XAUTHORITY=${XAUTHORITY:-/tmp/.Xauthority}   # rviz X11 auth (容器重建若漏设此 env, rviz 会连不上 :1)
 source /opt/ros/noetic/setup.bash
 
 # 1. ROS master
