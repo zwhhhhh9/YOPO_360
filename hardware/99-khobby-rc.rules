@@ -1,0 +1,6 @@
+# KHOBBY KS9300-302 / Reflex RC-controller interface (USB 0b9b:4012)
+# Make the raw-HID node world-readable and give it a stable symlink /dev/rc_khobby.
+# Install:
+#   sudo cp hardware/99-khobby-rc.rules /etc/udev/rules.d/
+#   sudo udevadm control --reload-rules && sudo udevadm trigger
+SUBSYSTEM=="hidraw", ATTRS{idVendor}=="0b9b", ATTRS{idProduct}=="4012", MODE="0666", GROUP="plugdev", SYMLINK+="rc_khobby"

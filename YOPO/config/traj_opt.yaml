@@ -15,20 +15,19 @@ wc: 1.6    # collision    (distance to obstacle)  [safety weight]
 wh: 20.0   # height hold  (keep the local trajectory close to the fixed-height plane)
 
 # dataset: set image_size = primitive_num × downsampling_factor (×32 for ResNet-18) in each axis
-# 4-camera pinhole stitched (left/front/right/back): image_width = horizon_num × 32 = 32 × 32 = 1024,
+# ERP 全景 (改回原来 384x192): image_width = horizon_num × 32 = 12 × 32 = 384,
 # image_height = vertical_num × 32 = 6 × 32 = 192.
 dataset_path: "../dataset"
 image_height: 192
-image_width: 1024
-image_channels: 2     # 0: normalized depth, 1: validity mask (1=valid; pinhole fully valid)
+image_width: 384
+image_channels: 2     # 0: normalized depth, 1: validity mask (1=valid)
 
 # trajectory and primitive param (Note: traj_time = 2 * radio / vel_max) (can be visualized in rviz)
-horizon_num: 32               # 1024 / 32 = 32 feature columns (4 cams × 8 cols)
+horizon_num: 12               # 384 / 32 = 12 feature columns (ERP 全景, 均匀 30° 间隔)
 vertical_num: 6               # 192 / 32 = 6 feature rows
 # --- camera model for anchor placement: MUST match Simulator/src/config/config.yaml [camera] ---
-# Anchors are placed at the per-cell center-ray directions of this 4-camera pinhole rig
-# (see policy/primitive.py). Not the old uniform-ERP spacing.
-camera_model: "multicam_pinhole"   # "multicam_pinhole" | "erp"
+# erp: 旧的均匀角度 anchor 间隔 (与 YOPO_17 训练时一致); multicam_pinhole: 4 相机针孔 rig 的逐格中心射线
+camera_model: "erp"   # "multicam_pinhole" | "erp"
 cam_sub_width: 256                 # each sub-camera width
 cam_yaw_deg: [90.0, 0.0, -90.0, -180.0]  # left, front, right, back
 cam_fx: 128.0
