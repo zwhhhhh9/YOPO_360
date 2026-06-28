@@ -14,3 +14,12 @@ dataset/
 yopo_sim/
 
 !YOPO/saved/YOPO_1/
+
+# Build artifacts
+__pycache__/
+*.pyc
+
+# Inference run logs / captures (keep run_yopo_inference.sh)
+logs/inference/*.log
+logs/inference/*.json
+logs/inference/*.png
