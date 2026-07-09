@@ -34,10 +34,10 @@ attenuation: 0.1
 # 柱子
 width_min: 0.6
 width_max: 1.5
-obstacle_number: 100
+obstacle_number: 50
 # 动态柱子 (仅 sensor_simulator_cuda 推理时生效; dataset_generator 不使用)
 dyn_obs:
-  number: 60           # 动态柱子数量
+  number: 30           # 动态柱子数量
   speed_min: 0.8       # m/s
   speed_max: 1.0       # m/s
   height_min: 1.5      # m

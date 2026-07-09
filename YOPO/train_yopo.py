@@ -4,6 +4,9 @@ import torch
 import random
 import argparse
 import numpy as np
+# Use file-system sharing for DataLoader tensors to avoid the container's small
+# /dev/shm (64MB) causing "DataLoader worker ... Bus error: out of shared memory".
+torch.multiprocessing.set_sharing_strategy('file_system')
 from policy.yopo_trainer import YopoTrainer
 
 

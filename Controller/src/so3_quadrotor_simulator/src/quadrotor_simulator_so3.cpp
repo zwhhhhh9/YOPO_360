@@ -1,4 +1,5 @@
 #include <Eigen/Geometry>
+#include <cmath>
 #include <iomanip>
 #include <nav_msgs/Odometry.h>
 #include <quadrotor_msgs/SO3Command.h>
@@ -419,9 +420,17 @@ odomToMesh(const nav_msgs::Odometry& odom_msg, visualization_msgs::Marker& meshR
 void
 odomToHeightText(const nav_msgs::Odometry& odom_msg,
                  visualization_msgs::Marker& textROS) {
+  const double vx = odom_msg.twist.twist.linear.x;
+  const double vy = odom_msg.twist.twist.linear.y;
+  const double vz = odom_msg.twist.twist.linear.z;
+  const double speed = std::sqrt(vx * vx + vy * vy + vz * vz);
+  const double speed_xy = std::sqrt(vx * vx + vy * vy);
+
   std::ostringstream text_stream;
   text_stream << std::fixed << std::setprecision(2)
-              << "height=" << odom_msg.pose.pose.position.z;
+              << "height=" << odom_msg.pose.pose.position.z << '\n'
+              << "speed=" << speed << " m/s\n"
+              << "speed_xy=" << speed_xy << " m/s";
 
   textROS.header = odom_msg.header;
   textROS.header.frame_id = "world";
@@ -432,6 +441,7 @@ odomToHeightText(const nav_msgs::Odometry& odom_msg,
   textROS.action = visualization_msgs::Marker::ADD;
 
   textROS.pose = odom_msg.pose.pose;
+  textROS.pose.position.x -= 7.0;   // offset the label along world -x
   textROS.pose.position.z += 3.0;
   textROS.pose.orientation.x = 0.0;
   textROS.pose.orientation.y = 0.0;
