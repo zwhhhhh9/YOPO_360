@@ -5,7 +5,7 @@ mask_topic: "/depth_mask"
 lidar_topic: "/lidar_points"
 
 render_depth: true
-depth_fps: 33          # odom 100hz, depth 33hz, 每3帧odom渲染一次
+depth_fps: 33          # 仿真默认33 Hz；实机深度链路独立配置为15 Hz
 
 render_lidar: true
 lidar_fps: 10
@@ -25,7 +25,7 @@ seed: 3
 x_length: 60           # 真正随机范围(XY更大范围处为其镜像)
 y_length: 60
 z_length: 15
-maze_type: 2           # 1: 溶洞 2: 柱子 3:迷宫 5:森林 6:房间 7:墙面  (当前策略支持1,2,5,7)
+maze_type: 5           # 1: 溶洞 2: 柱子 3:迷宫 5:森林 6:房间 7:墙面  (当前策略支持1,2,5,7)
 # 溶洞
 complexity: 0.02       # 复杂度 0.0-0.5
 fill: 0.1              # 填充率 0.0-0.4
@@ -55,7 +55,7 @@ room_number: 4         # 每个方向上的房间数 (房间大小 = x_length / 
 max_windows: 2         # 每面墙最多窗口数
 window_size_min: 2.0
 window_size_max: 2.8
-add_ceiling: 0         # 是否添加天花板
+add_ceiling: 1         # 是否添加天花板
 # 墙面
 wall_width_min: 0.5
 wall_width_max: 6.0
@@ -88,12 +88,13 @@ camera:
   pitch: -0.0                  # 针孔相机俯仰角 (panoramic=true 时被忽略, 强制 0)
 
 lidar:
-  vertical_lines: 16             # 纵向16线
-  vertical_angle_start: -15.0    # 起始垂直角度
-  vertical_angle_end: 15.0       # 结束垂直角度
+  # Mid-360S近似FOV：仿真仍为规则16线，不模拟Livox非重复扫描图案。
+  vertical_lines: 16
+  vertical_angle_start: -7.0
+  vertical_angle_end: 52.0
   horizontal_num: 360            # 水平360点
   horizontal_resolution: 1.0     # 水平分辨率为1度，horizontal_resolution * horizontal_num = 360
-  max_lidar_dist: 20.0
+  max_lidar_dist: 21.0
 
 # 4. 数据收集参数 =============================================================
 save_path: "../dataset/"

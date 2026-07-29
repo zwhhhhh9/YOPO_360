@@ -1,10 +1,14 @@
 <launch>
     <arg name="hover_thrust" default="0.38" />
+    <arg name="max_tilt_deg" default="60.0" />
+    <arg name="control_rate_hz" default="200.0" />
 
     <node pkg="so3_control" type="network_control_node" name="network_controller_node" output="screen">
         <param name="is_simulation" value="false"/>
         <param name="use_disturbance_observer" value="true"/>
         <param name="hover_thrust" value="$(arg hover_thrust)"/>
+        <param name="max_tilt_deg" value="$(arg max_tilt_deg)"/>
+        <param name="control_rate_hz" value="$(arg control_rate_hz)"/>
         <param name="kx_xy" value="5.7"/>
         <param name="kx_z" value="6.2"/>
         <param name="kv_xy" value="3.4"/>
