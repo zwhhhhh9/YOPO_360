@@ -1,0 +1,9 @@
+# X5 leveled-depth experiment: extend look-ahead to 14 m.
+dataset_path: "../dataset_x5_level"
+leveled_depth: true
+depth_max_m: 20.0
+depth_mask_threshold: 127
+velocity: 15.0
+vel_max_train: 15.0
+acc_max_train: 12.0
+radio_range: 7.0

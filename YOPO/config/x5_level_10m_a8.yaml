@@ -1,0 +1,9 @@
+# X5 leveled-depth control profile: exact YOPO_36 planning dynamics.
+dataset_path: "../dataset_x5_level"
+leveled_depth: true
+depth_max_m: 20.0
+depth_mask_threshold: 127
+velocity: 15.0
+vel_max_train: 15.0
+acc_max_train: 8.0
+radio_range: 5.0

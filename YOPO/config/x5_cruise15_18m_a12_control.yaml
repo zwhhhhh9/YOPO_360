@@ -1,0 +1,27 @@
+# Cruise-15 control: 18 m horizon, 12 m/s² acceleration, no mask dropout.
+dataset_path: "../dataset_x5_level"
+leveled_depth: true
+depth_max_m: 20.0
+depth_min_m: 0.04
+depth_mask_threshold: 127
+cruise_target_mps: 15.0
+velocity: 16.0
+vel_max_train: 16.0
+acc_max_train: 12.0
+radio_range: 9.0
+speed_mixture:
+  - [14.0, 16.0, 0.85]
+  - [10.0, 14.0, 0.10]
+  - [0.0, 10.0, 0.05]
+vz_fraction_std: 0.12
+vz_fraction_max: 0.30
+validation_map_index: 4
+mask_augment_enabled: false
+mask_augment_probability: 0.75
+mask_hole_count: [1, 4]
+mask_hole_width_fraction: [0.02, 0.12]
+mask_hole_height_fraction: [0.03, 0.20]
+mask_band_probability: 0.35
+mask_dropout_ratio: [0.05, 0.35]
+mask_min_valid_ratio: 0.60
+mask_fill_mode: "valid_mean"

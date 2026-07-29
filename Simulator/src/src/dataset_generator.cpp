@@ -82,6 +82,26 @@ void printProgressBar(int current, int total, int bar_width = 50)
 
 int main(int argc, char **argv)
 {
+    // X5 training/runtime contract: gravity-leveled depth is the safe default.
+    // Keep an explicit opt-out for legacy body-attitude datasets.
+    bool use_leveled_depth = true;
+    std::string output_path;
+    for (int i = 1; i < argc; ++i) {
+        const std::string arg(argv[i]);
+        if (arg == "--leveled-depth") {
+            use_leveled_depth = true;
+        } else if (arg == "--body-attitude-depth") {
+            use_leveled_depth = false;
+        } else if (arg == "--output" && i + 1 < argc) {
+            output_path = argv[++i];
+        } else {
+            std::cerr << "Unknown argument: " << arg
+                      << "\nUsage: dataset_generator [--leveled-depth|--body-attitude-depth] "
+                         "[--output NEW_DIRECTORY]" << std::endl;
+            return 2;
+        }
+    }
+
     YAML::Node config = YAML::LoadFile(CONFIG_FILE_PATH);
 
     // 1. 相机参数
@@ -133,10 +153,27 @@ int main(int argc, char **argv)
 
     // 3. 数据集参数
     std::string save_path = config["save_path"].as<std::string>();
+    if (!output_path.empty()) {
+        save_path = output_path;
+        if (fs::exists(save_path)) {
+            std::cerr << "Refusing to overwrite existing output directory: "
+                      << save_path << std::endl;
+            return 3;
+        }
+    }
+    if (save_path.empty() || save_path.back() != '/')
+        save_path += '/';
     int env_num = config["env_num"].as<int>();
     int image_num = config["image_num"].as<int>();
     float roll_range = config["roll_range"].as<float>();
     float pitch_range = config["pitch_range"].as<float>();
+    if (use_leveled_depth) {
+        roll_range = 0.0f;
+        pitch_range = 0.0f;
+        std::cout << "Depth frame: gravity-leveled (yaw only)" << std::endl;
+    } else {
+        std::cout << "Depth frame: sampled body attitude" << std::endl;
+    }
     float x_range = config["x_range"].as<float>();
     float y_range = config["y_range"].as<float>();
     float z_min = config["z_range"][0].as<float>();
@@ -228,7 +265,14 @@ int main(int argc, char **argv)
             float yaw = uniform_uniform(generator) * 360.0f;
 
             Eigen::Quaternionf quat = RPY2Quat(roll, pitch, yaw);
-            Eigen::Quaternionf quat_wc = quat * quat_bc;
+            Eigen::Quaternionf quat_wc;
+            if (use_leveled_depth) {
+                const Eigen::Quaternionf quat_wl(
+                    Eigen::AngleAxisf(yaw * M_PI / 180.0f, Eigen::Vector3f::UnitZ()));
+                quat_wc = quat_wl * quat_bc;
+            } else {
+                quat_wc = quat * quat_bc;
+            }
 
             cudaMat::SE3<float> T_wc(quat_wc.w(), quat_wc.x(), quat_wc.y(), quat_wc.z(),
                                      pos.x(), pos.y(), pos.z());
