@@ -1,0 +1,12 @@
+<library path="lib/libyopo_rviz_plugins">
+  <class name="yopo_rviz_plugins/Goal3DTool"
+         type="yopo_rviz_plugins::Goal3DTool"
+         base_class_type="rviz::Tool">
+    <description>Set a 3D navigation goal for YOPO.</description>
+  </class>
+  <class name="yopo_rviz_plugins/FlightStatusPanel"
+         type="yopo_rviz_plugins::FlightStatusPanel"
+         base_class_type="rviz::Panel">
+    <description>Display fixed-position YOPO flight and planner status.</description>
+  </class>
+</library>
