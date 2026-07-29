@@ -1,0 +1,425 @@
+{
+  "format": "yopo-checkpoint-cleanup-v1",
+  "remove_count": 42,
+  "remove_size_bytes": 1991914803,
+  "removed": [
+    {
+      "action": "remove",
+      "config": "x5_level_10m_a8.yaml",
+      "path": "YOPO/saved/YOPO_47/epoch1.pth",
+      "reason": "early 10 m diagnostic",
+      "sha256": "43f0b6fb4837d792637d72424724d372260241c8f5eef18f51d19afd7a977187",
+      "size_bytes": 45273898
+    },
+    {
+      "action": "remove",
+      "config": "x5_level_10m_a8.yaml",
+      "path": "YOPO/saved/YOPO_47/epoch2.pth",
+      "reason": "early 10 m diagnostic",
+      "sha256": "603c59e218073e5fd3eea0885a84f69c235dd8ab0033084bb3849dafe394ea7c",
+      "size_bytes": 45273898
+    },
+    {
+      "action": "remove",
+      "config": "x5_level_10m_a8.yaml",
+      "path": "YOPO/saved/YOPO_47/epoch3.pth",
+      "reason": "early 10 m diagnostic",
+      "sha256": "6a1b5b4ae8ac4bf22d8f6b4e19a4da9f14018bc65b19defd85048f18b16b6f28",
+      "size_bytes": 45273898
+    },
+    {
+      "action": "remove",
+      "config": "x5_level_10m_a8.yaml",
+      "path": "YOPO/saved/YOPO_47/epoch4.pth",
+      "reason": "early 10 m diagnostic",
+      "sha256": "719297c5debf6bc1f02c73db1c70b095e5c9e901f32408522eb22fb24712bdc1",
+      "size_bytes": 45273898
+    },
+    {
+      "action": "remove",
+      "config": "x5_level_10m_a8.yaml",
+      "path": "YOPO/saved/YOPO_47/epoch5.pth",
+      "reason": "early 10 m diagnostic",
+      "sha256": "0438a7bdd440cc8dc5b8e9a2ee868eb602a18f21099ebc704767523a04777d71",
+      "size_bytes": 45273898
+    },
+    {
+      "action": "remove",
+      "config": "x5_level_10m_a8.yaml",
+      "path": "YOPO/saved/YOPO_47/events.out.tfevents.1785133439.DiffRobot.3415.0",
+      "reason": "early 10 m diagnostic",
+      "sha256": "d4429a1b86f6601a2c7962534e25cebfefe7988560bdc0c2f991b5780a905620",
+      "size_bytes": 6324
+    },
+    {
+      "action": "remove",
+      "config": "x5_level_10m_a8.yaml",
+      "path": "YOPO/saved/YOPO_47/events.out.tfevents.1785133530.DiffRobot.3588.0",
+      "reason": "early 10 m diagnostic",
+      "sha256": "9934766015ae1037c86d209d39e7d390e3242b84bbc891f358520153b156f285",
+      "size_bytes": 25076
+    },
+    {
+      "action": "remove",
+      "config": "x5_level_12m_a10.yaml",
+      "path": "YOPO/saved/YOPO_48/epoch1.pth",
+      "reason": "early 12 m diagnostic",
+      "sha256": "4a2bea1db6574e2a1c0d96aa92d80b0b4e0f4f2084887faf04ddb34b8a1d0749",
+      "size_bytes": 45273898
+    },
+    {
+      "action": "remove",
+      "config": "x5_level_12m_a10.yaml",
+      "path": "YOPO/saved/YOPO_48/epoch2.pth",
+      "reason": "early 12 m diagnostic",
+      "sha256": "1c5e8d36cc0fb418dc47ddd6f97633e54fe5a106f758a6863024cdf3ef17cf43",
+      "size_bytes": 45273898
+    },
+    {
+      "action": "remove",
+      "config": "x5_level_12m_a10.yaml",
+      "path": "YOPO/saved/YOPO_48/epoch3.pth",
+      "reason": "early 12 m diagnostic",
+      "sha256": "102fc691706f70069845f85863de6792e4be2f7be08a000b50cb9563b326c01a",
+      "size_bytes": 45273898
+    },
+    {
+      "action": "remove",
+      "config": "x5_level_12m_a10.yaml",
+      "path": "YOPO/saved/YOPO_48/epoch4.pth",
+      "reason": "early 12 m diagnostic",
+      "sha256": "f1ea9aefe8ac897a152c739b11514bfbcb290c91d4b83e6ed228c7382ba046a0",
+      "size_bytes": 45273898
+    },
+    {
+      "action": "remove",
+      "config": "x5_level_12m_a10.yaml",
+      "path": "YOPO/saved/YOPO_48/epoch5.pth",
+      "reason": "early 12 m diagnostic",
+      "sha256": "b80ea79fef43b2f21723e5f90d3e7a7ff17741af7db1eb6ba977d47da829403a",
+      "size_bytes": 45273898
+    },
+    {
+      "action": "remove",
+      "config": "x5_level_12m_a10.yaml",
+      "path": "YOPO/saved/YOPO_48/events.out.tfevents.1785133758.DiffRobot.3870.0",
+      "reason": "early 12 m diagnostic",
+      "sha256": "fbe9235f7b159a9dda1df2bb9ebfd43728ac626586a3d8781105333034951be1",
+      "size_bytes": 31312
+    },
+    {
+      "action": "remove",
+      "config": "x5_level_14m_a12.yaml",
+      "path": "YOPO/saved/YOPO_49/epoch1.pth",
+      "reason": "early 14 m diagnostic",
+      "sha256": "3cc71f1a467bacf4612e80cab04ad6ba9929695476eb1b4fab41e47ef43b0c49",
+      "size_bytes": 45273898
+    },
+    {
+      "action": "remove",
+      "config": "x5_level_14m_a12.yaml",
+      "path": "YOPO/saved/YOPO_49/epoch2.pth",
+      "reason": "early 14 m diagnostic",
+      "sha256": "3c51f95904bfe56a264e5cc0bc93f68aa6495d0058cd7df230ea6ea07ac2e4b0",
+      "size_bytes": 45273898
+    },
+    {
+      "action": "remove",
+      "config": "x5_level_14m_a12.yaml",
+      "path": "YOPO/saved/YOPO_49/epoch3.pth",
+      "reason": "early 14 m diagnostic",
+      "sha256": "446d07323f718dd344a65c24ae6b41d52167e730d5f4ab084e1e268efc8bdfe8",
+      "size_bytes": 45273898
+    },
+    {
+      "action": "remove",
+      "config": "x5_level_14m_a12.yaml",
+      "path": "YOPO/saved/YOPO_49/epoch4.pth",
+      "reason": "early 14 m diagnostic",
+      "sha256": "fd63785ff2b1e73f4ba20188a1849aceffb1ce1b1c3b3079a48538986fd1ac1d",
+      "size_bytes": 45273898
+    },
+    {
+      "action": "remove",
+      "config": "x5_level_14m_a12.yaml",
+      "path": "YOPO/saved/YOPO_49/epoch5.pth",
+      "reason": "early 14 m diagnostic",
+      "sha256": "181cf0b83abeae2cb827352c73d0c87e4d94e9b869c81f289ff0ff5158a549c1",
+      "size_bytes": 45273898
+    },
+    {
+      "action": "remove",
+      "config": "x5_level_14m_a12.yaml",
+      "path": "YOPO/saved/YOPO_49/events.out.tfevents.1785133983.DiffRobot.4150.0",
+      "reason": "early 14 m diagnostic",
+      "sha256": "be34fdee78c0c090c8bee995014ab2150454f1176361c447c5c2604cac74fe76",
+      "size_bytes": 31312
+    },
+    {
+      "action": "remove",
+      "config": "x5_level_16m_a12.yaml",
+      "path": "YOPO/saved/YOPO_50/epoch1.pth",
+      "reason": "closed-loop performance below E4",
+      "sha256": "983d1cbbaf477cfcf039b54f50f86be1299581f3b7608dae932f1b06f01006c3",
+      "size_bytes": 45273898
+    },
+    {
+      "action": "remove",
+      "config": "x5_level_16m_a12.yaml",
+      "path": "YOPO/saved/YOPO_50/epoch2.pth",
+      "reason": "closed-loop performance below E4",
+      "sha256": "ad20e158b9678b34282489494bd7852a3fbe0bb827bd4f24e556cb5ef49ff48f",
+      "size_bytes": 45273898
+    },
+    {
+      "action": "remove",
+      "config": "x5_level_16m_a12.yaml",
+      "path": "YOPO/saved/YOPO_50/epoch3.pth",
+      "reason": "closed-loop performance below E4",
+      "sha256": "851798e7059ffeee99b0944870fd66d9c9a579a2897bddcc9d0c4a53252be819",
+      "size_bytes": 45273898
+    },
+    {
+      "action": "remove",
+      "config": "x5_level_16m_a12.yaml",
+      "path": "YOPO/saved/YOPO_50/epoch4.pth",
+      "reason": "closed-loop performance below E4",
+      "sha256": "a469709ad92a0bb2116197807a598ff643648a50418eec47710e0c6890602fab",
+      "size_bytes": 45273898
+    },
+    {
+      "action": "remove",
+      "config": "x5_level_16m_a12.yaml",
+      "path": "YOPO/saved/YOPO_50/epoch5.pth",
+      "reason": "closed-loop performance below E4",
+      "sha256": "bfed2d0454ba54b556cf0142db2d561cf843d1b9cb6be91451b76e8f43ca5a89",
+      "size_bytes": 45273898
+    },
+    {
+      "action": "remove",
+      "config": "x5_level_16m_a12.yaml",
+      "path": "YOPO/saved/YOPO_50/events.out.tfevents.1785134787.DiffRobot.6225.0",
+      "reason": "closed-loop performance below E4",
+      "sha256": "ccc8d3f1988a1e4d2860578c0b39d2d53b843ce9697e63e84ff5f721a21e5d8c",
+      "size_bytes": 31312
+    },
+    {
+      "action": "remove",
+      "config": "x5_level_18m_a15.yaml",
+      "path": "YOPO/saved/YOPO_51/epoch1.pth",
+      "reason": "closed-loop performance below E4",
+      "sha256": "7d15616e4105ff113dead37002943ee3c9f0bfe6a2fb7ae644e742173cc4a75b",
+      "size_bytes": 45273898
+    },
+    {
+      "action": "remove",
+      "config": "x5_level_18m_a15.yaml",
+      "path": "YOPO/saved/YOPO_51/epoch2.pth",
+      "reason": "closed-loop performance below E4",
+      "sha256": "57af1dc87e7b388929ba3a6c23e63fefeb03269bd721be1af5b9edc8e310d6e2",
+      "size_bytes": 45273898
+    },
+    {
+      "action": "remove",
+      "config": "x5_level_18m_a15.yaml",
+      "path": "YOPO/saved/YOPO_51/epoch3.pth",
+      "reason": "closed-loop performance below E4",
+      "sha256": "21bbcbc76474b27f92698e3c351bfddc65268d96215af6edce84af810d3d091d",
+      "size_bytes": 45273898
+    },
+    {
+      "action": "remove",
+      "config": "x5_level_18m_a15.yaml",
+      "path": "YOPO/saved/YOPO_51/epoch4.pth",
+      "reason": "closed-loop performance below E4",
+      "sha256": "7a30da87b750c8d371d9bf7709850aa1709d5e260a438364d942ce05e5806194",
+      "size_bytes": 45273898
+    },
+    {
+      "action": "remove",
+      "config": "x5_level_18m_a15.yaml",
+      "path": "YOPO/saved/YOPO_51/epoch5.pth",
+      "reason": "closed-loop performance below E4",
+      "sha256": "b903bd1b6f77f8fd85a2f7790405ce58ed3668ee962af084962e4e39e67906bd",
+      "size_bytes": 45273898
+    },
+    {
+      "action": "remove",
+      "config": "x5_level_18m_a15.yaml",
+      "path": "YOPO/saved/YOPO_51/events.out.tfevents.1785135021.DiffRobot.6553.0",
+      "reason": "closed-loop performance below E4",
+      "sha256": "72982305315119a6a61d91fa1a76271c928bb7a391a028dfa7590c4e64e00fef",
+      "size_bytes": 31312
+    },
+    {
+      "action": "remove",
+      "config": "x5_cruise15_18m_a12_mask_wc4.yaml",
+      "path": "YOPO/saved/YOPO_56/epoch10.pth",
+      "reason": "wc=4 reduced speed and still collided",
+      "sha256": "3962ed1616e4aa6c9b7d7cfb4eff91ea3ed2c775527b00a981777a3c15fce6dc",
+      "size_bytes": 135738761
+    },
+    {
+      "action": "remove",
+      "config": "x5_cruise15_18m_a12_mask_wc4.yaml",
+      "path": "YOPO/saved/YOPO_56/events.out.tfevents.1785219130.DiffRobot.51027.0",
+      "reason": "wc=4 reduced speed and still collided",
+      "sha256": "d472d7715033ca6efa8686c7f2c55b33a8a5eedcb90664c9b3a85303dac4e883",
+      "size_bytes": 63054
+    },
+    {
+      "action": "remove",
+      "config": "x5_cruise15_18m_a12_mask_wc3.yaml",
+      "path": "YOPO/saved/YOPO_57/epoch10.pth",
+      "reason": "low-learning-rate branch collided at 50 Hz",
+      "sha256": "d5e9a83a9ada97e16b289c347bc57891f94b9bfc35fdd2fbb8e5bc202783ae7e",
+      "size_bytes": 135738761
+    },
+    {
+      "action": "remove",
+      "config": "x5_cruise15_18m_a12_mask_wc3.yaml",
+      "path": "YOPO/saved/YOPO_57/events.out.tfevents.1785223330.DiffRobot.5539.0",
+      "reason": "low-learning-rate branch collided at 50 Hz",
+      "sha256": "9e6ff05389669490d89136f35c45a9392260ace931a8c07a2cc9c1dba0ff4a14",
+      "size_bytes": 63054
+    },
+    {
+      "action": "remove",
+      "config": "x5_level_18m_a12.yaml",
+      "path": "YOPO/saved/YOPO_52/epoch1.pth",
+      "reason": "intermediate checkpoint; E4 epoch5 retained",
+      "sha256": "b1ada07f83d9820be0edb4b2f409c2070094977bb21c14e6fe3eb00e71a583df",
+      "size_bytes": 45273898
+    },
+    {
+      "action": "remove",
+      "config": "x5_level_18m_a12.yaml",
+      "path": "YOPO/saved/YOPO_52/epoch2.pth",
+      "reason": "intermediate checkpoint; E4 epoch5 retained",
+      "sha256": "812a0a35972eed397df2f3dfdf9cdcc62a03fa7e6c74fd46fcbe9f763ded6f44",
+      "size_bytes": 45273898
+    },
+    {
+      "action": "remove",
+      "config": "x5_level_18m_a12.yaml",
+      "path": "YOPO/saved/YOPO_52/epoch3.pth",
+      "reason": "intermediate checkpoint; E4 epoch5 retained",
+      "sha256": "14c813c6f9819131df39c776fc3922c8b47bd2cb4a38c12ae651b0816bae99ba",
+      "size_bytes": 45273898
+    },
+    {
+      "action": "remove",
+      "config": "x5_level_18m_a12.yaml",
+      "path": "YOPO/saved/YOPO_52/epoch4.pth",
+      "reason": "intermediate checkpoint; E4 epoch5 retained",
+      "sha256": "0a8f21b133568ed3ab2e2168f0910eb724420a619407874438fd149fc91b3d85",
+      "size_bytes": 45273898
+    },
+    {
+      "action": "remove",
+      "config": "x5_cruise15_18m_a12_mask.yaml",
+      "path": "YOPO/saved/YOPO_54/epoch10.pth",
+      "reason": "intermediate checkpoint; epoch30 parent retained",
+      "sha256": "9f8178f40f02696cf9707fbb2b523da6de0b2b2db43ec36749378716018c1c3f",
+      "size_bytes": 135733961
+    },
+    {
+      "action": "remove",
+      "config": "x5_cruise15_18m_a12_mask.yaml",
+      "path": "YOPO/saved/YOPO_54/epoch20.pth",
+      "reason": "intermediate checkpoint; epoch30 parent retained",
+      "sha256": "7c5f1efa7f04151aacc8375ebfb7b4d3838892940e5e05a9a64e777e7ffaa9c3",
+      "size_bytes": 135738825
+    },
+    {
+      "action": "remove",
+      "config": "x5_cruise15_18m_a12_mask_wc3.yaml",
+      "path": "YOPO/saved/YOPO_55/epoch20.pth",
+      "reason": "continuation regressed to two collisions in three complete runs",
+      "sha256": "81b89701700626d239daec99b272feb71acacf3932a71f8405b04cd4f84b30d5",
+      "size_bytes": 135738697
+    }
+  ],
+  "retained": [
+    {
+      "action": "retain",
+      "config": "traj_opt.yaml",
+      "path": "YOPO/saved/YOPO_1/epoch50.pth",
+      "reason": "official historical monocular baseline",
+      "sha256": "09ec31094ed83e09702efc1facf18076564ebbe1afc164960c41036e16ba229f",
+      "size_bytes": 45264872
+    },
+    {
+      "action": "retain",
+      "config": "traj_opt.yaml",
+      "path": "YOPO/saved/YOPO_18/epoch50.pth",
+      "reason": "legacy four-camera historical baseline",
+      "sha256": "333d301cf380a3295a9e525ccf89729c1f39df8d27cd049d95d4da390751ddf5",
+      "size_bytes": 45278837
+    },
+    {
+      "action": "retain",
+      "config": "traj_opt.yaml",
+      "path": "YOPO/saved/YOPO_36/epoch5.pth",
+      "reason": "upstream ERP training checkpoint",
+      "sha256": "dad20ddf775f32c347f9203c2a0090bdc51c650a782ccc60e95c9ec3ed9a7114",
+      "size_bytes": 45273898
+    },
+    {
+      "action": "retain",
+      "config": "traj_opt.yaml",
+      "path": "YOPO/saved/YOPO_36/epoch10.pth",
+      "reason": "upstream ERP training checkpoint",
+      "sha256": "e5a05d50a7c89b43c1f97b4e0648ddf9bc0fd59689a0ad895c8d1cc00a781926",
+      "size_bytes": 45278837
+    },
+    {
+      "action": "retain",
+      "config": "traj_opt.yaml",
+      "path": "YOPO/saved/YOPO_36/epoch15.pth",
+      "reason": "upstream ERP training checkpoint",
+      "sha256": "1b0d08494d542c952758fffea82bdc09328ff99760914dbeb731678214eb0a00",
+      "size_bytes": 45278837
+    },
+    {
+      "action": "retain",
+      "config": "traj_opt.yaml",
+      "path": "YOPO/saved/YOPO_36/epoch20.pth",
+      "reason": "upstream 15 m/s ERP acceptance baseline",
+      "sha256": "023e5398f47b31450f044fb70f45e0b4459b8aa0cc77d41926ee463c203e2e72",
+      "size_bytes": 45278837
+    },
+    {
+      "action": "retain",
+      "config": "x5_level_18m_a12.yaml",
+      "path": "YOPO/saved/YOPO_52/epoch5.pth",
+      "reason": "E4 high-speed baseline",
+      "sha256": "26c056ef3208eac47b1276f50436ffaa5e8bbcdcd2b0075bf645444ca8e21331",
+      "size_bytes": 45273898
+    },
+    {
+      "action": "retain",
+      "config": "x5_cruise15_18m_a12_control.yaml",
+      "path": "YOPO/saved/YOPO_53/epoch10.pth",
+      "reason": "Cruise-15 no-mask control",
+      "sha256": "6da52d61e878e1eecf1a64523281d5eb5dca8c67bf8529858271459315932b21",
+      "size_bytes": 135733961
+    },
+    {
+      "action": "retain",
+      "config": "x5_cruise15_18m_a12_mask.yaml",
+      "path": "YOPO/saved/YOPO_54/epoch30.pth",
+      "reason": "mask-training parent for safety tuning",
+      "sha256": "cf1982dc1b47e270f920f10b27170cb9ab4237b6a11ea66b9b30d66a2a3c63af",
+      "size_bytes": 135738761
+    },
+    {
+      "action": "retain",
+      "config": "x5_cruise15_18m_a12_mask_wc3.yaml",
+      "path": "YOPO/saved/YOPO_55/epoch10.pth",
+      "reason": "best current static-safety candidate",
+      "sha256": "4b5f85f22ef26d0230f6b15000eb010bbb0b8f6c46d4bd573491e81a6b7711b6",
+      "size_bytes": 135738761
+    }
+  ]
+}

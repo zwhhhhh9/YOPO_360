@@ -1,0 +1,12 @@
+{
+  "accepted": false,
+  "candidate": "YOPO_55/epoch10",
+  "collision_free_rate": 0.9,
+  "collision_free_rate_gain": 0.3,
+  "epoch": 10,
+  "parent": "YOPO_54/epoch30",
+  "promote": true,
+  "reason": "collision-free rate improved materially with 0.43% mean steady-speed regression, but the 95% safety target is not yet met",
+  "steady_mean_speed_mps": 15.068649765368832,
+  "steady_speed_ratio_to_parent": 0.9956544437092955
+}

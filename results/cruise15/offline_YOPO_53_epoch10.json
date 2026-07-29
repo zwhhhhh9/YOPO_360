@@ -1,0 +1,23 @@
+{
+  "config": "x5_cruise15_18m_a12_control.yaml",
+  "epoch": 10,
+  "metrics": {
+    "clean": {
+      "score_loss": 0.0507038309931373,
+      "traj_loss": 6.075548454737052
+    },
+    "mask10": {
+      "score_loss": 1.0643452902634938,
+      "traj_loss": 7.187487221681154
+    },
+    "mask20": {
+      "score_loss": 2.0838061353335013,
+      "traj_loss": 8.465982457002005
+    },
+    "mask30": {
+      "score_loss": 2.5256458001259046,
+      "traj_loss": 9.06685780409055
+    }
+  },
+  "trial": 53
+}

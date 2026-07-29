@@ -1,0 +1,11 @@
+{
+  "accepted": false,
+  "candidate": "YOPO_56/epoch10",
+  "collision_free_rate": 0.6666666666666666,
+  "collision_seeds": [1, 5],
+  "epoch": 10,
+  "mean_steady_speed_mps": 14.905861866057961,
+  "promote": false,
+  "reason": "two collisions in six runs and mean steady speed below the 15 m/s target",
+  "runs": 6
+}

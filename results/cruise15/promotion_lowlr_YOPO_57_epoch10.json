@@ -1,0 +1,22 @@
+{
+  "accepted": false,
+  "candidate": "YOPO_57/epoch10",
+  "checkpoint_sha256": "d5e9a83a9ada97e16b289c347bc57891f94b9bfc35fdd2fbb8e5bc202783ae7e",
+  "closed_loop": {
+    "collision_seeds": [2],
+    "complete_runs": 4,
+    "frequency_hz": 50,
+    "invalid_interrupted_runs": [4],
+    "mean_steady_speed_mps": 15.064190425890184,
+    "minimum_clearance_m": 0.09999998959748974
+  },
+  "offline": {
+    "clean_score_ratio_to_parent": 0.8683575388833367,
+    "clean_traj_ratio_to_parent": 0.9986016494244667,
+    "mask30_score_ratio_to_parent": 0.8655327377197476
+  },
+  "parent": "YOPO_55/epoch10",
+  "parent_sha256": "4b5f85f22ef26d0230f6b15000eb010bbb0b8f6c46d4bd573491e81a6b7711b6",
+  "promote": false,
+  "reason": "offline losses improved, but seed2 collided at 50 Hz while the parent completed the same 10-seed set without collision; remaining runs were stopped because the candidate could no longer improve safety"
+}

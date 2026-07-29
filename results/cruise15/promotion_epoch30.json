@@ -1,0 +1,8 @@
+{
+  "epoch": 30,
+  "fault_loss_improvement_ratio": 0.001600577877526471,
+  "promote": false,
+  "reason": "promotion rule not met",
+  "safety_not_degraded": false,
+  "speed_gain_mps": 0.16254026479878014
+}

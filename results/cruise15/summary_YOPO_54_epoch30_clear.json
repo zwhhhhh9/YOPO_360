@@ -1,0 +1,25 @@
+{
+  "accepted": false,
+  "checks": {
+    "complete_30_run_matrix": false,
+    "max_acceleration_at_most_13_2mps2": false,
+    "minimum_clearance_at_least_0_6m": false,
+    "no_unknown_obstacle_collision": true,
+    "obstacle_success_at_least_95pct": false,
+    "steady_cruise_at_least_15_mps": false
+  },
+  "clear_steady_mean_speed_mps": 12.609380012690602,
+  "max_acceleration_mps2": 14.798435120417981,
+  "minimum_clearance_m": null,
+  "obstacle_collision_free_arrival_rate": null,
+  "obstacle_unknown_collision_count": 0,
+  "p95_jerk_mps3_worst_run": 7.8835559464305,
+  "p95_total_ms_worst_run": 2.33647855,
+  "result_dir": "/workspace/YOPO/results/cruise15/YOPO_54/epoch30",
+  "run_count": 3,
+  "scenario_counts": {
+    "clear": 3,
+    "medium": 0,
+    "sparse": 0
+  }
+}
