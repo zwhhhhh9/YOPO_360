@@ -30,7 +30,7 @@
 
 ## 4. 当前推荐
 
-- 本次私有Release和一键Demo统一使用
+- 本次发布Release和一键Demo统一使用
   `YOPO_55/epoch10 + x5_cruise15_18m_a12_mask_wc3.yaml`，避免新克隆环境默认查找
   未发布的YOPO_52权重。
 - `YOPO_52/epoch5 + x5_level_18m_a12.yaml`仍是早期稳定仿真对照，但不再是发布默认。

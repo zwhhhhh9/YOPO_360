@@ -115,11 +115,11 @@ SHA256 4b5f85f22ef26d0230f6b15000eb010bbb0b8f6c46d4bd573491e81a6b7711b6
 
 详细来源和边界见[YOPO_55中文模型卡](docs/MODEL_YOPO55_zh-CN.md)。
 
-私库协作者可使用GitHub CLI下载：
+可使用GitHub CLI从公开Release下载：
 
 ```bash
 gh release download x5-yopo55-e10-20260729 \
-  --repo cn-ryw/YOPO_360 \
+  --repo cn-ryw/YOPO_360_X5_PR \
   --pattern 'YOPO_55_epoch10_x5_cruise15.tar.gz'
 
 tar -xzf YOPO_55_epoch10_x5_cruise15.tar.gz
@@ -138,7 +138,7 @@ sha256sum YOPO/saved/YOPO_55/epoch10.pth
 
 Release网页：
 
-<https://github.com/cn-ryw/YOPO_360/releases/tag/x5-yopo55-e10-20260729>
+<https://github.com/cn-ryw/YOPO_360_X5_PR/releases/tag/x5-yopo55-e10-20260729>
 
 ## 快速演示
 
