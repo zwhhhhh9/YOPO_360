@@ -13,7 +13,9 @@
 #include <cv_bridge/cv_bridge.h>
 #include <visualization_msgs/Marker.h>
 #include <visualization_msgs/MarkerArray.h>
+#include <cmath>
 #include <iostream>
+#include <stdexcept>
 #include <vector>
 #include <yaml-cpp/yaml.h>
 #include "sensor_simulator.cuh"
@@ -27,6 +29,8 @@ class SensorSimulator {
 public:
     SensorSimulator(ros::NodeHandle &nh) : nh_(nh) {
         YAML::Node config = YAML::LoadFile(CONFIG_FILE_PATH);
+        ros::NodeHandle private_nh("~");
+        private_nh.param("use_leveled_depth", use_leveled_depth_, true);
         // 读取camera参数
         camera = new CameraParams();
         camera->fx = config["camera"]["fx"].as<float>();
@@ -62,6 +66,8 @@ public:
         // ERP / yaw-locked: camera frame coincides with body frame; ignore pitch offset.
         if (camera->panoramic) pitch = 0.0f;
         quat_bc = Eigen::AngleAxisf(pitch, Eigen::Vector3f::UnitY());
+        ROS_INFO("Depth frame: %s",
+                 use_leveled_depth_ ? "gravity-leveled (yaw only)" : "body attitude");
 
         // 读取lidar参数
         lidar = new LidarParams();
@@ -75,9 +81,21 @@ public:
         render_lidar = config["render_lidar"].as<bool>();
         render_depth = config["render_depth"].as<bool>();
         float depth_fps = config["depth_fps"].as<float>();
+        private_nh.param("depth_fps", depth_fps, depth_fps);
+        const bool supported_depth_fps =
+            std::abs(depth_fps - 15.0f) < 1e-3f ||
+            std::abs(depth_fps - 33.0f) < 1e-3f ||
+            std::abs(depth_fps - 50.0f) < 1e-3f;
+        if (!supported_depth_fps) {
+            ROS_FATAL(
+                "depth_fps must be one of 15, 33 or 50 Hz, got %.3f",
+                depth_fps);
+            throw std::invalid_argument("invalid depth_fps");
+        }
         float lidar_fps = config["lidar_fps"].as<float>();
         depth_pub_duration = ros::Duration(1 / depth_fps);
         lidar_pub_duration = ros::Duration(1 / lidar_fps);
+        ROS_INFO("Depth publish target: %.1f Hz", depth_fps);
         
         std::string ply_file = config["ply_file"].as<std::string>();
         std::string odom_topic = config["odom_topic"].as<std::string>();
@@ -92,10 +110,28 @@ public:
         int occupy_threshold = config["occupy_threshold"].as<int>();
         pcl_pub = nh.advertise<sensor_msgs::PointCloud2>("mock_map", 1);
         int seed = config["seed"].as<int>();
+        private_nh.param("seed", seed, seed);
         int sizeX = config["x_length"].as<int>();
         int sizeY = config["y_length"].as<int>();
         int sizeZ = config["z_length"].as<int>();
         int type = config["maze_type"].as<int>();
+        private_nh.param("maze_type", type, type);
+        int obstacle_number = config["obstacle_number"].as<int>();
+        private_nh.param("obstacle_number", obstacle_number, obstacle_number);
+        config["obstacle_number"] = obstacle_number;
+        int dynamic_obstacle_number =
+            config["dyn_obs"] && config["dyn_obs"]["number"]
+                ? config["dyn_obs"]["number"].as<int>()
+                : 0;
+        private_nh.param(
+            "dynamic_obstacle_number",
+            dynamic_obstacle_number,
+            dynamic_obstacle_number);
+        if (config["dyn_obs"])
+            config["dyn_obs"]["number"] = dynamic_obstacle_number;
+        ROS_INFO(
+            "Simulator map seed=%d type=%d static_obstacles=%d dynamic_obstacles=%d",
+            seed, type, obstacle_number, dynamic_obstacle_number);
         double scale = 1 / resolution;
         sizeX = sizeX * scale;
         sizeY = sizeY * scale;
@@ -176,8 +212,7 @@ public:
             }
         }
 
-        ros::Time next_depth_pub_time = ros::Time::now();
-        ros::Time next_lidar_pub_time = ros::Time::now();
+        next_lidar_pub_time = ros::Time::now();
 
         // ROS
         image_pub_ = nh_.advertise<sensor_msgs::Image>(depth_topic, 1);
@@ -187,6 +222,8 @@ public:
         if (n_dyn_obs_ > 0)
             dyn_obs_pub_ = nh_.advertise<visualization_msgs::MarkerArray>("dyn_obs_markers", 1);
         odom_sub_ = nh_.subscribe(odom_topic, 1, &SensorSimulator::odomCallback, this, ros::TransportHints().tcpNoDelay());
+        timer_depth_ = nh_.createTimer(
+            depth_pub_duration, &SensorSimulator::timerDepthCallback, this);
         timer_map_   = nh_.createTimer(ros::Duration(1), &SensorSimulator::timerMapCallback, this);
         if (n_dyn_obs_ > 0)
             timer_dyn_viz_ = nh_.createTimer(ros::Duration(0.1), &SensorSimulator::timerDynVizCallback, this);
@@ -201,6 +238,8 @@ public:
 
     void renderDepthCallback(const ros::Time stamp);
 
+    void timerDepthCallback(const ros::TimerEvent&);
+
     void renderLidarCallback(const ros::Time stamp);
 
     void timerMapCallback(const ros::TimerEvent &);
@@ -212,6 +251,8 @@ public:
 private:
     bool render_depth{false};
     bool render_lidar{false};
+    bool use_leveled_depth_{true};
+    bool pose_ready_{false};
     Eigen::Quaternionf quat;
     Eigen::Quaternionf quat_bc, quat_wc;
     Eigen::Vector3f pos;
@@ -237,7 +278,7 @@ private:
     ros::Subscriber odom_sub_;
     ros::Timer timer_depth_, timer_lidar_, timer_map_, timer_dyn_viz_;
 
-    ros::Time next_depth_pub_time, next_lidar_pub_time;
+    ros::Time latest_odom_stamp_, next_lidar_pub_time;
     ros::Duration depth_pub_duration, lidar_pub_duration;
     double depth_time{0.0}, lidar_time{0.0};
     int depth_count{0}, lidar_count{0};
@@ -278,6 +319,14 @@ void SensorSimulator::renderDepthCallback(const ros::Time stamp) {
         cv_mask.toImageMsg(ros_mask);
         mask_pub_.publish(ros_mask);
     }
+}
+
+void SensorSimulator::timerDepthCallback(const ros::TimerEvent&) {
+    if (!pose_ready_)
+        return;
+    const ros::Time stamp =
+        latest_odom_stamp_.isZero() ? ros::Time::now() : latest_odom_stamp_;
+    renderDepthCallback(stamp);
 }
 
 void SensorSimulator::timerMapCallback(const ros::TimerEvent&) {
@@ -378,26 +427,39 @@ void SensorSimulator::odomCallback(const nav_msgs::Odometry::ConstPtr& msg) {
     quat.y() = msg->pose.pose.orientation.y;
     quat.z() = msg->pose.pose.orientation.z;
     quat.w() = msg->pose.pose.orientation.w;
-    quat_wc = quat * quat_bc;
+    quat.normalize();
+
+    if (use_leveled_depth_) {
+        const float qw = quat.w();
+        const float qx = quat.x();
+        const float qy = quat.y();
+        const float qz = quat.z();
+        const float yaw = std::atan2(
+            2.0f * (qw * qz + qx * qy),
+            1.0f - 2.0f * (qy * qy + qz * qz));
+        const Eigen::Quaternionf quat_wl(
+            Eigen::AngleAxisf(yaw, Eigen::Vector3f::UnitZ()));
+        quat_wc = quat_wl * quat_bc;
+        ROS_INFO_THROTTLE(2.0, "Leveled depth enabled: yaw=%.1f deg",
+                          yaw * 180.0f / M_PI);
+    } else {
+        quat_wc = quat * quat_bc;
+    }
 
     pos.x() = msg->pose.pose.position.x;
     pos.y() = msg->pose.pose.position.y;
     pos.z() = msg->pose.pose.position.z;
+    latest_odom_stamp_ = msg->header.stamp;
+    pose_ready_ = true;
 
     ros::Time tnow = ros::Time::now();
 
     // 避免仿真odom消息中断，导致时间差太大
-    if (fabs((tnow - next_depth_pub_time).toSec()) > 10 * depth_pub_duration.toSec())
-        next_depth_pub_time = tnow;
     if (fabs((tnow - next_lidar_pub_time).toSec()) > 10 * lidar_pub_duration.toSec())
         next_lidar_pub_time = tnow;
 
     updateDynObstacles(tnow);
 
-    if (tnow >= next_depth_pub_time){
-        next_depth_pub_time += depth_pub_duration;
-        renderDepthCallback(msg->header.stamp);
-    }
     if (tnow >= next_lidar_pub_time){
         next_lidar_pub_time += lidar_pub_duration;
         renderLidarCallback(msg->header.stamp);

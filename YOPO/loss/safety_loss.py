@@ -17,10 +17,25 @@ class SafetyLoss(nn.Module):
         self.map_expand_max = np.array(cfg['map_expand_max'])
         self.d0 = cfg["d0"]
         self.r = cfg["r"]
+        self.far_weight = float(
+            cfg["safety_far_weight"]
+            if "safety_far_weight" in cfg._data
+            else 0.0
+        )
+        self.far_r = float(
+            cfg["safety_far_r"]
+            if "safety_far_r" in cfg._data
+            else self.r
+        )
 
         self._L = L
         self.sgm_time = cfg["sgm_time"]
-        self.eval_points = 30
+        # 18 m 高速轨迹使用更多采样点可减少细障碍漏采；保留 30 作为旧配置默认值。
+        self.eval_points = int(
+            cfg["safety_loss_eval_points"]
+            if "safety_loss_eval_points" in cfg._data
+            else 30
+        )
         self.device = self._L.device
         self.time_integral = True
 
@@ -103,7 +118,13 @@ class SafetyLoss(nn.Module):
         return cost, dist_query
 
     def cost_function(self, d):
-        return th.exp(-(d - self.d0) / self.r)
+        # 近场项严格保留原 YOPO 指数代价，确保贴障惩罚不因“看得更远”而减弱。
+        near_cost = th.exp(-(d - self.d0) / self.r)
+        if self.far_weight <= 0.0:
+            return near_cost
+        # 小权重、慢衰减的远场项只负责让 3–6 m 净空仍有可学习梯度。
+        far_cost = th.exp(-(d - self.d0) / self.far_r)
+        return near_cost + self.far_weight * far_cost
 
     def get_coefficient_from_derivative(self, Dp, Df, L):
         coefficient = th.zeros(Dp.shape[0], 18, device=self.device)

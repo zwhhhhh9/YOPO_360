@@ -1,0 +1,11 @@
+{
+  "accepted": false,
+  "candidate": "YOPO_55/epoch20",
+  "completed_comparison_runs": 3,
+  "epoch": 20,
+  "invalid_interrupted_runs": [3, 4, 5],
+  "promote": false,
+  "reason": "two collisions occurred in the first three complete runs, already worse than epoch10's one collision in ten runs",
+  "valid_collision_free_rate": 0.3333333333333333,
+  "valid_collision_seeds": [0, 2]
+}

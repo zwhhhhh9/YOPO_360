@@ -11,6 +11,7 @@ Simulator/.catkin_tools/
 
 YOPO/saved/*
 dataset/
+dataset_x5_level/
 yopo_sim/
 
 !YOPO/saved/YOPO_1/
@@ -23,3 +24,32 @@ __pycache__/
 logs/inference/*.log
 logs/inference/*.json
 logs/inference/*.png
+logs/demo/
+
+# Raw per-run ROS logs are reproducible and noisy. Keep structured JSON/CSV
+# evidence and the selected YOPO_55 training log, but leave raw logs local.
+results/**/*.log
+results/**/odom.csv
+!results/cruise15/train_YOPO_55_wc3_epoch10.log
+results/**/controller.log
+results/**/sensor.log
+results/**/planner.log
+results/**/monitor.log
+results/**/roscore.log
+
+# Cruise-15 raw ROS outputs can be large; keep compact evidence.
+results/cruise15/**
+results/safety_static_*/
+results/frequency*/
+!results/cruise15/summary.csv
+!results/cruise15/mask_augmentation_stats.json
+!results/cruise15/offline_*.json
+!results/cruise15/promotion_epoch*.json
+!results/cruise15/promotion_static_*.json
+!results/cruise15/summary_*.json
+!results/cruise15/static_safety_*.json
+!results/cruise15/frequency_safety_*.json
+!results/cruise15/checkpoint_cleanup_*.json
+!results/cruise15/promotion_lowlr_*.json
+!results/cruise15/rejection_*.json
+!results/cruise15/train_YOPO_55_wc3_epoch10.log

@@ -155,19 +155,54 @@ Eigen::Vector3d NetworkControl::get_Q_from_ACC(const Eigen::Vector3d &ref_acc, d
     Eigen::Vector3d force_ = mass_ * ONE_G * Eigen::Vector3d(0, 0, 1);
     force_.noalias() += mass_ * ref_acc;
 
-    // Limit control angle to theta degree
-    double theta = M_PI / 4;
-    double c = cos(theta);
+    // Limit the total thrust-vector tilt from world-up.  This is a controller
+    // feasibility cap, independent of the network acceleration scale.
+    const double theta = max_tilt_deg_ * M_PI / 180.0;
+    const double c = cos(theta);
     Eigen::Vector3d f;
     f.noalias() = force_ - mass_ * ONE_G * Eigen::Vector3d(0, 0, 1);
-    if (Eigen::Vector3d(0, 0, 1).dot(force_ / force_.norm()) < c)
+    const double force_norm = force_.norm();
+    if (force_norm > 1e-6 &&
+        Eigen::Vector3d(0, 0, 1).dot(force_ / force_norm) < c)
     {
-        double nf = f.norm();
-        double A = c * c * nf * nf - f(2) * f(2);
-        double B = 2 * (c * c - 1) * f(2) * mass_ * ONE_G;
-        double C = (c * c - 1) * mass_ * mass_ * ONE_G * ONE_G;
-        double s = (-B + sqrt(B * B - 4 * A * C)) / (2 * A);
-        force_.noalias() = s * f + mass_ * ONE_G * Eigen::Vector3d(0, 0, 1);
+        const double nf = f.norm();
+        const double A = c * c * nf * nf - f(2) * f(2);
+        const double B = 2 * (c * c - 1) * f(2) * mass_ * ONE_G;
+        const double C =
+            (c * c - 1) * mass_ * mass_ * ONE_G * ONE_G;
+        const double discriminant = B * B - 4 * A * C;
+        if (std::abs(A) > 1e-9 && discriminant >= 0.0)
+        {
+            const double s =
+                (-B + std::sqrt(std::max(0.0, discriminant))) / (2 * A);
+            if (std::isfinite(s) && s >= 0.0)
+            {
+                force_.noalias() =
+                    s * f +
+                    mass_ * ONE_G * Eigen::Vector3d(0, 0, 1);
+            }
+            else
+            {
+                ROS_ERROR_THROTTLE(
+                    1.0,
+                    "Tilt limiter produced an invalid scale; commanding hover");
+                force_ = mass_ * ONE_G * Eigen::Vector3d(0, 0, 1);
+            }
+        }
+        else
+        {
+            ROS_ERROR_THROTTLE(
+                1.0,
+                "Tilt limiter reached a degenerate solution; commanding hover");
+            force_ = mass_ * ONE_G * Eigen::Vector3d(0, 0, 1);
+        }
+    }
+    else if (force_norm <= 1e-6)
+    {
+        ROS_ERROR_THROTTLE(
+            1.0,
+            "Requested total force is nearly zero; commanding hover");
+        force_ = mass_ * ONE_G * Eigen::Vector3d(0, 0, 1);
     }
 
     Eigen::Vector3d b1c, b2c, b3c;
@@ -222,13 +257,24 @@ Eigen::Vector3d NetworkControl::pub_SO3_command(Eigen::Vector3d ref_acc, double 
     return acc_actual;
 }
 
-void NetworkControl::limite_acc(Eigen::Vector3d &acc){
-    return;
-    double max_norm = 10.0;
-    double norm = acc.norm();
-    if (norm > max_norm) {
-        acc = acc / norm * max_norm;
+bool NetworkControl::limite_acc(Eigen::Vector3d &acc){
+    if (!acc.allFinite()) {
+        ROS_ERROR_THROTTLE(
+            1.0,
+            "Rejected non-finite acceleration command; switching to hover");
+        acc.setZero();
+        return false;
     }
+    double norm = acc.norm();
+    if (norm > max_acc_norm_) {
+        ROS_WARN_THROTTLE(
+            1.0,
+            "Acceleration command limited from %.2f to %.2f m/s^2",
+            norm,
+            max_acc_norm_);
+        acc = acc / norm * max_acc_norm_;
+    }
+    return true;
 }
 
 void NetworkControl::network_cmd_callback(const quadrotor_msgs::PositionCommand::ConstPtr &cmd)
@@ -247,9 +293,20 @@ void NetworkControl::network_cmd_callback(const quadrotor_msgs::PositionCommand:
     des_pos_ = Eigen::Vector3d(cmd->position.x, cmd->position.y, cmd->position.z);
     des_vel_ = Eigen::Vector3d(cmd->velocity.x, cmd->velocity.y, cmd->velocity.z);
     Eigen::Vector3d des_acc = Eigen::Vector3d(cmd->acceleration.x, cmd->acceleration.y, cmd->acceleration.z);
-    limite_acc(des_acc);
+    const bool acceleration_valid = limite_acc(des_acc);
 
     double des_yaw = cmd->yaw;
+
+    if (!acceleration_valid)
+    {
+        des_pos_ = cur_pos_;
+        des_vel_.setZero();
+        des_acc.setZero();
+        const Eigen::Vector3d att_acc = publishHoverSO3Command(
+            des_pos_, des_vel_, des_acc, cur_yaw_, 0.0);
+        last_des_acc_ = att_acc;
+        return;
+    }
     
     disturbance_observer_.HGDO_ext_force_ob(last_des_acc_, cur_vel_, dis_acc_);
     // ROS_INFO_THROTTLE(0.5, "dis_acc: %.3f, %.3f, %.3f", dis_acc_.x(), dis_acc_.y(), dis_acc_.z());
@@ -262,6 +319,7 @@ void NetworkControl::network_cmd_callback(const quadrotor_msgs::PositionCommand:
             att_acc = des_acc - dis_acc_;
         else
             att_acc = des_acc;
+        limite_acc(att_acc);
         att_acc = pub_SO3_command(att_acc, des_yaw, cur_yaw_);
         // std::cout<<"acc: "<<des_acc.transpose()<<"   yaw:"<<des_yaw<<std::endl;
         if (record_log_)

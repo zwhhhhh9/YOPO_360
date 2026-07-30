@@ -1,0 +1,23 @@
+{
+  "config": "x5_cruise15_18m_a12_mask_wc3_r075_s60.yaml",
+  "epoch": 5,
+  "metrics": {
+    "clean": {
+      "score_loss": 0.0274320131731936,
+      "traj_loss": 7.1781446521098795
+    },
+    "mask10": {
+      "score_loss": 0.027982341739772938,
+      "traj_loss": 7.178713729748359
+    },
+    "mask20": {
+      "score_loss": 0.028287782438266545,
+      "traj_loss": 7.1790072826238776
+    },
+    "mask30": {
+      "score_loss": 0.029110679638016827,
+      "traj_loss": 7.179813065590003
+    }
+  },
+  "trial": 59
+}

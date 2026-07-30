@@ -1,0 +1,15 @@
+# E4: isolate acceleration at the 18 m look-ahead distance.
+dataset_path: "../dataset_x5_level"
+leveled_depth: true
+depth_max_m: 20.0
+depth_mask_threshold: 127
+velocity: 15.0
+vel_max_train: 15.0
+acc_max_train: 12.0
+radio_range: 9.0
+speed_mixture:
+  - [12.0, 16.0, 0.60]
+  - [8.0, 12.0, 0.25]
+  - [0.0, 8.0, 0.15]
+vz_fraction_std: 0.12
+vz_fraction_max: 0.30

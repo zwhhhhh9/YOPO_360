@@ -2,6 +2,7 @@
 #define NETWORK_CONTROL_H_
 
 #include <Eigen/Eigen>
+#include <cmath>
 #include <math.h>
 #include <nav_msgs/Odometry.h>
 #include <sensor_msgs/Imu.h>
@@ -21,6 +22,7 @@
 #include <thread>
 #include <mutex>
 #include <algorithm> 
+#include <stdexcept>
 
 #define ONE_G 9.81
 
@@ -31,18 +33,48 @@ public:
         nh_ = node;
 
         so3_controller_.setMass(mass_);
-        disturbance_observer_ = HGDO(control_dt_);
 
         nh_.param("is_simulation", is_simulation_, false);
+        nh_.param("control_rate_hz", control_rate_hz_, 200.0);
+        if (!std::isfinite(control_rate_hz_) || control_rate_hz_ <= 0.0) {
+            ROS_FATAL(
+                "control_rate_hz must be a positive finite number, got %.6f",
+                control_rate_hz_);
+            throw std::invalid_argument("invalid control_rate_hz");
+        }
+        control_dt_ = 1.0 / control_rate_hz_;
+        disturbance_observer_ = HGDO(control_dt_);
+        ROS_INFO(
+            "Network control target rate: %.3f Hz (dt %.6f s)",
+            control_rate_hz_,
+            control_dt_);
         nh_.param("use_disturbance_observer", use_disturbance_observer_, false);
         nh_.param("hover_thrust", hover_thrust_, 0.4);
         nh_.param("kx_xy", kx_xy, 5.7);
         nh_.param("kx_z", kx_z, 6.2);
         nh_.param("kv_xy", kv_xy, 3.4);
         nh_.param("kv_z", kv_z, 4.0);
+        nh_.param("max_acc_norm", max_acc_norm_, 25.0);
+        nh_.param("max_tilt_deg", max_tilt_deg_, 60.0);
         nh_.param("record_log", record_log_, false);
         nh_.param("logger_file_name", logger_file_name, std::string("/home/lu/"));
         printf("kx: (%f, %f, %f), kv: (%f, %f, %f) \n", kx_xy, kx_xy, kx_z, kv_xy, kv_xy, kv_z);
+        if (!std::isfinite(max_acc_norm_) || max_acc_norm_ <= 0.0) {
+            ROS_WARN(
+                "Invalid max_acc_norm %.3f; using the safe default 25.0 m/s^2",
+                max_acc_norm_);
+            max_acc_norm_ = 25.0;
+        }
+        ROS_INFO("Network control acceleration hard cap: %.2f m/s^2", max_acc_norm_);
+        if (!std::isfinite(max_tilt_deg_) ||
+            max_tilt_deg_ <= 0.0 ||
+            max_tilt_deg_ > 60.0) {
+            ROS_WARN(
+                "Invalid max_tilt_deg %.3f; using the safe default 60.0 deg",
+                max_tilt_deg_);
+            max_tilt_deg_ = 60.0;
+        }
+        ROS_INFO("Network control attitude tilt cap: %.2f deg", max_tilt_deg_);
 
         so3_command_pub_ = nh_.advertise<quadrotor_msgs::SO3Command>("so3_cmd", 10);
         position_cmd_sub_ = nh_.subscribe("position_cmd", 1, &NetworkControl::network_cmd_callback, this, ros::TransportHints().tcpNoDelay());
@@ -71,8 +103,11 @@ private:
     std::mutex mutex_;
 
     double mass_ = 0.98;
-    double control_dt_ = 0.02;
+    double control_rate_hz_ = 200.0;
+    double control_dt_ = 1.0 / 200.0;
     double hover_thrust_ = 0.4;
+    double max_acc_norm_ = 25.0;
+    double max_tilt_deg_ = 60.0;
     double kx_xy, kx_z, kv_xy, kv_z;
     
     double cur_yaw_ = 0;
@@ -116,7 +151,7 @@ private:
 
     Eigen::Vector3d pub_SO3_command(Eigen::Vector3d ref_acc, double ref_yaw, double cur_yaw);
 
-    void limite_acc(Eigen::Vector3d &acc);
+    bool limite_acc(Eigen::Vector3d &acc);
 
     void network_cmd_callback(const quadrotor_msgs::PositionCommand::ConstPtr &cmd);
 

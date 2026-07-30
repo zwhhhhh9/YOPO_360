@@ -1,0 +1,52 @@
+{
+  "conclusion": "wc=3.0 at epoch10 is the best single-parameter candidate, but 90% collision-free is below the 95% gate and is not approved for real flight",
+  "evaluation": {
+    "duration_s": 60,
+    "ground_exclusion_height_m": 0.15,
+    "minimum_evaluation_altitude_m": 0.5,
+    "scenario": "static sparse pillars",
+    "vehicle_horizontal_safety_radius_m": 0.6
+  },
+  "experiments": [
+    {
+      "candidate": "YOPO_54/epoch30",
+      "collision_free_rate": 0.6,
+      "collision_seeds": [0, 1, 5, 8],
+      "mean_steady_speed_mps": 15.134417089732068,
+      "runs": 10,
+      "wc": 2.0
+    },
+    {
+      "candidate": "YOPO_55/epoch10",
+      "collision_free_rate": 0.9,
+      "collision_seeds": [6],
+      "mean_steady_speed_mps": 15.068649765368832,
+      "runs": 10,
+      "wc": 3.0
+    },
+    {
+      "candidate": "YOPO_55/epoch20",
+      "collision_free_rate": 0.3333333333333333,
+      "collision_seeds": [0, 2],
+      "mean_steady_speed_mps": 15.077768197622257,
+      "note": "stopped after three complete runs because it could no longer outperform epoch10; interrupted seed3-5 runs are invalid",
+      "runs": 3,
+      "wc": 3.0
+    },
+    {
+      "candidate": "YOPO_56/epoch10",
+      "collision_free_rate": 0.6666666666666666,
+      "collision_seeds": [1, 5],
+      "mean_steady_speed_mps": 14.905861866057961,
+      "note": "stopped after the second collision because it could no longer outperform wc3 epoch10",
+      "runs": 6,
+      "wc": 4.0
+    }
+  ],
+  "speed_contract": {
+    "acc_max_train_mps2": 12.0,
+    "cruise_target_mps": 15.0,
+    "planning_velocity_cap_mps": 16.0,
+    "planning_terminal_distance_m": 18.0
+  }
+}

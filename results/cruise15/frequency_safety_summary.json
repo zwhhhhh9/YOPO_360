@@ -1,0 +1,48 @@
+{
+  "candidate": "YOPO_55/epoch10",
+  "conclusion": "Historical 33/50 Hz evidence is retained, but neither is approved for real flight; 15 Hz is now the primary real-hardware gate and replanning is driven by every accepted depth frame",
+  "experiments": [
+    {
+      "collision_free_rate": 0.9,
+      "collision_seeds": [6],
+      "depth_target_hz": 33,
+      "drop_pct_worst_run": 0.900901,
+      "mean_replan_hz": 32.97318109990918,
+      "mean_steady_speed_mps": 15.074360708424702,
+      "minimum_clearance_m": 0.19999997919497947,
+      "minimum_center_to_obstacle_m": 0.19999997919497947,
+      "minimum_surface_clearance_m": -0.4000000208050205,
+      "runs": 10,
+      "successful_arrivals": 9,
+      "worst_max_acceleration_mps2": 13.529881759645702,
+      "worst_p95_total_ms": 2.4344683000000003
+    },
+    {
+      "collision_free_rate": 1.0,
+      "collision_seeds": [],
+      "depth_target_hz": 50,
+      "drop_pct_worst_run": 0.595238,
+      "mean_replan_hz": 49.9157127858721,
+      "mean_steady_speed_mps": 15.067945719469815,
+      "minimum_clearance_m": 0.600000006729196,
+      "minimum_center_to_obstacle_m": 0.600000006729196,
+      "minimum_surface_clearance_m": 6.729196089683143e-09,
+      "runs": 10,
+      "successful_arrivals": 9,
+      "worst_max_acceleration_mps2": 519.0499655235324,
+      "worst_p95_total_ms": 2.2364375499999998
+    }
+  ],
+  "frequency_decision": {
+    "default_changed": false,
+    "primary_acceptance_hz": 15,
+    "supported_depth_hz": [15, 33, 50],
+    "reason": "15 Hz must pass the full static safety, terminal-stop, speed and acceleration contract before the default changes from 33 Hz"
+  },
+  "runtime_contract": {
+    "control_hz": 50,
+    "odom_hz": 100,
+    "planning_velocity_cap_mps": 16.0,
+    "target_cruise_mps": 15.0
+  }
+}

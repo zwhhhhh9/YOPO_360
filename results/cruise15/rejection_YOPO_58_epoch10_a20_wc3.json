@@ -1,0 +1,49 @@
+{
+  "candidate": "YOPO_58/epoch10",
+  "config": "x5_cruise15_18m_a20_mask_wc3.yaml",
+  "decision": "reject_and_delete_checkpoints",
+  "parent": {
+    "checkpoint": "YOPO_55/epoch10",
+    "sha256": "4b5f85f22ef26d0230f6b15000eb010bbb0b8f6c46d4bd573491e81a6b7711b6"
+  },
+  "checkpoints": [
+    {
+      "path": "YOPO/saved/YOPO_58/epoch5.pth",
+      "bytes": 135738858,
+      "sha256": "6849d4e6323883fb6d662f726e5fbe0cbed41512300f43e2ad452ebfa84be794"
+    },
+    {
+      "path": "YOPO/saved/YOPO_58/epoch10.pth",
+      "bytes": 135739145,
+      "sha256": "1d28e17478fb528eba7bd8b3504d90b27c43a8894016cf39d187f0e634855818"
+    }
+  ],
+  "offline": {
+    "clean_traj_loss": 7.759355864463708,
+    "clean_score_loss": 0.06184626795882837,
+    "clean_traj_ratio_to_parent": 0.997070512836628,
+    "clean_score_ratio_to_parent": 1.0289319357364988,
+    "mask10_score_ratio_to_parent": 1.0169383049324368,
+    "mask20_score_ratio_to_parent": 1.0050456633489016,
+    "mask30_score_ratio_to_parent": 0.9955050455720701
+  },
+  "closed_loop_15hz_seed3_clear": {
+    "steady_mean_speed_mps": 13.63456545469269,
+    "exact_goal_reached": false,
+    "near_goal_safe_stop": true,
+    "minimum_goal_distance_m": 2.1724779192545225,
+    "p95_acceleration_mps2": 9.407436248497188,
+    "max_acceleration_mps2": 14.435446871502098,
+    "max_commanded_acceleration_mps2": 25.0,
+    "mean_depth_input_hz": 14.49524015614618,
+    "mean_replan_hz": 14.49524015614618,
+    "max_dropped_depth_pct": 0.0,
+    "p95_total_ms": 2.593994
+  },
+  "failed_gates": [
+    "steady cruise speed was below 15 m/s",
+    "the exact goal was not reached",
+    "Mask10 and Mask20 offline score losses were worse than YOPO_55/epoch10"
+  ],
+  "continuation": "Do not train epoch20 and do not run the full promotion matrix."
+}

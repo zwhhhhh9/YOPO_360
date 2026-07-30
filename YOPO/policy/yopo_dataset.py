@@ -5,14 +5,22 @@ import torch
 import numpy as np
 from torch.utils.data import Dataset, DataLoader
 from scipy.spatial.transform import Rotation as R
-from sklearn.model_selection import train_test_split
 sys.path.append(os.path.abspath(os.path.join(os.path.dirname(__file__), "..")))
 from config.config import cfg
+from policy.depth_mask import (
+    fill_invalid_depth,
+    mask_augmentation_settings,
+    structured_mask_dropout,
+    valid_depth_mask,
+)
 
 
 class YOPODataset(Dataset):
-    def __init__(self, mode='train', val_ratio=0.1):
+    def __init__(self, mode='train', val_ratio=0.1, mask_stress_ratio=None):
         super(YOPODataset, self).__init__()
+        self.mode = mode
+        self.mask_stress_ratio = mask_stress_ratio
+        self._mask_rng = None
         # image params
         self.height = int(cfg["image_height"])
         self.width = int(cfg["image_width"])
@@ -26,13 +34,34 @@ class YOPODataset(Dataset):
             self.vx_logmorm_sigma = np.log(cfg["vx_std_unit"])
         self.v_mean = np.array([cfg["vx_mean_unit"], cfg["vy_mean_unit"], cfg["vz_mean_unit"]])
         self.v_std = np.array([cfg["vx_std_unit"], cfg["vy_std_unit"], cfg["vz_std_unit"]])
+        self.speed_mixture = (
+            list(cfg["speed_mixture"])
+            if "speed_mixture" in cfg._data else None
+        )
+        self.vz_fraction_std = float(
+            cfg["vz_fraction_std"]
+            if "vz_fraction_std" in cfg._data else 0.12
+        )
+        self.vz_fraction_max = float(
+            cfg["vz_fraction_max"]
+            if "vz_fraction_max" in cfg._data else 0.30
+        )
         self.a_mean = np.array([cfg["ax_mean_unit"], cfg["ay_mean_unit"], cfg["az_mean_unit"]])
         self.a_std = np.array([cfg["ax_std_unit"], cfg["ay_std_unit"], cfg["az_std_unit"]])
+        self.acceleration_mixture = (
+            list(cfg["acceleration_mixture"])
+            if "acceleration_mixture" in cfg._data else None
+        )
         self.goal_length = cfg['goal_length']
         self.fixed_height = cfg["fixed_height"]
         self.goal_pitch_std = cfg["goal_pitch_std"]
         self.goal_yaw_std = cfg["goal_yaw_std"]
         self.goal_yaw_uniform = bool(cfg["goal_yaw_uniform"]) if "goal_yaw_uniform" in cfg._data else False
+        self.mask_settings = mask_augmentation_settings(cfg)
+        self.validation_map_index = (
+            int(cfg["validation_map_index"])
+            if "validation_map_index" in cfg._data else None
+        )
         if mode == 'train': self.print_data()
 
         # dataset
@@ -61,19 +90,38 @@ class YOPODataset(Dataset):
             positions = states[:, 0:3]
             quaternions = states[:, 3:7]
 
-            file_names_train, file_names_val, positions_train, positions_val, quaternions_train, quaternions_val = train_test_split(
-                image_file_names, positions, quaternions, test_size=val_ratio, random_state=0)
+            if self.validation_map_index is not None:
+                use_folder = (
+                    mode == "valid" and data_idx == self.validation_map_index
+                ) or (
+                    mode == "train" and data_idx != self.validation_map_index
+                )
+                if not use_folder:
+                    continue
+                selected_names = image_file_names
+                selected_positions = positions
+                selected_quaternions = quaternions
+            else:
+                # Legacy deterministic image split for old profiles.
+                indices = np.arange(len(image_file_names))
+                split_rng = np.random.default_rng(data_idx)
+                split_rng.shuffle(indices)
+                val_count = max(1, int(round(len(indices) * val_ratio)))
+                selected = indices[-val_count:] if mode == "valid" else indices[:-val_count]
+                selected_names = [image_file_names[index] for index in selected]
+                selected_positions = positions[selected]
+                selected_quaternions = quaternions[selected]
 
             if mode == 'train':
-                self.img_list.extend(file_names_train)
-                self.positions = np.vstack((self.positions, positions_train.astype(np.float32)))
-                self.quaternions = np.vstack((self.quaternions, quaternions_train.astype(np.float32)))
-                self.map_idx.extend([data_idx] * len(file_names_train))
+                self.img_list.extend(selected_names)
+                self.positions = np.vstack((self.positions, selected_positions.astype(np.float32)))
+                self.quaternions = np.vstack((self.quaternions, selected_quaternions.astype(np.float32)))
+                self.map_idx.extend([data_idx] * len(selected_names))
             elif mode == 'valid':
-                self.img_list.extend(file_names_val)
-                self.positions = np.vstack((self.positions, positions_val.astype(np.float32)))
-                self.quaternions = np.vstack((self.quaternions, quaternions_val.astype(np.float32)))
-                self.map_idx.extend([data_idx] * len(file_names_val))
+                self.img_list.extend(selected_names)
+                self.positions = np.vstack((self.positions, selected_positions.astype(np.float32)))
+                self.quaternions = np.vstack((self.quaternions, selected_quaternions.astype(np.float32)))
+                self.map_idx.extend([data_idx] * len(selected_names))
             else:
                 raise ValueError(f"Invalid mode {mode}. Choose from 'train', 'valid'.")
 
@@ -82,7 +130,6 @@ class YOPODataset(Dataset):
         print(f"{'Positions'   :<12} | Count: {self.positions.shape[0]:<3} |  Shape: {self.positions.shape[1]}")
         print(f"{'Quaternions' :<12} | Count: {self.quaternions.shape[0]:<3} |  Shape: {self.quaternions.shape[1]}")
         print("==================================================")
-
     def __len__(self):
         return len(self.img_list)
 
@@ -99,11 +146,52 @@ class YOPODataset(Dataset):
             mask_path = depth_path[:-4] + "_m.png"
             # pinhole multicam has no mask files -> treat the whole frame as valid (mask = 1)
             mask_raw = cv2.imread(mask_path, -1) if os.path.exists(mask_path) else None
-            if mask_raw is None:
-                mask = np.ones_like(depth, dtype=np.float32)
-            else:
-                mask = cv2.resize(mask_raw, (self.width, self.height), interpolation=cv2.INTER_NEAREST).astype(np.float32)
-                mask = (mask > 127).astype(np.float32)
+            if mask_raw is not None:
+                mask_raw = cv2.resize(
+                    mask_raw,
+                    (self.width, self.height),
+                    interpolation=cv2.INTER_NEAREST,
+                )
+            minimum_depth = float(
+                cfg._data.get("depth_min_m", 0.04)
+            ) / float(cfg["depth_max_m"])
+            mask = valid_depth_mask(
+                depth,
+                mask_raw,
+                threshold=int(cfg["depth_mask_threshold"]),
+                minimum_depth=minimum_depth,
+            )
+            if self.mask_stress_ratio is not None:
+                stress_settings = dict(self.mask_settings)
+                stress_settings.update(
+                    enabled=True,
+                    probability=1.0,
+                    dropout_ratio=[
+                        float(self.mask_stress_ratio),
+                        float(self.mask_stress_ratio),
+                    ],
+                )
+                mask, _ = structured_mask_dropout(
+                    mask,
+                    stress_settings,
+                    rng=np.random.default_rng(item),
+                )
+            elif self.mode == "train":
+                if self._mask_rng is None:
+                    worker = torch.utils.data.get_worker_info()
+                    worker_seed = (
+                        worker.seed if worker is not None else torch.initial_seed()
+                    )
+                    self._mask_rng = np.random.default_rng(
+                        worker_seed % (2 ** 32)
+                    )
+                mask, _ = structured_mask_dropout(
+                    mask, self.mask_settings, rng=self._mask_rng
+                )
+            depth = fill_invalid_depth(
+                depth, mask, mode=self.mask_settings["fill_mode"]
+            )
+            mask = mask.astype(np.float32)
             image = np.stack([depth, mask], axis=0)  # [2, H, W]
         else:
             image = np.expand_dims(depth, axis=0)  # [1, H, W]
@@ -116,11 +204,22 @@ class YOPODataset(Dataset):
         R_Bw = R.from_euler('ZYX', [0, euler_angles[1], euler_angles[2]], degrees=False).inv()
 
         # 2. get random vel, acc in the direction of the quadrotor
-        vel_w, acc_w = self._get_random_state()
+        if self.mode == "valid":
+            # Clean and all stress loaders must evaluate exactly the same
+            # state/goal sample for a given image.
+            random_state = np.random.get_state()
+            np.random.seed(item)
+            try:
+                vel_w, acc_w = self._get_random_state()
+                goal_w = self._get_random_goal(self.positions[item, 2])
+            finally:
+                np.random.set_state(random_state)
+        else:
+            vel_w, acc_w = self._get_random_state()
+            goal_w = self._get_random_goal(self.positions[item, 2])
         vel_b, acc_b = R_Bw.apply(vel_w), R_Bw.apply(acc_w)
 
         # 3. generate random goal in front of the quadrotor
-        goal_w = self._get_random_goal(self.positions[item, 2])
         goal_b = R_Bw.apply(goal_w)
 
         random_obs = np.hstack((vel_b, acc_b, goal_b)).astype(np.float32)
@@ -129,7 +228,28 @@ class YOPODataset(Dataset):
         return image, self.positions[item], rot_wb, random_obs, self.map_idx[item]
 
     def _get_random_state(self):
-        if self.vx_isotropic:
+        if self.speed_mixture:
+            probabilities = np.asarray(
+                [float(item[2]) for item in self.speed_mixture],
+                dtype=np.float64,
+            )
+            probabilities /= probabilities.sum()
+            bin_id = np.random.choice(len(self.speed_mixture), p=probabilities)
+            speed_min, speed_max, _ = self.speed_mixture[bin_id]
+            speed = np.random.uniform(float(speed_min), float(speed_max))
+            yaw = np.random.uniform(-np.pi, np.pi)
+            vz_fraction = np.clip(
+                np.random.normal(0.0, self.vz_fraction_std),
+                -self.vz_fraction_max,
+                self.vz_fraction_max,
+            )
+            horizontal_fraction = np.sqrt(1.0 - vz_fraction ** 2)
+            vel = speed * np.array([
+                horizontal_fraction * np.cos(yaw),
+                horizontal_fraction * np.sin(yaw),
+                vz_fraction,
+            ])
+        elif self.vx_isotropic:
             # Isotropic horizontal velocity: vx, vy ~ N(0, std), vz ~ N(0, std_z).
             # Combined norm clamped to 1.2*vel_max to avoid outliers.
             while True:
@@ -147,11 +267,33 @@ class YOPODataset(Dataset):
                 if np.linalg.norm(vel) < 1.2 * self.vel_max:
                     break
 
-        while True:
-            acc = self.acc_max * (self.a_mean + self.a_std * np.random.randn(3))
-            if np.linalg.norm(acc) < 1.2 * self.acc_max:  # avoid outliers
-                break
+        acc = self._sample_acceleration()
         return vel, acc
+
+    def _sample_acceleration(self):
+        if self.acceleration_mixture:
+            probabilities = np.asarray(
+                [float(item[2]) for item in self.acceleration_mixture],
+                dtype=np.float64,
+            )
+            probabilities /= probabilities.sum()
+            bin_id = np.random.choice(
+                len(self.acceleration_mixture), p=probabilities
+            )
+            minimum, maximum, _ = self.acceleration_mixture[bin_id]
+            magnitude = np.random.uniform(float(minimum), float(maximum))
+            while True:
+                direction = self.a_std * np.random.randn(3)
+                norm = np.linalg.norm(direction)
+                if norm > 1e-9:
+                    return magnitude * direction / norm
+
+        while True:
+            acc = self.acc_max * (
+                self.a_mean + self.a_std * np.random.randn(3)
+            )
+            if np.linalg.norm(acc) < 1.2 * self.acc_max:
+                return acc
 
     def _get_random_goal(self, current_height):
         goal_pitch_angle = np.random.normal(0.0, self.goal_pitch_std)
@@ -162,16 +304,28 @@ class YOPODataset(Dataset):
         goal_pitch_angle, goal_yaw_angle = np.radians(goal_pitch_angle), np.radians(goal_yaw_angle)
         goal_w_dir = np.array([np.cos(goal_yaw_angle) * np.cos(goal_pitch_angle),
                                np.sin(goal_yaw_angle) * np.cos(goal_pitch_angle), np.sin(goal_pitch_angle)])
-        # 10% probability to generate a nearby goal (× goal_length is actual length)
+        # 保持原版YOPO的近目标采样：10%概率把目标距离缩放到0～完整规划距离。
         random_near = np.random.rand()
-        goal_scale = random_near * 10 if random_near < 0.1 else 1.0
         if random_near < 0.1:
-            goal_w_dir = goal_scale * goal_w_dir
+            goal_w_dir = random_near * 10.0 * goal_w_dir
         horizontal_goal = self.goal_length * goal_w_dir
         horizontal_goal[2] = self.fixed_height - current_height
         return horizontal_goal
 
     def print_data(self):
+        if self.speed_mixture:
+            print("----------------- Sampling State --------------------")
+            print("| Total speed mixture (m/s)                         |")
+            for speed_min, speed_max, probability in self.speed_mixture:
+                print(f"| {float(speed_min):>4.1f}~{float(speed_max):<4.1f} : "
+                      f"{100.0 * float(probability):>5.1f}%"
+                      f"{'':>29} |")
+            print(f"| Horizontal yaw: Uniform(-180, 180) deg; "
+                  f"|vz|/|v| <= {self.vz_fraction_max:.2f} |")
+            print("| Acceleration remains non-zero Gaussian with norm cap |")
+            print("-----------------------------------------------------")
+            return
+
         v_lower = self.vel_max * (self.v_mean - 2 * self.v_std)
         v_upper = self.vel_max * (self.v_mean + 2 * self.v_std)
         if not self.vx_isotropic:

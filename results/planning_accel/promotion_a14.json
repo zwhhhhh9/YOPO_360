@@ -1,0 +1,36 @@
+{
+  "candidate": "a14",
+  "checkpoint": "YOPO/saved/YOPO_65/epoch10.pth",
+  "checkpoint_sha256": "33c4582646b874d272720ce9a95bf9e090d3938a1b5f91b5d6a7f82fcaefdb59",
+  "checks": {
+    "at_least_one_more_success": false,
+    "clearance_regression_at_most_0_1m": false,
+    "jerk_regression_at_most_10pct": true,
+    "speed_at_least_97pct_parent": true,
+    "ten_runs_complete": true
+  },
+  "epoch": 10,
+  "metrics": {
+    "failed_seeds": [
+      8
+    ],
+    "minimum_surface_clearance_m": -0.5000000072018692,
+    "p95_jerk_worst_mps3": 38.01925123583975,
+    "run_count": 10,
+    "steady_speed_mps": 15.164185511345192,
+    "success_count": 9
+  },
+  "parent_metrics": {
+    "failed_seeds": [
+      3
+    ],
+    "minimum_surface_clearance_m": -0.10000001642271833,
+    "p95_jerk_worst_mps3": 43.13456021325738,
+    "run_count": 10,
+    "steady_speed_mps": 15.12645300237763,
+    "success_count": 9
+  },
+  "promote": false,
+  "stage": "sparse_screen",
+  "trial": 65
+}
