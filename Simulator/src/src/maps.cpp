@@ -1057,12 +1057,16 @@ void Maps::scaleAndTranslateCloud(pcl::PointCloud<pcl::PointXYZ>::Ptr cloud, flo
 
 pcl::PointCloud<pcl::PointXYZ>::Ptr Maps::generateGround(const pcl::PointCloud<pcl::PointXYZ>::Ptr &forest_cloud, float grid_size, float hight)
 {
-  pcl::PointXYZ min_point, max_point;
-  pcl::getMinMax3D(*forest_cloud, min_point, max_point);
-  float x_min = min_point.x;
-  float x_max = max_point.x;
-  float y_min = min_point.y;
-  float y_max = max_point.y;
+  // Ground spans the FULL fixed arena (not the obstacle bounding box) so the
+  // collision GridMap is deterministically centered at the world origin with
+  // bounds [-half,half]. This keeps the symmetric-mirror collision field
+  // aligned with the dynamic-obstacle sampling ([-half,half]) and the red-cube
+  // visualization, instead of hugging a random, off-center obstacle extent.
+  (void)forest_cloud;
+  float x_min = -0.5f * info.sizeX / info.scale;
+  float x_max =  0.5f * info.sizeX / info.scale;
+  float y_min = -0.5f * info.sizeY / info.scale;
+  float y_max =  0.5f * info.sizeY / info.scale;
 
   pcl::PointCloud<pcl::PointXYZ>::Ptr ground_cloud(new pcl::PointCloud<pcl::PointXYZ>());
   for (float x = x_min; x <= x_max; x += grid_size)

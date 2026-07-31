@@ -287,23 +287,42 @@ void SensorSimulator::timerMapCallback(const ros::TimerEvent&) {
 
 void SensorSimulator::timerDynVizCallback(const ros::TimerEvent&) {
     if (n_dyn_obs_ <= 0 || dyn_obs_pub_.getNumSubscribers() == 0) return;
-    // 镜像周期 = 2 * 半边长 (canonical 范围 [-half, +half], 边界处镜像)
-    // 显示 5x5 tiles = ±2 个周期, 复制出 25 份/柱子
-    const int tile_range = 2;
-    const float Lx = 2.0f * dyn_x_half_;
-    const float Ly = 2.0f * dyn_y_half_;
-    const int n_tiles = (2 * tile_range + 1) * (2 * tile_range + 1);
+    // Place the red cubes using EXACTLY the collision map's symmetric-mirror
+    // convention (see GridMap::symmetricIndex / mapQueryWithDyn) so the markers
+    // coincide with the obstacles the drone actually perceives. A base voxel v0
+    // (which must lie inside the grid to be stamped) is echoed by symmetricIndex
+    // at world voxels {v0 + k*P} and {P - v0 + k*P}, where P = 2*L-2.
+    const int Lx = grid_map->getGridSizeX();
+    const int Ly = grid_map->getGridSizeY();
+    const int Px = 2 * Lx - 2;
+    const int Py = 2 * Ly - 2;
+    const int tile_range = 1;   // +/- one mirror period on each axis
     visualization_msgs::MarkerArray arr;
-    arr.markers.reserve(n_dyn_obs_ * n_tiles);
     ros::Time now = ros::Time::now();
+    // Clear previous frame's markers so no ghost cubes linger if the count changes.
+    visualization_msgs::Marker del;
+    del.action = visualization_msgs::Marker::DELETEALL;
+    del.ns = "dyn_pillars";
+    arr.markers.push_back(del);
     int marker_id = 0;
     for (int i = 0; i < n_dyn_obs_; ++i) {
         const DynObstacle &o = h_dyn_obs_[i];
-        for (int tx = -tile_range; tx <= tile_range; ++tx) {
-            // 偶数 tile 直接平移, 奇数 tile 沿边界镜像
-            float wx = (tx % 2 == 0) ? (o.x + tx * Lx) : (tx * Lx - o.x);
-            for (int ty = -tile_range; ty <= tile_range; ++ty) {
-                float wy = (ty % 2 == 0) ? (o.y + ty * Ly) : (ty * Ly - o.y);
+        Vector3i v0 = grid_map->Pos2Vox(Vector3f(o.x, o.y, 0.5f * o.h));
+        // Obstacles whose base voxel is outside the grid are NOT stamped into
+        // dyn_map (drone can't see them) -> skip so we don't draw phantom cubes.
+        if (v0.x < 0 || v0.x >= Lx || v0.y < 0 || v0.y >= Ly) continue;
+        std::vector<int> vxs, vys;
+        for (int k = -tile_range; k <= tile_range; ++k) {
+            vxs.push_back(v0.x + k * Px);
+            vxs.push_back(Px - v0.x + k * Px);
+        }
+        for (int k = -tile_range; k <= tile_range; ++k) {
+            vys.push_back(v0.y + k * Py);
+            vys.push_back(Py - v0.y + k * Py);
+        }
+        for (size_t a = 0; a < vxs.size(); ++a) {
+            for (size_t b = 0; b < vys.size(); ++b) {
+                Vector3f c = grid_map->Vox2Pos(Vector3i(vxs[a], vys[b], v0.z));
                 visualization_msgs::Marker m;
                 m.header.frame_id = "world";
                 m.header.stamp = now;
@@ -311,8 +330,8 @@ void SensorSimulator::timerDynVizCallback(const ros::TimerEvent&) {
                 m.id = marker_id++;
                 m.type = visualization_msgs::Marker::CUBE;
                 m.action = visualization_msgs::Marker::ADD;
-                m.pose.position.x = wx;
-                m.pose.position.y = wy;
+                m.pose.position.x = c.x;
+                m.pose.position.y = c.y;
                 m.pose.position.z = 0.5f * o.h;
                 m.pose.orientation.w = 1.0;
                 m.scale.x = o.w;

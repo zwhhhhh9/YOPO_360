@@ -39,7 +39,7 @@ horizon_camera_fov: 360.0
 vertical_camera_fov: 180.0
 horizon_anchor_fov: 30.0
 vertical_anchor_fov: 30.0
-radio_range: 5.0    # planning horizon: 2 * radio_range
+radio_range: 8.0    # planning horizon: 2 * radio_range
 radio_num: 1        # only support 1 currently
 
 # safety penalties
