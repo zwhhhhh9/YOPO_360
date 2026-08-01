@@ -25,6 +25,19 @@ bash scripts/demo_status.sh
 bash scripts/stop_demo.sh
 ```
 
+如ROS系统已经启动，只需单独打开RViz时使用：
+
+```bash
+# 默认连接仿真ROS master http://127.0.0.1:11320
+bash scripts/start_rviz.sh
+
+# 连接其他ROS master，例如实机默认端口
+bash scripts/start_rviz.sh --master-uri http://127.0.0.1:11311
+```
+
+该入口只启动`YOPO/yopo.rviz`，不会启动roscore、Controller、Simulator或Planner；
+检测到容器中已有RViz时不会重复启动。
+
 当前定稿的 `YOPO_55/e10` 提供了简化入口，不再需要每次手写
 `trial + epoch + config`。不带参数时等价于以下 33 Hz 命令：
 
