@@ -1,20 +1,21 @@
 # ======================== 推理/控制参数 ========================
-# 推理阶段的目标速度尺度，单位 m/s，可在不重新训练时进行有限范围的调整。
-# 该参数不只是“期望巡航速度”：推理时速度上限等于 velocity，加速度上限会按
-# (velocity / vel_max_train)^2 缩放，单段轨迹时长则变为 2*radio_range/velocity。
+# velocity 是网络/基元速度能力上限（16 m/s），任务巡航目标由 cruise_target_mps（15 m/s）给出。
+# 推理时速度上限等于 velocity，加速度上限按 (velocity / vel_max_train)^2 缩放，
+# 单段轨迹时长则为 2*radio_range/velocity。
 # 测试速度若明显超出训练速度分布，网络输出可能失真，应重新训练或至少充分闭环验证。
-velocity: 15.0
+velocity: 16.0
 fixed_height: 0.8  # 固定飞行高度，单位 m；训练时约束整段轨迹，在线规划时还会覆盖预测末端的 z 位移
 # 到达判定距离，单位 m。当前位置到目标点的三维距离小于该值时立即判定到达。
 # 官方原版 YOPO 使用 4.0 m；原 YOPO_360 使用 2.0 m。如需切换，只修改下面这一项。
 arrival_distance_m: 4.0
+cruise_target_mps: 15.0  # 巡航目标速度，单位 m/s；不改变 velocity 容量，仅用于状态面板显示
 
 # ======================== 训练动力学尺度 ========================
 # 训练数据、状态归一化和网络末端速度/加速度解码所使用的尺度。
 # 这两个值不是控制器的硬限幅；推理阶段会根据 velocity/vel_max_train 重新缩放。
 # 相关计算见 policy/primitive.py。切换 checkpoint 时必须使用与该权重训练时一致的值。
-vel_max_train: 15.0
-acc_max_train: 8.0
+vel_max_train: 16.0
+acc_max_train: 12.0
 
 # ======================== 训练损失权重 ========================
 # 以下权重只在训练/微调时生效，修改后直接运行已有 checkpoint 不会改变其避障行为。
@@ -22,7 +23,7 @@ acc_max_train: 8.0
 wg: 0.13   # 引导损失：鼓励轨迹沿目标方向取得进展
 ws: 10.0   # 平滑损失：惩罚轨迹 jerk，数值越大通常越平滑但响应可能更保守
 wa: 1.0    # 加速度损失：抑制过大的轨迹加速度
-wc: 2.0    # 安全损失总权重：调节避障代价相对于引导、平滑等目标的重要程度
+wc: 3.0    # 安全损失总权重：调节避障代价相对于引导、平滑等目标的重要程度
 wh: 20.0   # 高度损失：惩罚未来轨迹偏离 fixed_height 平面
 
 # ======================== 数据集与网络图像输入 ========================
@@ -59,13 +60,14 @@ cam_cy: 96.0                       # 子相机主点纵坐标，单位像素
 # 以下视场参数用于 camera_model="erp" 的均匀球面锚点布置。
 horizon_camera_fov: 360.0          # ERP 水平总视场，单位 °
 vertical_camera_fov: 180.0         # ERP 垂直总视场，单位 °
+leveled_depth: true               # 深度图是否已水平校准（gravity-leveled）；ERP 下应与传感器一致设为 true
 # 兼容旧配置的字段；当前代码实际根据相邻锚点中心方向自动计算网络可预测的角度修正范围。
 horizon_anchor_fov: 30.0
 vertical_anchor_fov: 30.0
 
 # 网络径向输出范围为 [0, 2*radio_range]，而不是 [0, radio_range]。
-# 训练单段轨迹时长 sgm_time=2*radio_range/vel_max_train；当前基础配置为最大10 m、约0.667 s。
-radio_range: 5.0
+# 训练单段轨迹时长 sgm_time=2*radio_range/vel_max_train；当前基础配置为最大18 m、约1.125 s。
+radio_range: 9.0
 radio_num: 1        # 径向层数；当前实现及已有权重只按 1 层使用，不建议直接增大
 
 # ======================== 安全损失距离参数 ========================
@@ -80,9 +82,9 @@ r: 0.6
 # 启用时总安全代价为 near_exp + safety_far_weight * far_exp。
 safety_far_weight: 0.0
 safety_far_r: 1.2
-# SafetyLoss 沿每条未来轨迹均匀采样的点数。18 m 高速轨迹建议至少使用 60，
+# SafetyLoss 沿每条未来轨迹均匀采样的点数。18 m 高速轨迹默认使用 60，
 # 以降低细柱或短时贴障区落在相邻采样点之间而被漏检的概率。
-safety_loss_eval_points: 30
+safety_loss_eval_points: 60
 
 # ======================== 训练状态随机采样分布 ========================
 # 可运行 `python policy/yopo_dataset.py` 查看采样统计。

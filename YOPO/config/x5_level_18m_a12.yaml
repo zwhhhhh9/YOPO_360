@@ -7,6 +7,7 @@ velocity: 15.0
 vel_max_train: 15.0
 acc_max_train: 12.0
 radio_range: 9.0
+wc: 2.0  # 保持旧基线训练安全损失权重；不影响推理
 speed_mixture:
   - [12.0, 16.0, 0.60]
   - [8.0, 12.0, 0.25]

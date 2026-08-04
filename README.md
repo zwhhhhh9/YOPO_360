@@ -86,15 +86,178 @@ X5/Simulator ERP depth + mask
 | `docs/` | 中文改动、模型卡、实验记录和后续计划 |
 | `results/` | 可复核的JSON/CSV结果；逐run原始日志不进入Git |
 
+## 快速开始（从零到运行）
+
+以下从 `git clone` 开始，到仿真 demo 跑通，共 5 步。所有命令在宿主机仓库根目录执行。
+
+### 前置条件
+
+- **操作系统**：Ubuntu 20.04（ROS Noetic 原生环境），或可运行 Docker 的 Linux x86_64 主机
+- **GPU**：NVIDIA GPU + [NVIDIA Container Toolkit](https://docs.nvidia.com/datacenter/cloud-native/container-toolkit/latest/install-guide.html)
+- **Docker**：19.03 或更高版本（`docker --version` 确认）
+- **磁盘**：Docker 镜像约 23 GB，checkpoint 约 100 MB，构建产物约 2 GB
+
+### 第1步：克隆仓库
+
+```bash
+git clone https://github.com/cn-ryw/YOPO_360_X5_PR.git
+cd YOPO_360_X5_PR
+```
+
+如果网络受限，可以使用镜像或 `--depth 1` 浅克隆。
+
+### 第2步：获取 Docker 镜像
+
+镜像 `dzp_yopo:sim-u2004-noetic-py38` 需要预先存在于本地。如果你已有该镜像，跳过此步。
+
+**方式A — Docker Hub 拉取（推荐）：**
+
+```bash
+docker pull dzp_yopo:sim-u2004-noetic-py38
+```
+
+> 如果 Docker Hub 上没有该镜像，可从内部存储加载：
+> ```bash
+> docker load < dzp_yopo_sim-u2004-noetic-py38.tar.gz
+> ```
+
+确认镜像存在：
+
+```bash
+docker images dzp_yopo:sim-u2004-noetic-py38
+```
+
+### 第3步：下载发布权重（必须）
+
+YOPO_55/epoch10 是本次唯一发布的策略，训练、仿真和评测均以它为准。
+
+```bash
+gh release download x5-yopo55-e10-20260729 \
+  --repo cn-ryw/YOPO_360_X5_PR \
+  --pattern 'YOPO_55_epoch10_x5_cruise15.tar.gz'
+
+tar -xzf YOPO_55_epoch10_x5_cruise15.tar.gz
+mkdir -p YOPO/saved/YOPO_55
+cp YOPO_55_epoch10_x5_cruise15/epoch10.pth \
+  YOPO/saved/YOPO_55/epoch10.pth
+
+# 校验
+sha256sum YOPO/saved/YOPO_55/epoch10.pth
+```
+
+期望 SHA256：<br>
+`4b5f85f22ef26d0230f6b15000eb010bbb0b8f6c46d4bd573491e81a6b7711b6`
+
+也可从 Release 网页手动下载：<br>
+<https://github.com/cn-ryw/YOPO_360_X5_PR/releases/tag/x5-yopo55-e10-20260729>
+
+### 第4步：预检查（dry-run）
+
+不启动 Docker 和 ROS，只校验路径和参数：
+
+```bash
+bash scripts/start_demo.sh --dry-run
+```
+
+预期输出（截取关键部分）：
+
+```text
+policy     : YOPO_55/epoch10.pth
+config     : x5_cruise15_18m_a12_mask_wc3.yaml
+leveled    : true (simulator and planner)
+depth rate : 33 Hz
+control rate: 200 Hz
+tilt cap   : 60 deg
+```
+
+如果报 `checkpoint does not exist`，返回第3步下载权重。<br>
+如果报 `config does not exist`，确认当前目录是 `YOPO_360_X5_PR` 仓库根目录。<br>
+如果报 `docker is not installed`，返回前置条件安装 Docker。
+
+### 第5步：运行
+
+```bash
+bash scripts/start_demo.sh
+```
+
+**发生了什么？** 脚本会自动：
+
+1. 创建/复用 Docker 容器 `yopo360`（GPU、host 网络、挂载仓库到 `/workspace/YOPO`）
+2. 增量构建 Controller + Simulator（catkin_make）
+3. 在容器内启动 5 窗口 tmux 会话：
+   - `roscore` — ROS master（端口 11320）
+   - `controller` — SO3 飞行控制器 @ 200 Hz
+   - `sensor` — CUDA 传感器仿真（ERP 全景深度 + Mask + LiDAR）@ 33 Hz
+   - `planner` — YOPO 网络推理 + 轨迹插值
+   - `rviz` — RViz 可视化（深度图、点云、候选轨迹、飞行路径、状态面板）
+
+终端会阻塞等待所有节点就绪。就绪后显示：
+
+```text
+YOPO demo is ready.
+  Policy : YOPO_55/epoch10.pth
+  Config : x5_cruise15_18m_a12_mask_wc3.yaml
+  Rates  : depth=33 Hz, control=200 Hz, replanning is depth-driven
+  Tilt   : controller cap=60 deg
+```
+
+现在用 **RViz 的 `Goal3DTool`**（顶部工具栏）点击地图发布目标点，无人机会自动起飞并向目标飞行。
+
+> **注意**：默认目标点为 `(0, 0, 0.8)`，即起飞后在原点悬停等待。没有发布目标时无人机不会移动。
+
+#### 跳过构建（如果已是最新）
+
+```bash
+bash scripts/start_demo.sh --skip-build
+```
+
+#### 以 15 Hz 运行（模拟 X5 实机深度频率）
+
+```bash
+bash scripts/start_demo.sh --depth-fps 15
+```
+
+### 检查与停止
+
+```bash
+# 查看运行状态
+bash scripts/demo_status.sh
+
+# 停止所有节点（保留容器）
+bash scripts/stop_demo.sh
+
+# 进入容器查看各节点终端
+docker exec -it yopo360 tmux attach -t yopo-demo
+```
+
+### 一键复用（已下载权重后）
+
+```bash
+bash scripts/start_yopo55_demo.sh       # 33 Hz（默认）
+bash scripts/start_yopo55_demo.sh 15    # 15 Hz（模拟实机频率）
+bash scripts/start_yopo55_demo.sh 15 --skip-build
+```
+
 ## 环境
 
-验证环境：
+### 宿主机
 
-- Ubuntu 20.04
-- ROS Noetic
-- NVIDIA GPU与CUDA
-- Python 3.8 ROS环境
-- 项目已有镜像：`dzp_yopo:sim-u2004-noetic-py38`
+- Ubuntu 20.04（推荐）或可运行 Docker 的 Linux x86_64
+- NVIDIA GPU + [NVIDIA Container Toolkit](https://docs.nvidia.com/datacenter/cloud-native/container-toolkit/latest/install-guide.html)
+- Docker 19.03+
+
+### Docker 镜像
+
+项目预构建镜像：`dzp_yopo:sim-u2004-noetic-py38`（约 23 GB）
+
+镜像基于 Ubuntu 20.04，内含：ROS Noetic、CUDA 12.8、Python 3.10 venv（`/opt/venv/bin/python`），
+以及编译 Catkin 工作空间所需的全部系统依赖。
+
+获取方式：
+- `docker pull dzp_yopo:sim-u2004-noetic-py38`（如已发布到 Docker Hub）
+- 或从内部存储 `docker load < dzp_yopo_sim-u2004-noetic-py38.tar.gz`
+
+确认：`docker images dzp_yopo:sim-u2004-noetic-py38`
 
 仓库不包含以下本地大资产：
 
@@ -113,28 +276,9 @@ SHA256 4b5f85f22ef26d0230f6b15000eb010bbb0b8f6c46d4bd573491e81a6b7711b6
 配置   YOPO/config/x5_cruise15_18m_a12_mask_wc3.yaml
 ```
 
+> 下载命令和校验步骤见上方 [快速开始 → 第3步](#第3步下载发布权重必须)。
+
 详细来源和边界见[YOPO_55中文模型卡](docs/MODEL_YOPO55_zh-CN.md)。
-
-可使用GitHub CLI从公开Release下载：
-
-```bash
-gh release download x5-yopo55-e10-20260729 \
-  --repo cn-ryw/YOPO_360_X5_PR \
-  --pattern 'YOPO_55_epoch10_x5_cruise15.tar.gz'
-
-tar -xzf YOPO_55_epoch10_x5_cruise15.tar.gz
-mkdir -p YOPO/saved/YOPO_55
-cp YOPO_55_epoch10_x5_cruise15/epoch10.pth \
-  YOPO/saved/YOPO_55/epoch10.pth
-
-sha256sum YOPO/saved/YOPO_55/epoch10.pth
-```
-
-期望SHA256：
-
-```text
-4b5f85f22ef26d0230f6b15000eb010bbb0b8f6c46d4bd573491e81a6b7711b6
-```
 
 Release网页：
 
@@ -142,7 +286,7 @@ Release网页：
 
 ## 快速演示
 
-所有命令从仓库根目录执行。
+所有命令从仓库根目录执行。首次使用请先完成上方的[快速开始](#快速开始从零到运行)。
 
 只检查文件和参数，不改变Docker或ROS状态：
 
@@ -150,21 +294,22 @@ Release网页：
 bash scripts/start_demo.sh --dry-run
 ```
 
-启动默认YOPO_55/e10仿真：
+启动默认仿真（YOPO_55/e10, Cruise-15, 33 Hz 深度, 200 Hz 控制, 60° 倾角上限）：
 
 ```bash
 bash scripts/start_demo.sh
 ```
 
-默认解析为：
+显式指定全部策略参数：
 
-```text
-policy       YOPO_55/epoch10.pth
-config       x5_cruise15_18m_a12_mask_wc3.yaml
-depth/replan 33 Hz
-control      200 Hz
-tilt cap     60 deg
-seed         3
+```bash
+bash scripts/start_demo.sh \
+  --trial 55 \
+  --epoch 10 \
+  --config x5_cruise15_18m_a12_mask_wc3.yaml \
+  --depth-fps 33 \
+  --control-rate-hz 200 \
+  --max-tilt-deg 60
 ```
 
 检查与停止：
@@ -184,18 +329,6 @@ docker exec -it yopo360 tmux attach -t yopo-demo
 
 ```bash
 bash scripts/start_demo.sh --skip-build
-```
-
-显式指定全部策略参数：
-
-```bash
-bash scripts/start_demo.sh \
-  --trial 55 \
-  --epoch 10 \
-  --config x5_cruise15_18m_a12_mask_wc3.yaml \
-  --depth-fps 33 \
-  --control-rate-hz 200 \
-  --max-tilt-deg 60
 ```
 
 详细脚本说明见[scripts/README.md](scripts/README.md)。
@@ -383,6 +516,108 @@ YOPO_62/e5相对YOPO_55/e10把平均绕行起点从11.09 m提前到12.73 m，障
 | [近目标连续性失败实验](docs/near_goal_continuity_experiment.md) | 课程训练判退原因 |
 | [倾角和加速度优化](docs/tilt_and_acceleration_optimization.md) | 60°、S60和a14消融 |
 | [下一阶段计划](docs/next_avoidance_speed_plan.md) | 尚未实施的提速与安全验证 |
+
+## 常见问题
+
+### Docker
+
+**`docker: command not found`**
+
+安装 Docker：<https://docs.docker.com/engine/install/ubuntu/>
+
+**`docker: Got permission denied`**
+
+将当前用户加入 docker 组：`sudo usermod -aG docker $USER`，然后重新登录。
+
+**`Cannot connect to the Docker daemon`**
+
+```bash
+sudo systemctl start docker
+sudo systemctl enable docker  # 开机自启
+```
+
+**`Unknown runtime specified: nvidia` 或 GPU 不可见**
+
+安装 NVIDIA Container Toolkit：<br>
+<https://docs.nvidia.com/datacenter/cloud-native/container-toolkit/latest/install-guide.html>
+
+确认：`docker run --rm --gpus all nvidia/cuda:12.8.0-base-ubuntu20.04 nvidia-smi`
+
+**容器已存在但挂载路径不对**
+
+```bash
+docker rm -f yopo360
+bash scripts/start_demo.sh   # 自动重建
+```
+
+### Checkpoint
+
+**`checkpoint does not exist: YOPO/saved/YOPO_55/epoch10.pth`**
+
+未下载权重。执行[快速开始 → 第3步](#第3步下载发布权重必须)。注意解压后 `epoch10.pth` 必须位于 `YOPO/saved/YOPO_55/` 目录下。
+
+**SHA256 不匹配**
+
+下载文件损坏。删除后重新下载。如多次失败，尝试从 Release 网页手动下载。
+
+### 仿真
+
+**RViz 窗口不显示或黑屏**
+
+宿主机需允许 Docker 访问 X11：
+
+```bash
+xhost +local:docker
+```
+
+如果使用 Wayland，可能需要 `export QT_QPA_PLATFORM=xcb`。
+
+**无 GPU 时强制 CPU 运行**
+
+不推荐（性能极差），但如果必须：
+编辑 `scripts/start_demo.sh`，将 `--gpus all` 移除，并设置 `export CUDA_VISIBLE_DEVICES=""`。
+
+**`rostopic list` 无输出 / ROS master 连不上**
+
+确认容器在运行：`docker ps | grep yopo360`。进入容器检查：
+
+```bash
+docker exec -it yopo360 bash
+source /opt/ros/noetic/setup.bash
+rostopic list
+```
+
+**无人机起飞后不移动**
+
+未发布目标点。在 RViz 中使用 `Goal3DTool`（顶部工具栏第二个图标）点击地图。
+
+### 构建
+
+**catkin_make 失败**
+
+常见原因：ROS 环境未 source、依赖缺失、磁盘空间不足。
+
+```bash
+docker exec -it yopo360 bash -lc "
+  source /opt/ros/noetic/setup.bash
+  cd /workspace/YOPO/Controller && catkin_make -j1
+  cd /workspace/YOPO/Simulator && catkin_make -j1
+"
+```
+
+`-j1` 单线程构建可以看到完整错误信息。
+
+### 端口冲突
+
+**`TCP port 11320 is already in use`**
+
+有其他进程占用该端口。使用 `--master-port` 指定其他端口：
+
+```bash
+bash scripts/start_demo.sh --master-port 11321
+```
+
+注意：此时 RViz 独立入口也需要指定对应端口。
 
 ## 来源与致谢
 

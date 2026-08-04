@@ -82,9 +82,9 @@ load_state() {
 }
 
 start_demo() {
-  local trial=52
-  local epoch=5
-  local config=x5_level_18m_a12.yaml
+  local trial=55
+  local epoch=10
+  local config=x5_cruise15_18m_a12_mask_wc3.yaml
   local seed=3
   local master_port=11320
   local depth_fps=33

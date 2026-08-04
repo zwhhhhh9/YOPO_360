@@ -863,8 +863,8 @@ def positive_finite_float(value):
 def parser():
     parser = argparse.ArgumentParser()
     parser.add_argument("--use_tensorrt", type=int, default=0, help="use tensorrt or not")
-    parser.add_argument("--trial", type=int, default=1, help="trial number")
-    parser.add_argument("--epoch", type=int, default=50, help="epoch number")
+    parser.add_argument("--trial", type=int, default=55, help="trial number")
+    parser.add_argument("--epoch", type=int, default=10, help="epoch number")
     parser.add_argument("--leveled_depth", type=int, choices=(0, 1), default=1,
                         help="depth is gravity-leveled; default: 1 (enabled)")
     parser.add_argument(
