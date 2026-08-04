@@ -288,7 +288,7 @@ bash scripts/start_demo.sh \
 
 ```bash
 YOPO_CONTAINER_NAME=my-yopo \
-YOPO_CONTAINER_IMAGE=dzp_yopo:sim-u2004-noetic-py38 \
+YOPO_CONTAINER_IMAGE=ghcr.io/cn-ryw/yopo:sim-u2004-noetic-py38 \
 bash scripts/start_demo.sh
 ```
 
