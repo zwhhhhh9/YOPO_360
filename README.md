@@ -108,36 +108,52 @@ cd YOPO_360_X5_PR
 
 ### 第2步：获取 Docker 镜像
 
-镜像 `ghcr.io/cn-ryw/yopo:sim-u2004-noetic-py38`（23 GB）托管在 GitHub Container Registry。
+项目依赖预构建镜像 `dzp_yopo:sim-u2004-noetic-py38`（约 23 GB），镜像内含 ROS Noetic、CUDA 12.8、Python 3.10 venv 及编译 Catkin 工作空间所需的全部系统依赖。
+
+**方式A — 如果你已有该镜像**（从同事/内部存储获取）：
 
 ```bash
-docker pull ghcr.io/cn-ryw/yopo:sim-u2004-noetic-py38
+docker load < dzp_yopo_sim-u2004-noetic-py38.tar.gz
 ```
 
-确认拉取成功：
+**方式B — 从上游 YOPO Dockerfile 构建**：
+
+镜像由 YOPO 上游仓库的 `docker/simulation.dockerfile` 构建。获取该 Dockerfile 后执行：
 
 ```bash
-docker images ghcr.io/cn-ryw/yopo:sim-u2004-noetic-py38
+docker build -f docker/simulation.dockerfile \
+  -t dzp_yopo:sim-u2004-noetic-py38 \
+  --network=host .
 ```
 
-> **使用自己的镜像？** 如果你已有兼容的 Docker 镜像（含 ROS Noetic + CUDA），只需设置环境变量即可绕过拉取：
-> ```bash
-> export YOPO_CONTAINER_IMAGE=your-image:your-tag
-> bash scripts/start_demo.sh
-> ```
-> 脚本会跳过 `docker pull`，直接使用你指定的镜像创建容器。要求镜像满足：
-> - Ubuntu 20.04 基础
-> - ROS Noetic 安装在 `/opt/ros/noetic/`
-> - CUDA 可用（`nvidia-smi` 在容器内可执行）
-> - Python 3.8+ 可用
->
-> 如果你需要**从零构建**自己的镜像，可参考 Docker 官方教程：
+> 上游 YOPO 仓库地址：<https://github.com/TJU-Aerial-Robotics/YOPO>
+
+**方式C — 使用其他兼容镜像**：
+
+如果你有自己的 ROS Noetic + CUDA Docker 镜像，设置环境变量即可：
+
+```bash
+export YOPO_CONTAINER_IMAGE=your-image:your-tag
+bash scripts/start_demo.sh
+```
+
+镜像需满足以下条件：
+- **操作系统**：Ubuntu 20.04
+- **ROS**：Noetic，安装在 `/opt/ros/noetic/`
+- **CUDA**：容器内 `nvidia-smi` 可执行
+- **Python**：3.8+，建议使用 venv 位于 `/opt/venv/bin/python`
+- **依赖**：Catkin、OpenCV、PCL、Eigen 等 ROS 仿真常用库
+
+确认镜像存在：
+
+```bash
+docker images dzp_yopo:sim-u2004-noetic-py38
+```
+
+> **Docker 新手？** 参考官方教程：
 > - [Docker 安装指南](https://docs.docker.com/engine/install/)
 > - [NVIDIA Container Toolkit 安装](https://docs.nvidia.com/datacenter/cloud-native/container-toolkit/latest/install-guide.html)
 > - [Dockerfile 参考文档](https://docs.docker.com/reference/dockerfile/)
->
-> 项目镜像的 GitHub Packages 地址：
-> <https://github.com/cn-ryw/YOPO_360_X5_PR/pkgs/container/yopo>
 
 ### 第3步：下载发布权重（必须）
 
@@ -260,12 +276,14 @@ bash scripts/start_yopo55_demo.sh 15 --skip-build
 
 ### Docker 镜像
 
-项目预构建镜像：`ghcr.io/cn-ryw/yopo:sim-u2004-noetic-py38`（约 23 GB）
+项目预构建镜像：`dzp_yopo:sim-u2004-noetic-py38`（约 23 GB）
 
 镜像基于 Ubuntu 20.04，内含：ROS Noetic、CUDA 12.8、Python 3.10 venv（`/opt/venv/bin/python`），
 以及编译 Catkin 工作空间所需的全部系统依赖。
 
-确认：`docker images ghcr.io/cn-ryw/yopo:sim-u2004-noetic-py38`
+镜像获取方式详见 [快速开始 → 第2步](#第2步获取-docker-镜像)。
+
+确认：`docker images dzp_yopo:sim-u2004-noetic-py38`
 
 仓库不包含以下本地大资产：
 

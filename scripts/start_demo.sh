@@ -5,7 +5,7 @@ SCRIPT_DIR=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)
 REPO_ROOT=$(cd -- "$SCRIPT_DIR/.." && pwd)
 
 CONTAINER_NAME=${YOPO_CONTAINER_NAME:-yopo360}
-CONTAINER_IMAGE=${YOPO_CONTAINER_IMAGE:-ghcr.io/cn-ryw/yopo:sim-u2004-noetic-py38}
+CONTAINER_IMAGE=${YOPO_CONTAINER_IMAGE:-dzp_yopo:sim-u2004-noetic-py38}
 TRIAL=55
 EPOCH=10
 CONFIG=x5_cruise15_18m_a12_mask_wc3.yaml

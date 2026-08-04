@@ -4,7 +4,7 @@ set -euo pipefail
 SCRIPT_DIR=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)
 REPO_ROOT=$(cd -- "$SCRIPT_DIR/.." && pwd)
 CONTAINER_NAME=${YOPO_CONTAINER_NAME:-yopo360}
-CONTAINER_IMAGE=${YOPO_CONTAINER_IMAGE:-ghcr.io/cn-ryw/yopo:sim-u2004-noetic-py38}
+CONTAINER_IMAGE=${YOPO_CONTAINER_IMAGE:-dzp_yopo:sim-u2004-noetic-py38}
 
 if docker inspect "$CONTAINER_NAME" >/dev/null 2>&1; then
   mount_source=$(docker inspect "$CONTAINER_NAME" --format \
