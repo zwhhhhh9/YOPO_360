@@ -108,24 +108,36 @@ cd YOPO_360_X5_PR
 
 ### 第2步：获取 Docker 镜像
 
-镜像 `dzp_yopo:sim-u2004-noetic-py38` 需要预先存在于本地。如果你已有该镜像，跳过此步。
-
-**方式A — Docker Hub 拉取（推荐）：**
+镜像 `ghcr.io/cn-ryw/yopo:sim-u2004-noetic-py38`（23 GB）托管在 GitHub Container Registry。
 
 ```bash
-docker pull dzp_yopo:sim-u2004-noetic-py38
+docker pull ghcr.io/cn-ryw/yopo:sim-u2004-noetic-py38
 ```
 
-> 如果 Docker Hub 上没有该镜像，可从内部存储加载：
+确认拉取成功：
+
+```bash
+docker images ghcr.io/cn-ryw/yopo:sim-u2004-noetic-py38
+```
+
+> **使用自己的镜像？** 如果你已有兼容的 Docker 镜像（含 ROS Noetic + CUDA），只需设置环境变量即可绕过拉取：
 > ```bash
-> docker load < dzp_yopo_sim-u2004-noetic-py38.tar.gz
+> export YOPO_CONTAINER_IMAGE=your-image:your-tag
+> bash scripts/start_demo.sh
 > ```
-
-确认镜像存在：
-
-```bash
-docker images dzp_yopo:sim-u2004-noetic-py38
-```
+> 脚本会跳过 `docker pull`，直接使用你指定的镜像创建容器。要求镜像满足：
+> - Ubuntu 20.04 基础
+> - ROS Noetic 安装在 `/opt/ros/noetic/`
+> - CUDA 可用（`nvidia-smi` 在容器内可执行）
+> - Python 3.8+ 可用
+>
+> 如果你需要**从零构建**自己的镜像，可参考 Docker 官方教程：
+> - [Docker 安装指南](https://docs.docker.com/engine/install/)
+> - [NVIDIA Container Toolkit 安装](https://docs.nvidia.com/datacenter/cloud-native/container-toolkit/latest/install-guide.html)
+> - [Dockerfile 参考文档](https://docs.docker.com/reference/dockerfile/)
+>
+> 项目镜像的 GitHub Packages 地址：
+> <https://github.com/cn-ryw/YOPO_360_X5_PR/pkgs/container/yopo>
 
 ### 第3步：下载发布权重（必须）
 
@@ -248,16 +260,12 @@ bash scripts/start_yopo55_demo.sh 15 --skip-build
 
 ### Docker 镜像
 
-项目预构建镜像：`dzp_yopo:sim-u2004-noetic-py38`（约 23 GB）
+项目预构建镜像：`ghcr.io/cn-ryw/yopo:sim-u2004-noetic-py38`（约 23 GB）
 
 镜像基于 Ubuntu 20.04，内含：ROS Noetic、CUDA 12.8、Python 3.10 venv（`/opt/venv/bin/python`），
 以及编译 Catkin 工作空间所需的全部系统依赖。
 
-获取方式：
-- `docker pull dzp_yopo:sim-u2004-noetic-py38`（如已发布到 Docker Hub）
-- 或从内部存储 `docker load < dzp_yopo_sim-u2004-noetic-py38.tar.gz`
-
-确认：`docker images dzp_yopo:sim-u2004-noetic-py38`
+确认：`docker images ghcr.io/cn-ryw/yopo:sim-u2004-noetic-py38`
 
 仓库不包含以下本地大资产：
 
